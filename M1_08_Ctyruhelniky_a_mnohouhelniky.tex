@@ -1,0 +1,159 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[czech]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,left=19mm,right=19mm,top=18mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs,tabularx,array}
+\usepackage{tikz}
+\usetikzlibrary{calc,intersections,positioning,arrows.meta,angles,quotes,patterns}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\definecolor{chapterred}{HTML}{A52A2A}
+\definecolor{defblue}{HTML}{2E348C}
+\definecolor{theoremblue}{HTML}{243B73}
+\definecolor{constructgreen}{HTML}{2C7A3F}
+\definecolor{noteorange}{HTML}{C77700}
+\definecolor{examred}{HTML}{8C2F39}
+\definecolor{softblue}{HTML}{F2F3FA}
+\definecolor{softgreen}{HTML}{F1F7F2}
+\definecolor{softyellow}{HTML}{FFF9E8}
+\definecolor{softexam}{HTML}{FBF2F3}
+\definecolor{ink}{HTML}{202124}
+\hypersetup{colorlinks=true,linkcolor=chapterred,urlcolor=chapterred}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=5.5mm,itemsep=1.5pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=6mm,itemsep=1.5pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Planimetrie}\rhead{\small Mnohoúhelníky}\cfoot{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\vct}[1]{\overrightarrow{#1}}
+\newtcolorbox{definition}[1]{enhanced,breakable,colback=softblue,colframe=defblue,colbacktitle=defblue,coltitle=white,boxrule=0.65pt,arc=1.3mm,title={\bfseries Definice -- #1},left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,before skip=6pt,after skip=7pt}
+\newtcolorbox{theorem}[1]{enhanced,breakable,colback=softblue,colframe=theoremblue,colbacktitle=theoremblue,coltitle=white,boxrule=0.65pt,arc=1.3mm,title={\bfseries Věta -- #1},left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,before skip=6pt,after skip=7pt}
+\newtcolorbox{construction}[1]{enhanced,breakable,colback=softgreen,colframe=constructgreen,colbacktitle=constructgreen,coltitle=white,boxrule=0.65pt,arc=1.3mm,title={\bfseries Konstrukce -- #1},left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,before skip=6pt,after skip=7pt}
+\newtcolorbox{note}[1]{enhanced,breakable,colback=softyellow,colframe=noteorange,boxrule=0.55pt,arc=1.3mm,title={\bfseries #1},coltitle=ink,colbacktitle=softyellow,left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,before skip=6pt,after skip=7pt}
+\newtcolorbox{examq}[1]{enhanced,breakable,colback=softexam,colframe=examred,colbacktitle=examred,coltitle=white,boxrule=0.7pt,arc=1.3mm,title={\bfseries #1},left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,before skip=5pt,after skip=9pt}
+\newcommand{\sectiontitle}[1]{\vspace{3mm}{\Large\bfseries\color{chapterred}#1}\par\vspace{1.5mm}\hrule height 0.45pt\vspace{2mm}}
+\begin{document}
+\begin{center}
+{\fontsize{25}{29}\selectfont\bfseries\color{chapterred} Čtyřúhelníky a mnohoúhelníky}\\[2mm]
+{\large Planimetrie}\\[4mm]
+\end{center}
+
+\begin{examq}{Státnicová otázka}
+Čtyřúhelníky a další mnohoúhelníky. Klasifikace čtyřúhelníků.
+\medskip\textbf{Příklad otázky z předchozího termínu:} Čtyřúhelníky a mnohoúhelníky -- klasifikace, vlastnosti, pravidelné mnohoúhelníky.
+\end{examq}
+
+
+\sectiontitle{1. Čtyřúhelník}
+\begin{definition}{čtyřúhelník}
+Jsou dány čtyři body $A,B,C,D$ v rovině, z nichž žádné tři nejsou kolineární. Čtyřúhelník $ABCD$ lze chápat jako sjednocení trojúhelníků $ABC$ a $ACD$, které mají společnou pouze stranu $AC$.
+\end{definition}
+
+Součet vnitřních úhlů každého jednoduchého čtyřúhelníku je $2\pi$.
+
+\sectiontitle{2. Klasifikace podle rovnoběžnosti}
+\begin{itemize}
+\item \textbf{obecný čtyřúhelník}: žádné dvě protější strany nejsou rovnoběžné,
+\item \textbf{lichoběžník}: jedna dvojice protějších stran je rovnoběžná,
+\item \textbf{rovnoběžník}: obě dvojice protějších stran jsou rovnoběžné.
+\end{itemize}
+
+Rovnoběžník má shodné protější strany a jeho úhlopříčky se navzájem půlí. Zvláštními případy jsou obdélník, kosočtverec a čtverec.
+
+\sectiontitle{3. Klasifikace podle úhlů}
+Pro vnitřní úhly $\alpha,\beta,\gamma,\delta$ lze charakterizovat například:
+\begin{itemize}
+\item \textbf{tětivový čtyřúhelník}: $\alpha+\gamma=\beta+\delta=\pi$,
+\item \textbf{lichoběžník}: dvě dvojice sousedních úhlů při ramenech mají součet $\pi$,
+\item \textbf{rovnoběžník}: $\alpha=\gamma$ a $\beta=\delta$,
+\item \textbf{rovnoramenný lichoběžník}: úhly při každé základně jsou shodné,
+\item \textbf{pravoúhelník}: všechny úhly jsou pravé.
+\end{itemize}
+
+\begin{theorem}{tětivový čtyřúhelník}
+Čtyřúhelník je tětivový právě tehdy, když mu lze opsat kružnici. Ekvivalentně jsou součty protějších vnitřních úhlů rovny $\pi$.
+\end{theorem}
+
+\sectiontitle{4. Klasifikace podle délek}
+Nechť strany čtyřúhelníku mají délky $a,b,c,d$ a úhlopříčky $e,f$.
+\begin{itemize}
+\item \textbf{tečnový}: $a+c=b+d$,
+\item \textbf{rovnoběžník}: $a=c$ a $b=d$,
+\item \textbf{kosočtverec}: $a=b=c=d$,
+\item \textbf{čtverec}: $a=b=c=d$ a $e=f$.
+\end{itemize}
+
+\begin{theorem}{tečnový čtyřúhelník}
+Čtyřúhelník je tečnový právě tehdy, když mu lze vepsat kružnici. Pro tečnový čtyřúhelník platí
+\[
+a+c=b+d.
+\]
+\end{theorem}
+
+\sectiontitle{5. Ptolemaiova věta}
+\begin{theorem}{Ptolemaiova nerovnost a věta}
+Pro čtyřúhelník $ABCD$ platí
+\[
+|AB|\,|CD|+|BC|\,|AD|\ge |AC|\,|BD|.
+\]
+Rovnost nastává pro tětivový čtyřúhelník.
+\end{theorem}
+
+V Zambojových materiálech je důkaz veden pomocí kruhové inverze: po vhodné inverzi se tvrzení převede na trojúhelníkovou nerovnost pro obrazy tří vrcholů.
+
+\sectiontitle{6. Konvexní mnohoúhelníky}
+\begin{definition}{mnohoúhelník}
+Mnohoúhelník je rovinný útvar ohraničený uzavřenou lomenou čarou. Je-li každý úsečka spojující dva jeho body celá obsažena v útvaru, je mnohoúhelník konvexní.
+\end{definition}
+
+\begin{theorem}{vlastnosti konvexního $n$-úhelníku}
+V každém konvexním $n$-úhelníku platí:
+\[
+\sum_{i=1}^{n}\alpha_i=(n-2)\pi,
+\]
+\[
+\sum_{i=1}^{n}\alpha_i'=2\pi,
+\]
+a počet úhlopříček je
+\[
+\boxed{\frac{n(n-3)}2}.
+\]
+\end{theorem}
+
+\sectiontitle{7. Pravidelné mnohoúhelníky}
+\begin{definition}{pravidelný mnohoúhelník}
+Pravidelný mnohoúhelník je konvexní mnohoúhelník, který má všechny strany stejně dlouhé a všechny vnitřní úhly stejně velké.
+\end{definition}
+
+Pro pravidelný $n$-úhelník se stranou $a$ platí
+\[
+\alpha=\frac{(n-2)\pi}{n},\qquad o=na,
+\]
+\[
+R=\frac{a}{2\sin(\pi/n)},\qquad \rho=\frac{a}{2\tan(\pi/n)},
+\]
+\[
+S=\frac12\,n a\rho=\frac{na^2}{4}\cot\frac{\pi}{n}.
+\]
+
+Pravidelný mnohoúhelník má kružnici opsanou i vepsanou se společným středem.
+
+\sectiontitle{8. Polopravidelné a hvězdicovité mnohoúhelníky}
+\begin{definition}{polopravidelný mnohoúhelník}
+Polopravidelný mnohoúhelník má právě jednu z vlastností: všechny strany stejně dlouhé, nebo všechny vnitřní úhly stejně velké.
+\end{definition}
+
+\begin{definition}{hvězdicovitý pravidelný mnohoúhelník}
+Hvězdicovitý pravidelný mnohoúhelník je nekonvexní mnohoúhelník se stejně dlouhými stranami a stejně velkými vnitřními úhly.
+\end{definition}
+
+\vfill
+{\footnotesize\color{gray!70!black} Výklad vychází z materiálu Michala Zamboje: \emph{Planimetrie -- Mnohoúhelníky}.}
+\end{document}

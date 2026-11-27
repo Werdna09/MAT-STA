@@ -1,0 +1,711 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[czech]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,left=19mm,right=19mm,top=18mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs,tabularx,array}
+\usepackage{tikz}
+\usetikzlibrary{calc,intersections,positioning,arrows.meta,angles,quotes,decorations.pathreplacing}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\definecolor{chapterred}{HTML}{A52A2A}
+\definecolor{defblue}{HTML}{2E348C}
+\definecolor{theoremblue}{HTML}{243B73}
+\definecolor{constructgreen}{HTML}{2C7A3F}
+\definecolor{noteorange}{HTML}{C77700}
+\definecolor{softblue}{HTML}{F2F3FA}
+\definecolor{softgreen}{HTML}{F1F7F2}
+\definecolor{softyellow}{HTML}{FFF9E8}
+\definecolor{ink}{HTML}{202124}
+
+\hypersetup{colorlinks=true,linkcolor=chapterred,urlcolor=chapterred}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=5.5mm,itemsep=1.5pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=6mm,itemsep=1.5pt,topsep=3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Planimetrie}
+\rhead{\small Kolineace}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newcommand{\vct}[1]{\overrightarrow{#1}}
+\newcommand{\dpr}[3]{(#1#2;#3)}
+\newcommand{\crr}[4]{(#1#2;#3#4)}
+\newcommand{\R}{\mathbb{R}}
+
+\newtcolorbox{examquestion}{
+  enhanced,breakable,
+  colback=softyellow,colframe=chapterred,colbacktitle=chapterred,coltitle=white,
+  boxrule=0.65pt,arc=1.3mm,
+  title={\bfseries Státnicová otázka},
+  left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,
+  before skip=5pt,after skip=8pt
+}
+
+\newtcolorbox{definition}[1]{
+  enhanced,breakable,
+  colback=softblue,colframe=defblue,colbacktitle=defblue,coltitle=white,
+  boxrule=0.65pt,arc=1.3mm,
+  title={\bfseries Definice -- #1},
+  left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,
+  before skip=6pt,after skip=7pt
+}
+\newtcolorbox{theorem}[1]{
+  enhanced,breakable,
+  colback=softblue,colframe=theoremblue,colbacktitle=theoremblue,coltitle=white,
+  boxrule=0.65pt,arc=1.3mm,
+  title={\bfseries Věta -- #1},
+  left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,
+  before skip=6pt,after skip=7pt
+}
+\newtcolorbox{construction}[1]{
+  enhanced,breakable,
+  colback=softgreen,colframe=constructgreen,colbacktitle=constructgreen,coltitle=white,
+  boxrule=0.65pt,arc=1.3mm,
+  title={\bfseries Konstrukce -- #1},
+  left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,
+  before skip=6pt,after skip=7pt
+}
+\newtcolorbox{note}[1]{
+  enhanced,breakable,
+  colback=softyellow,colframe=noteorange,
+  boxrule=0.55pt,arc=1.3mm,
+  title={\bfseries #1},coltitle=ink,colbacktitle=softyellow,
+  left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,
+  before skip=6pt,after skip=7pt
+}
+
+\newcommand{\sectiontitle}[1]{%
+  \vspace{3mm}
+  {\Large\bfseries\color{chapterred}#1}\par
+  \vspace{1.5mm}\hrule height 0.45pt\vspace{2mm}
+}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{25}{29}\selectfont\bfseries\color{chapterred} Kolineace}\\[2mm]
+  {\large Planimetrie}\\[5mm]
+\end{center}
+
+\begin{examquestion}
+\textbf{Kolineace, středová kolineace; dvojpoměr, syntetické vlastnosti a incidenční věty.}
+
+\smallskip
+\textit{Příklad formulace z předchozího termínu:} kolineace, středová kolineace, dvojpoměr, příklady některých incidenčních vět, využití kolineace při řezu jehlanu.
+\end{examquestion}
+
+\sectiontitle{1. Incidence a kolineární body}
+
+Před zavedením samotné kolineace je potřeba vysvětlit několik pojmů, které pro nás budou důležité.
+
+\begin{definition}{incidence}
+\textbf{Incidence} je základní vztah mezi geometrickými objekty. V této kapitole půjde především o vztah bodu a přímky. Výroky
+\[
+A\in p,\qquad \text{bod }A\text{ leží na přímce }p,\qquad \text{přímka }p\text{ prochází bodem }A
+\]
+vyjadřují tutéž geometrickou skutečnost: \textbf{bod $A$ a přímka $p$ jsou incidentní}.
+\end{definition}
+
+Incidence je univerzálnější pojmenování vztahu „leží na“, „prochází“ apod. Je vhodné ji odlišit od množinového symbolu $\in$. Pokud přímku chápeme jako množinu bodů, můžeme psát $A\in p$, ale nikoli $p\in A$. Naproti tomu slovně můžeme říci jak „bod $A$ je incidentní s přímkou $p$“, tak „přímka $p$ je incidentní s bodem $A$“.
+
+\begin{definition}{kolineární a konkurentní prvky}
+Body, které jsou incidentní s jednou přímkou, nazýváme \textbf{kolineární}. Přímky, které jsou incidentní s jedním bodem, nazýváme \textbf{konkurentní}.
+\end{definition}
+
+Mějme tři navzájem různé body $A,B,C$. Jsou kolineární právě tehdy, když existuje přímka $p$, pro kterou
+\[
+A,B,C\in p.
+\]
+Jinými slovy, všemi třemi body lze vést jednu společnou přímku.
+
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=1cm]
+  \draw[thick] (-3.2,0)--(3.2,0) node[right] {$p$};
+  \foreach \x/\lab in {-2.2/A,0/B,2.1/C}{\fill (\x,0) circle (2pt) node[above=1.5mm] {$\lab$};}
+\end{tikzpicture}
+\end{center}
+
+\sectiontitle{2. Orientovaná úsečka a dělicí poměr}
+
+Dále potřebujeme dva pojmy týkající se kolineárních bodů: \textbf{dělicí poměr} a \textbf{dvojpoměr}. Oba budou důležité při studiu vlastností kolineace.
+
+\begin{definition}{orientovaná úsečka}
+Volbou počátečního bodu $A$ a koncového bodu $B$ úsečky $AB$ dostáváme \textbf{orientovanou úsečku} $\vct{AB}$. Platí
+\[
+\vct{BA}=-\vct{AB}.
+\]
+\end{definition}
+
+\begin{definition}{dělicí poměr}
+Nechť $A,B,C$ jsou kolineární body, $A\neq B$ a $C\neq B$. \textbf{Dělicím poměrem bodu $C$ vzhledem k bodům $A,B$} nazýváme reálné číslo $\lambda$, pro které platí
+\[
+\boxed{\lambda\,\vct{BC}=\vct{AC}.}
+\]
+Značíme
+\[
+\boxed{\lambda=(AB;C).}
+\]
+\end{definition}
+
+Protože $\vct{AC}$ a $\vct{BC}$ leží na stejné přímce, můžeme formálně psát
+\[
+(AB;C)=\frac{\vct{AC}}{\vct{BC}}.
+\]
+Nejde o obecné „dělení vektorů“; hledáme skalár, kterým musíme jednu orientovanou úsečku vynásobit, abychom získali druhou.
+
+\subsection*{Analytické odvození}
+
+Zvolme na přímce souřadnice
+\[
+A=0,\qquad B=1,\qquad C=c.
+\]
+Potom
+\[
+\vct{AC}=c-0=c,\qquad \vct{BC}=c-1,
+\]
+a z definice
+\[
+\lambda(c-1)=c.
+\]
+Tedy
+\[
+\boxed{\lambda=\frac{c}{c-1}.}
+\]
+
+Tento vztah přesně popisuje geometrickou polohu bodu $C$:
+\begin{itemize}
+  \item jestliže $c<0$, pak $0<\lambda<1$ -- bod $C$ leží za bodem $A$;
+  \item jestliže $0<c<1$, pak $\lambda<0$ -- bod $C$ leží uvnitř úsečky $AB$;
+  \item jestliže $c>1$, pak $\lambda>1$ -- bod $C$ leží za bodem $B$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=1cm]
+  \draw[-{Stealth[length=2mm]},thick] (-2.2,0)--(3.0,0);
+  \foreach \x/\lab in {-1.3/C_1,0/A,0.58/C_2,1/B,2.0/C_3}{\fill (\x,0) circle (1.9pt) node[above=1.5mm] {$\lab$};}
+  \node[below=3mm] at (-1.25,0) {$0<\lambda<1$};
+  \node[below=3mm] at (0.50,0) {$\lambda<0$};
+  \node[below=3mm] at (2.05,0) {$\lambda>1$};
+\end{tikzpicture}
+\end{center}
+
+Pro $C=A$ dostáváme $c=0$, a tedy $\lambda=0$. Je to vidět i přímo z definice:
+\[
+\lambda\vct{BA}=\vct{AA}=\vec 0,
+\]
+a protože $\vct{BA}\neq\vec 0$, musí být $\lambda=0$.
+
+Pro $C=B$ je $c=1$ a výraz $c/(c-1)$ by obsahoval dělení nulou, proto dělicí poměr není definován. Zároveň nemůže nikdy nastat $\lambda=1$, protože rovnice
+\[
+\frac{c}{c-1}=1
+\]
+by vedla ke sporu $c=c-1$.
+
+\begin{theorem}{vlastnosti dělicího poměru}
+Pro $\lambda=(AB;C)$ platí:
+\begin{itemize}
+  \item $0<\lambda<1$, leží-li $C$ vně úsečky $AB$ za bodem $A$,
+  \item $\lambda=0$ pro $C=A$,
+  \item $\lambda<0$, leží-li $C$ uvnitř úsečky $AB$,
+  \item dělicí poměr není definován pro $C=B$,
+  \item $\lambda>1$, leží-li $C$ vně úsečky $AB$ za bodem $B$,
+  \item $\lambda\neq1$.
+\end{itemize}
+\end{theorem}
+
+\sectiontitle{3. Dvojpoměr}
+
+\begin{definition}{dvojpoměr}
+Nechť $A,B,C,D$ jsou čtyři různé kolineární body. Číslo
+\[
+\boxed{\crr{A}{B}{C}{D}=\frac{\dpr{A}{B}{C}}{\dpr{A}{B}{D}}}
+\]
+nazýváme \textbf{dvojpoměrem bodů $A,B,C,D$ v tomto pořadí}.
+\end{definition}
+
+Po dosazení definice dělicího poměru dostaneme
+\[
+\crr{A}{B}{C}{D}
+=
+\frac{\dfrac{\vct{AC}}{\vct{BC}}}{\dfrac{\vct{AD}}{\vct{BD}}}
+=
+\boxed{\frac{\vct{AC}\,\vct{BD}}{\vct{BC}\,\vct{AD}}}.
+\]
+Pořadí bodů je podstatné.
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1cm]
+  \draw[thick] (-3.8,0)--(3.8,0) node[right] {$p$};
+  \foreach \x/\lab in {-2.8/A,-1.0/C,0.9/B,2.8/D}{\fill (\x,0) circle (2pt) node[above=1.5mm] {$\lab$};}
+  \draw[<->,chapterred,thick] (-2.8,0.55)--(-1.0,0.55) node[midway,above] {$\vct{AC}$};
+  \draw[<->,defblue,thick] (0.9,0.95)--(-1.0,0.95) node[midway,above] {$\vct{BC}$};
+  \draw[<->,constructgreen,thick] (-2.8,-0.55)--(2.8,-0.55) node[midway,below] {$\vct{AD}$};
+  \draw[<->,noteorange,thick] (0.9,-0.95)--(2.8,-0.95) node[midway,below] {$\vct{BD}$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Znaménko dvojpoměru}
+
+Protože
+\[
+\crr{A}{B}{C}{D}=\frac{\dpr{A}{B}{C}}{\dpr{A}{B}{D}},
+\]
+stačí porovnat znaménka obou dělicích poměrů.
+
+Jestliže jeden z bodů $C,D$ leží uvnitř úsečky $AB$ a druhý vně, jeden dělicí poměr je záporný a druhý kladný. Proto
+\[
+\boxed{\crr{A}{B}{C}{D}<0.}
+\]
+
+Jestliže oba body $C,D$ leží uvnitř, mají oba dělicí poměry záporné znaménko; jestliže oba leží vně, mají oba kladné znaménko. V obou případech
+\[
+\boxed{\crr{A}{B}{C}{D}>0.}
+\]
+
+\begin{definition}{harmonická čtveřice}
+Uspořádanou čtveřici bodů $A,B,C,D$, pro kterou platí
+\[
+\boxed{\crr{A}{B}{C}{D}=-1,}
+\]
+nazýváme \textbf{harmonickou čtveřicí} (harmonickou čtveřinou) bodů.
+\end{definition}
+
+\subsection*{Další algebraické vlastnosti dvojpoměru}
+
+Označme
+\[
+\mu=\crr{A}{B}{C}{D}.
+\]
+Chceme vidět, jak se dvojpoměr mění při přehazování bodů. Zavedeme-li souřadnice
+\[
+A=0,\qquad B=1,\qquad C=c,\qquad D=d,
+\]
+dostaneme
+\[
+\mu=\crr{A}{B}{C}{D}=\frac{c}{c-1}\cdot\frac{d-1}{d}=\frac{c(d-1)}{d(c-1)}.
+\]
+
+Například
+\[
+\crr{A}{C}{B}{D}=\frac{\vct{AB}\,\vct{CD}}{\vct{CB}\,\vct{AD}}
+=\frac{1}{1-c}\cdot\frac{d-c}{d}
+=\frac{d-c}{d(1-c)}.
+\]
+Na druhé straně
+\[
+1-\mu=1-\frac{c(d-1)}{d(c-1)}=\frac{d(c-1)-c(d-1)}{d(c-1)}=\frac{c-d}{d(c-1)}=\frac{d-c}{d(1-c)}.
+\]
+Tedy
+\[
+\boxed{\crr{A}{C}{B}{D}=1-\mu.}
+\]
+
+Podobně
+\[
+\crr{A}{C}{D}{B}=\frac{1}{1-\mu},
+\qquad
+\crr{A}{B}{D}{C}=\frac{1}{\mu},
+\qquad
+\crr{A}{D}{B}{C}=1-\frac{1}{\mu}=\frac{\mu-1}{\mu},
+\qquad
+\crr{A}{D}{C}{B}=\frac{\mu}{\mu-1}.
+\]
+
+Z šesti hodnot tedy vzniká právě šest různých tvarů:
+\[
+\mu,\quad \frac1\mu,\quad 1-\mu,\quad \frac{1}{1-\mu},\quad \frac{\mu-1}{\mu},\quad \frac{\mu}{\mu-1}.
+\]
+
+\sectiontitle{4. Kolineace}
+
+\begin{definition}{kolineace}
+Zobrazení
+\[
+k:\rho\to\rho
+\]
+nazýváme \textbf{kolineací}, jestliže obrazy všech kolineárních bodů (kromě bodů, které se zobrazí do nekonečna) jsou opět kolineární.
+
+Jinými slovy:
+\[
+\boxed{\text{přímky se zobrazují na přímky}.}
+\]
+\end{definition}
+
+Kolineace je tedy především polohové zobrazení. Zachovává vztahy typu „bod leží na přímce“, nikoli obecně délky či velikosti úhlů. Tím se liší například od kruhové inverze, při které se přímka neprocházející středem inverze zobrazí na kružnici.
+
+\subsection*{Geometrická představa}
+
+Představme si knihu nakloněnou nad stolem a bodový zdroj světla -- lampičku. Hřbet knihy tvoří přímku. Světelné paprsky promítnou její body na stůl a obrazy těchto bodů opět leží na jedné přímce. Kolineární body se tedy zobrazily na kolineární body.
+
+Stejný princip se objevuje při středovém promítání a při konstrukci řezů těles ve stereometrii.
+
+\sectiontitle{5. Vlastnosti kolineace}
+
+\begin{theorem}{základní vlastnosti kolineace}
+Kolineace
+\begin{enumerate}
+  \item zachovává incidenci,
+  \item zachovává dvojpoměr,
+  \item obecně nezachovává středy úseček ani dělicí poměr,
+  \item obecně nezachovává velikosti úhlů,
+  \item obecně nezachovává délky úseček ani obsahy.
+\end{enumerate}
+\end{theorem}
+
+Zachování incidence je přímo součástí podstaty kolineace. Druhou klíčovou vlastností je invariance dvojpoměru:
+\[
+\boxed{\crr{A}{B}{C}{D}=\crr{A'}{B'}{C'}{D'}.}
+\]
+
+\begin{theorem}{proč se při středové kolineaci zachovává dvojpoměr}
+Nechť $S=(0,0)$ je střed středové kolineace, přímka původních bodů je
+\[
+p:\ y=1,
+\]
+a přímka jejich obrazů je
+\[
+p':\ y=ux+v,
+\qquad v\neq 0.
+\]
+Bod $X=(x,1)\in p$ se zobrazí na průsečík přímky $SX$ s přímkou $p'$. Přímka $SX$ má parametrické vyjádření
+\[
+(t x,t),\qquad t\in\R.
+\]
+Bod $X'=(x',y')$ leží zároveň na $p'$, tedy
+\[
+t=ux'+v=u(tx)+v.
+\]
+Po úpravě dostaneme
+\[
+t(1-ux)=v,
+\qquad t=\frac{v}{1-ux}.
+\]
+Odtud
+\[
+\boxed{x'=tx=\frac{vx}{1-ux}.}
+\]
+
+Máme-li nyní body $A,B,C,D$ s parametry $a,b,c,d$ na přímce $p$, mají jejich obrazy parametry
+\[
+a'=\frac{va}{1-ua},\qquad b'=\frac{vb}{1-ub},\qquad c'=\frac{vc}{1-uc},\qquad d'=\frac{vd}{1-ud}.
+\]
+Spočítáme rozdíl dvou obrazů:
+\[
+c'-a'=\frac{vc}{1-uc}-\frac{va}{1-ua}=\frac{v(c-a)}{(1-uc)(1-ua)}.
+\]
+Stejně tak
+\[
+c'-b'=\frac{v(c-b)}{(1-uc)(1-ub)}.
+\]
+Proto
+\[
+\frac{c'-a'}{c'-b'}=\frac{c-a}{c-b}\cdot\frac{1-ub}{1-ua}.
+\]
+Analogicky
+\[
+\frac{d'-a'}{d'-b'}=\frac{d-a}{d-b}\cdot\frac{1-ub}{1-ua}.
+\]
+Po vydělení obou výrazů se společný faktor zkrátí a dostaneme
+\[
+\frac{\dfrac{c'-a'}{c'-b'}}{\dfrac{d'-a'}{d'-b'}}
+=
+\frac{\dfrac{c-a}{c-b}}{\dfrac{d-a}{d-b}}.
+\]
+Levá strana je právě $\crr{A'}{B'}{C'}{D'}$ a pravá strana $\crr{A}{B}{C}{D}$. Tedy
+\[
+\boxed{\crr{A}{B}{C}{D}=\crr{A'}{B'}{C'}{D'}.}
+\]
+\end{theorem}
+
+\subsection*{Proč se obecně nezachovává střed úsečky}
+
+Stačí jednoduchý příklad středového promítání jedné přímky na druhou. Zvolme
+\[
+S=(0,0),\qquad p:y=1,\qquad q:x+y=1,
+\]
+a na přímce $p$ body
+\[
+A=(0,1),\qquad B=(2,1),\qquad C=(1,1).
+\]
+Bod $C$ je středem úsečky $AB$. Promítáním z bodu $S$ na přímku $q$ dostáváme
+\[
+A'=(0,1),\qquad B'=\left(\frac23,\frac13\right),\qquad C'=\left(\frac12,\frac12\right).
+\]
+Na přímce $q$ má střed úsečky $A'B'$ $x$-ovou souřadnici $1/3$, zatímco $C'$ má $x$-ovou souřadnici $1/2$. Obraz středu tedy není středem obrazu úsečky. Proto se obecně nezachovává ani dělicí poměr.
+
+\sectiontitle{6. Samodružné prvky}
+
+Před definicí středové kolineace je nutné odlišit několik podobných pojmů.
+
+\begin{definition}{samodružný bod}
+Bod $X$ je \textbf{samodružný}, jestliže se zobrazí sám na sebe:
+\[
+k(X)=X.
+\]
+\end{definition}
+
+\begin{definition}{samodružná přímka}
+Přímka $p$ je \textbf{samodružná}, jestliže se jako celek zobrazí sama na sebe:
+\[
+k(p)=p.
+\]
+Její jednotlivé body se přitom mohou po přímce přemístit.
+\end{definition}
+
+\begin{definition}{přímka samodružných bodů}
+Přímka $o$ je \textbf{přímkou samodružných bodů}, jestliže
+\[
+\forall X\in o:\quad k(X)=X.
+\]
+Každý její bod tedy zůstává přesně na svém místě.
+\end{definition}
+
+Každá přímka samodružných bodů je samodružná přímka, ale obráceně to obecně platit nemusí.
+
+\sectiontitle{7. Středová kolineace}
+
+\begin{definition}{středová kolineace}
+\textbf{Středová kolineace} je kolineace, která má přímku samodružných bodů $o$, nazývanou \textbf{osa kolineace}, a samodružný bod
+\[
+S\notin o,
+\]
+nazývaný \textbf{střed kolineace}. Každý bod $X$ a jeho obraz $X'$ leží na přímce procházející středem $S$.
+\end{definition}
+
+Pro každý pár odpovídajících si bodů tedy platí
+\[
+\boxed{S,X,X'\text{ jsou kolineární}.}
+\]
+
+\begin{theorem}{vlastnosti středové kolineace}
+Středová kolineace má tyto důležité vlastnosti:
+\begin{enumerate}
+  \item osa $o$ je přímkou samodružných bodů,
+  \item střed $S$ je samodružný bod,
+  \item každá přímka procházející bodem $S$ je samodružná přímka,
+  \item odpovídající si body $X$ a $X'$ leží vždy s bodem $S$ na jedné přímce,
+  \item odpovídající si přímky $p$ a $p'$ se protínají v bodě osy $o$,
+  \item zachovává incidenci a dvojpoměr,
+  \item obecně nezachovává dělicí poměr, středy úseček, velikosti úhlů, délky ani obsahy.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Model s lampou a knihou}
+
+V příkladu s knihou představuje lampička střed $S$. Rovina knihy se promítá do roviny stolu. Jejich společná průsečnice $o$ je tvořena body, které patří oběma rovinám, a proto se při promítání nepohybují. Tato přímka odpovídá ose -- přímce samodružných bodů.
+
+Stejnou myšlenku lze chápat i prostorově jinak: představme si nad stolem přeložený papír. Osa přeložení je přímkou samodružných bodů. Zvolíme-li v obou polorovinách body a promítneme-li je do roviny stolu z jednoho bodu nebo obecně z jednoho směru, dostaneme opět dvojici odpovídajících si obrazů ve středové kolineaci.
+
+\begin{center}
+\includegraphics[width=.78\linewidth]{/mnt/data/kolineace_papir.png}
+\end{center}
+
+\begin{construction}{obraz bodu při zadání $S$, $o$, $A\mapsto A'$}
+Je dána středová kolineace středem $S$, osou $o$ a jedním párem odpovídajících si bodů $A\mapsto A'$. Obraz libovolného bodu $X$ sestrojíme takto:
+\begin{enumerate}
+  \item sestrojíme přímku $AX$;
+  \item určíme $P=AX\cap o$; bod $P$ je samodružný;
+  \item obrazem přímky $AX$ je přímka $A'P$;
+  \item protože $S,X,X'$ jsou kolineární,
+  \[
+  \boxed{X'=SX\cap A'P.}
+  \]
+\end{enumerate}
+\end{construction}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (S) at (-3,-1.5);
+  \coordinate (A) at (-1,0);
+  \coordinate (X0) at (0.5,1);
+  \coordinate (Ap) at (-0.4,0.45);
+  \draw[name path=o,very thick,chapterred] (2,-2.0)--(2,2.8) node[above] {$o$};
+  \draw[name path=p,thick] (-2.2,-0.8)--(3.2,2.8);
+  \path[name intersections={of=o and p,by=P}];
+  \draw[name path=pp,thick,constructgreen] (Ap)--(P);
+  \draw[name path=SX,gray!75] (S)--(3.0,2.786);
+  \path[name intersections={of=pp and SX,by=Xp}];
+  \draw[gray!75] (S)--(Ap);
+  \fill (S) circle(2pt) node[below left] {$S$};
+  \fill (A) circle(2pt) node[below] {$A$};
+  \fill (Ap) circle(2pt) node[above left] {$A'$};
+  \fill (X0) circle(2pt) node[left] {$X$};
+  \fill (Xp) circle(2pt) node[right] {$X'$};
+  \fill (P) circle(2pt) node[right] {$P=P'$};
+\end{tikzpicture}
+\end{center}
+
+\sectiontitle{8. Konstrukce čtvrtého bodu při zadaném dvojpoměru}
+
+Nechť jsou na přímce $p$ dány tři různé body $A,B,C$ a reálné číslo $m$, přičemž $m\neq 1$. Chceme sestrojit bod $D\in p$ tak, aby platilo
+\[
+\crr{A}{B}{C}{D}=m.
+\]
+
+Myšlenka konstrukce je tato: když v pomocné konfiguraci zvolíme jako obraz bodu $D$ bod v nekonečnu na přímce $p'$, pak se dvojpoměr zjednoduší na dělicí poměr. Skutečně
+\[
+\crr{A'}{B'}{C'}{D'_{\infty}}=(A'B';C').
+\]
+A protože se při středové kolineaci zachovává dvojpoměr, můžeme požadovaný bod $D$ dopočítat konstrukčně.
+
+\begin{construction}{čtvrtý bod o zadaném dvojpoměru}
+Je dáno $A,B,C\in p$ a číslo $m$.
+\begin{enumerate}
+  \item Bodem $C$ vedeme libovolnou pomocnou přímku $p'$.
+  \item Na přímce $p'$ zvolíme body $A',B'$ tak, aby platilo
+  \[
+  (A'B';C')=m,
+  \qquad C'=C.
+  \]
+  \item Sestrojíme střed
+  \[
+  S=AA'\cap BB'.
+  \]
+  \item Bodem $S$ vedeme rovnoběžku $q\parallel p'$.
+  \item Hledaný bod je
+  \[
+  \boxed{D=p\cap q.}
+  \]
+\end{enumerate}
+Pak skutečně platí
+\[
+\crr{A}{B}{C}{D}=m.
+\]
+\end{construction}
+
+\begin{center}
+\includegraphics[width=.72\linewidth]{/mnt/data/kolineace_konstrukce.png}
+\end{center}
+
+\sectiontitle{9. Incidenční věty}
+
+Incidenční věty formulují vztahy mezi body a přímkami pouze pomocí incidence. Proto přirozeně souvisejí s kolineacemi.
+
+\begin{theorem}{Pappova věta}
+Nechť $A,B,C$ jsou tři body na přímce $p$ a $A',B',C'$ tři body na přímce $p'$. Existují-li průsečíky
+\[
+X=AB'\cap BA',\qquad Y=AC'\cap CA',\qquad Z=BC'\cap CB',
+\]
+pak body $X,Y,Z$ leží na jedné přímce.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[scale=.95]
+  \coordinate (A) at (-3,0); \coordinate (B) at (-1.5,0); \coordinate (C) at (0.3,0);
+  \coordinate (Ap) at (-2.3,2.4); \coordinate (Bp) at (-0.7,2.4); \coordinate (Cp) at (1.1,2.4);
+  \draw[thick] (-3.4,0)--(0.8,0) node[right] {$p$};
+  \draw[thick] (-2.8,2.4)--(1.6,2.4) node[right] {$p'$};
+  \draw[gray] (A)--(Bp) (B)--(Ap) (A)--(Cp) (C)--(Ap) (B)--(Cp) (C)--(Bp);
+  \path [name path=ABp] (A)--(Bp);
+  \path [name path=BAp] (B)--(Ap);
+  \path [name path=ACp] (A)--(Cp);
+  \path [name path=CAp] (C)--(Ap);
+  \path [name path=BCp] (B)--(Cp);
+  \path [name path=CBp] (C)--(Bp);
+  \path [name intersections={of=ABp and BAp,by=X}];
+  \path [name intersections={of=ACp and CAp,by=Y}];
+  \path [name intersections={of=BCp and CBp,by=Z}];
+  \draw[chapterred,thick] (X)--(Z);
+  \foreach \P/\lab/\pos in {A/A/below,B/B/below,C/C/below,Ap/A'/above,Bp/B'/above,Cp/C'/above,X/X/left,Y/Y/left,Z/Z/right}
+    {\fill (\P) circle(1.7pt) node[\pos] {$\lab$};}
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}{Desarguesova věta}
+Nechť přímky
+\[
+AA',\qquad BB',\qquad CC'
+\]
+jsou konkurentní nebo rovnoběžné. Existují-li průsečíky
+\[
+X=AB\cap A'B',\qquad Y=AC\cap A'C',\qquad Z=BC\cap B'C',
+\]
+pak body $X,Y,Z$ jsou kolineární.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[scale=.95]
+  \coordinate (S) at (0,3.2);
+  \coordinate (A) at (-2.8,.6); \coordinate (B) at (-.6,.4); \coordinate (C) at (-1.4,2.2);
+  \coordinate (Ap) at (-1.5,-.8); \coordinate (Bp) at (1.0,-1.0); \coordinate (Cp) at (.0,1.05);
+  \draw[gray] (S)--(A) (S)--(Ap) (S)--(B) (S)--(Bp) (S)--(C) (S)--(Cp);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[thick] (Ap)--(Bp)--(Cp)--cycle;
+  \path[name path=AB] (A)--(B); \path[name path=ApBp] (Ap)--(Bp);
+  \path[name path=AC] (A)--(C); \path[name path=ApCp] (Ap)--(Cp);
+  \path[name path=BC] (B)--(C); \path[name path=BpCp] (Bp)--(Cp);
+  \path[name intersections={of=AB and ApBp,by=X}];
+  \path[name intersections={of=AC and ApCp,by=Y}];
+  \path[name intersections={of=BC and BpCp,by=Z}];
+  \draw[chapterred,thick] (X)--(Z);
+  \foreach \P/\lab/\pos in {S/S/above,A/A/left,B/B/right,C/C/above,Ap/A'/left,Bp/B'/right,Cp/C'/right,X/X/below,Y/Y/left,Z/Z/right}
+    {\fill (\P) circle(1.7pt) node[\pos] {$\lab$};}
+\end{tikzpicture}
+\end{center}
+
+Desarguesovu větu lze stručně formulovat: \textit{jsou-li dva trojúhelníky perspektivní ze středu, jsou perspektivní z osy}.
+
+\sectiontitle{10. Využití kolineace při řezu jehlanu}
+
+Uvažujme jehlan s vrcholem $V$, podstavou v rovině $\pi$ a řezovou rovinou $\rho$. Každému bodu $X$ podstavy přiřadíme bod
+\[
+X'=VX\cap\rho,
+\]
+pokud tento průsečík existuje. Vrchol $V$ je středem promítání.
+
+Roviny $\pi$ a $\rho$ se protínají v přímce
+\[
+\boxed{o=\pi\cap\rho.}
+\]
+Každý bod této přímky patří oběma rovinám, a je tedy samodružný. Po převedení obou rovin do jedné roviny se tato korespondence projeví jako středová kolineace: $V$ určuje střed a $o$ osu kolineace.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (V) at (0,4.5);
+  \coordinate (A) at (-3,-0.55); \coordinate (B) at (3,-0.55); \coordinate (C) at (1.2,1.0);
+  \coordinate (Ap) at ($(V)!0.58!(A)$); \coordinate (Bp) at ($(V)!0.70!(B)$); \coordinate (Cp) at ($(V)!0.52!(C)$);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[gray!70] (V)--(A); \draw[gray!70] (V)--(B); \draw[gray!70] (V)--(C);
+  \draw[very thick,constructgreen] (Ap)--(Bp)--(Cp)--cycle;
+  \fill (V) circle(2pt) node[above] {$V$};
+  \foreach \P/\lab/\pos in {A/A/left,B/B/right,C/C/right,Ap/A'/left,Bp/B'/right,Cp/C'/right}{\fill (\P) circle(1.6pt) node[\pos] {$\lab$};}
+  \node[below] at (0,-0.65) {podstava v rovině $\pi$};
+  \node[right,constructgreen] at (Bp) {řez v rovině $\rho$};
+\end{tikzpicture}
+\end{center}
+
+Konstrukčně využíváme především zachování incidence: spojnice bodů řezu jsou obrazy odpovídajících přímek v podstavě a společné body s osou $o$ jsou samodružné. Řez tak lze konstruovat pomocí incidenčních vztahů bez přímého měření délek či úhlů.
+
+\sectiontitle{11. Příklady k procvičení}
+
+\begin{enumerate}
+  \item Na přímce jsou dány body $A,B,C$ tak, že v souřadnicích platí $A=0$, $B=1$, $C=\tfrac14$. Určete dělicí poměr $(AB;C)$.
+  \item Na přímce jsou dány body $A=0$, $B=1$, $C=2$, $D=-1$. Vypočtěte dvojpoměr $\crr{A}{B}{C}{D}$ a dále hodnoty $\crr{A}{C}{B}{D}$ a $\crr{A}{B}{D}{C}$.
+  \item Ve středové kolineaci jsou dány osa $o$, střed $S$ a pár odpovídajících si bodů $A\mapsto A'$. Sestrojte obraz bodu $X$.
+  \item Sestrojte čtvrtý bod $D$ na přímce $p$ tak, aby pro dané body $A,B,C$ platilo $\crr{A}{B}{C}{D}=-1$.
+  \item Uveďte konkrétní příklad, na kterém je vidět, že kolineace nezachovává středy úseček.
+  \item Sformulujte Pappovu a Desarguesovu větu a nakreslete jejich konfigurace.
+\end{enumerate}
+
+\begin{note}{Shrnutí}
+Kolineace zachovává incidenci a dvojpoměr. Obecně nezachovává dělicí poměr, středy úseček, délky ani úhly. Středová kolineace má střed $S$, osu $o$ tvořenou samodružnými body a pro každý bod $X$ a jeho obraz $X'$ platí kolinearita $S,X,X'$. Dvojpoměr je jejím invariantem a právě díky tomu lze řešit řadu konstrukčních úloh.
+\end{note}
+
+\vfill
+{\footnotesize\color{gray!70!black}Základ terminologie a pořadí výkladu vychází z materiálů Michala Zamboje: \emph{Planimetrie -- Kolineace}. Výklad je rozšířen o analytické poznámky, důkazy a příklady.}
+
+\end{document}

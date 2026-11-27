@@ -1,0 +1,907 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[czech]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,left=19mm,right=19mm,top=18mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem,booktabs,tabularx,array,needspace}
+\usepackage{tikz}
+\usetikzlibrary{calc,intersections,positioning,arrows.meta,angles,quotes,decorations.pathreplacing}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,xcolor,graphicx,hyperref}
+
+\definecolor{chapterred}{HTML}{A52A2A}
+\definecolor{defblue}{HTML}{2E348C}
+\definecolor{theoremblue}{HTML}{243B73}
+\definecolor{constructgreen}{HTML}{2C7A3F}
+\definecolor{noteorange}{HTML}{C77700}
+\definecolor{softblue}{HTML}{F2F3FA}
+\definecolor{softgreen}{HTML}{F1F7F2}
+\definecolor{softyellow}{HTML}{FFF9E8}
+\definecolor{ink}{HTML}{202124}
+\hypersetup{colorlinks=true,linkcolor=chapterred,urlcolor=chapterred}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=5.5mm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=6mm,itemsep=2pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Planimetrie}\rhead{\small Podobnost a stejnolehlost}\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\vct}[1]{\overrightarrow{#1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dpr}[3]{(#1#2;#3)}
+\newtcolorbox{examquestion}{enhanced,breakable,colback=softyellow,colframe=chapterred,
+ colbacktitle=chapterred,coltitle=white,boxrule=.65pt,arc=1.3mm,title={\bfseries Státnicová otázka},
+ left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,before skip=5pt,after skip=8pt}
+\newtcolorbox{definition}[1]{enhanced,breakable,colback=softblue,colframe=defblue,
+ colbacktitle=defblue,coltitle=white,boxrule=.65pt,arc=1.3mm,title={\bfseries Definice -- #1},
+ left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,before skip=6pt,after skip=7pt}
+\newtcolorbox{theorem}[1]{enhanced,breakable,colback=softblue,colframe=theoremblue,
+ colbacktitle=theoremblue,coltitle=white,boxrule=.65pt,arc=1.3mm,title={\bfseries Věta -- #1},
+ left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,before skip=6pt,after skip=7pt}
+\newtcolorbox{construction}[1]{enhanced,breakable,colback=softgreen,colframe=constructgreen,
+ colbacktitle=constructgreen,coltitle=white,boxrule=.65pt,arc=1.3mm,title={\bfseries Konstrukce -- #1},
+ left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,before skip=6pt,after skip=7pt}
+\newtcolorbox{note}[1]{enhanced,breakable,colback=softyellow,colframe=noteorange,
+ boxrule=.55pt,arc=1.3mm,title={\bfseries #1},coltitle=ink,colbacktitle=softyellow,
+ left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,before skip=6pt,after skip=7pt}
+\newcommand{\sectiontitle}[1]{\par\Needspace{6\baselineskip}\vspace{3mm}{\Large\bfseries\color{chapterred}#1}\par\vspace{1.5mm}\hrule height .45pt\vspace{2mm}}
+\newcommand{\subt}[1]{\par\Needspace{5\baselineskip}\medskip\noindent{\large\bfseries #1}\par\smallskip}
+\newcommand{\point}[2]{\fill (#1) circle (1.7pt) node[#2] {$#1$};}
+
+\begin{document}
+\shorthandoff{"}
+\begin{center}
+ {\fontsize{25}{29}\selectfont\bfseries\color{chapterred} Podobnost a stejnolehlost}\\[2mm]
+ {\large Planimetrie}\\[5mm]
+\end{center}
+\begin{examquestion}
+\textbf{Podobné zobrazení, stejnolehlost. Syntetické a analytické zavedení, vlastnosti; úhel.}
+
+\smallskip
+\textit{Příklad formulace z předchozího termínu:} zobrazení (podobnost, afinita, shodnost) a jejich analytické vyjádření.
+\end{examquestion}
+
+U kolineace jsme zachovávali incidenci a dvojpoměr, u afinity navíc dělicí poměr. Nyní přidáme požadavek na \emph{poměry vzdáleností}. Tím přejdeme od afinní geometrie ke geometrii podobných útvarů. Dvě podobné podoby téhož trojúhelníku mají odpovídající úhly stejně velké, ale odpovídající strany nemusí mít stejnou délku.
+
+\sectiontitle{1. Úhel a jeho velikost}
+
+\begin{definition}{úhel}
+Zvolme bod $V$ a dvě polopřímky $\overrightarrow{VA}$, $\overrightarrow{VB}$ se společným počátkem $V$. Jejich uspořádaný či neuspořádaný systém (podle konvence) určuje \textbf{úhel} $\angle AVB$. Bod $V$ nazýváme \textbf{vrchol}, obě polopřímky \textbf{ramena} úhlu.
+\end{definition}
+
+Dvě různá ramena rozdělují rovinu na dvě oblasti. Menší z nich tvoří při obvyklém zobrazení \textbf{konvexní úhel}, druhá \textbf{nekonvexní úhel}. U \textbf{orientovaného úhlu} volíme počáteční a koncové rameno a měříme otáčení v určeném smyslu. U neorientovaného úhlu rozlišujeme pouze jeho velikost zvolenou v intervalu $\langle 0;\pi\rangle$, pokud není řečeno jinak.
+
+\begin{center}
+\begin{tikzpicture}[scale=.95]
+ \coordinate (V) at (0,0); \coordinate (A) at (4,0); \coordinate (B) at (3,2.2);
+ \draw[very thick,defblue,-{Stealth[length=2mm]}] (V)--(A);
+ \draw[very thick,constructgreen,-{Stealth[length=2mm]}] (V)--(B);
+ \draw[chapterred,very thick] (1.03,0) arc[start angle=0,end angle=36.25,radius=1.03];\node[chapterred] at (1.18,.41) {$\alpha$};
+ \fill (V) circle (2pt) node[below left] {$V$};\fill (A) circle (2pt) node[below] {$A$};\fill (B) circle (2pt) node[above] {$B$};
+ \node[right,align=left] at (4.7,1.25) {ramena $VA$, $VB$\\vrchol $V$};
+\end{tikzpicture}
+\end{center}
+
+\subt{Klasifikace podle velikosti}
+
+Používáme stupňovou i obloukovou míru. Základní klasifikace podle velikosti je následující:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Druh úhlu} & \textbf{Velikost v radiánech (a stupních)}\\
+\midrule
+nulový & $0$ \quad ($0^\circ$)\\
+ostrý & $(0;\frac{\pi}{2})$ \quad ($0^\circ;90^\circ$)\\
+pravý & $\frac{\pi}{2}$ \quad ($90^\circ$)\\
+tupý & $(\frac{\pi}{2};\pi)$ \quad ($90^\circ;180^\circ$)\\
+přímý & $\pi$ \quad ($180^\circ$)\\
+nekonvexní & $(\pi;2\pi)$ \quad ($180^\circ;360^\circ$)\\
+plný & $2\pi$ \quad ($360^\circ$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Je třeba rozlišovat nulový a plný úhel: ramena geometricky splývají, ale uvažovaná oblast a velikost úhlu jsou odlišné.
+
+\begin{definition}{dvojice úhlů}
+\textbf{Vrcholové úhly} mají ramena tvořená opačnými polopřímkami; jejich velikosti jsou shodné. \textbf{Vedlejší úhly} mají jedno rameno společné a zbývající dvě jsou opačné polopřímky; jejich součet je $\pi$. \textbf{Styčné úhly} mají společný vrchol a jedno rameno, přitom jejich vnitřky se nepřekrývají.
+
+Protíná-li příčka dvě přímky, rozlišujeme dvojice \textbf{souhlasných}, \textbf{střídavých} a \textbf{přilehlých vnitřních úhlů}. Při rovnoběžných přímkách jsou souhlasné a střídavé úhly shodné a přilehlé vnitřní mají součet $\pi$.
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=.88]
+\draw[thick] (-3.0,-.5)--(2.8,-.5) node[right] {$p$};
+\draw[thick] (-3.0,1.45)--(2.8,1.45) node[right] {$q$};
+\draw[very thick,chapterred] (-1.75,-1.2)--(.90,2.22) node[above] {$t$};
+\node[defblue] at (-.79,-.18) {$\alpha$};
+\node[defblue] at (.73,1.78) {$\beta$};
+\node[constructgreen] at (-1.96,-.88) {$\gamma$};
+\node[constructgreen] at (-.37,1.08) {$\delta$};
+\node at (4,.6) {$p\parallel q$};
+\end{tikzpicture}
+\end{center}
+\textit{Důkaz vrcholových úhlů.} Jestliže $\alpha$ a $\beta$ jsou vrcholové a $\gamma$ k oběma vedlejší, platí $\alpha+\gamma=\pi$ a $\beta+\gamma=\pi$. Odečtením dostáváme $\alpha=\beta$. Shodnost odpovídajících si souhlasných a střídavých úhlů při rovnoběžkách je základní důsledek Eukleidova axiomu rovnoběžek.
+
+\begin{theorem}{součet vnitřních úhlů trojúhelníku}
+Pro vnitřní úhly $\alpha,\beta,\gamma$ libovolného nedegenerovaného trojúhelníku platí
+\[\boxed{\alpha+\beta+\gamma=\pi.}\]
+\end{theorem}
+\textbf{Důkaz.} Trojúhelníkem $ABC$ veďme bodem $C$ přímku rovnoběžnou s $AB$. Úhly, které strany $CA$ a $CB$ svírají s touto přímkou, mají díky střídavým úhlům velikosti $\alpha$ a $\beta$. S úhlem $\gamma$ u vrcholu $C$ tvoří přímý úhel, a tedy $\alpha+\gamma+\beta=\pi$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+ \coordinate (A) at (-2.1,0);\coordinate (B) at (2.3,0);\coordinate (C) at (.35,2.5);
+ \draw[thick] (A)--(B)--(C)--cycle;
+ \draw[densely dashed,chapterred,thick] (-2.0,2.5)--(2.8,2.5) node[right] {$p\parallel AB$};
+ \point{A}{below left}\point{B}{below right}\point{C}{above};
+ \node at (-1.49,.23) {$\alpha$};\node at (1.69,.23) {$\beta$};\node at (.29,1.98) {$\gamma$};
+ \node[chapterred] at (-.35,2.32) {$\alpha$};\node[chapterred] at (1.10,2.32) {$\beta$};
+\end{tikzpicture}
+\end{center}
+
+Protože vnější úhel je vedlejší k příslušnému vnitřnímu, součet tří vnějších úhlů trojúhelníku, měřených v témže smyslu, je $3\pi-\pi=2\pi$. V podobnosti budeme potřebovat zejména to, že shoda dvou úhlů trojúhelníků už vynutí shodu i třetího.
+
+
+\sectiontitle{2. Středový, obvodový a úsekový úhel}
+
+Úhly spojené s kružnicí tvoří důležitou část syntetické geometrie. Kružnice $k(S,r)$ má střed $S$ a kladný poloměr $r$. Je-li $A,B$ dvojice jejích různých bodů, pak oblouk $AB$ je část kružnice mezi nimi.
+
+\begin{definition}{středový úhel}
+\textbf{Středový úhel} příslušný oblouku $AB$ má vrchol ve středu $S$ a ramena $SA$, $SB$; jeho velikost bereme vzhledem ke zvolenému oblouku (může jít i o nekonvexní úhel).
+\end{definition}
+\begin{definition}{obvodový úhel}
+\textbf{Obvodový úhel} $\angle APB$ příslušný oblouku $AB$ má vrchol $P$ na kružnici mimo daný oblouk a ramena tvořená tětivami $PA$, $PB$.
+\end{definition}
+\begin{center}
+\begin{tikzpicture}[scale=.95]
+\coordinate (S) at (0,0); \coordinate (A) at (205:2);\coordinate (B) at (335:2);\coordinate (P) at (90:2);
+\draw[thick] (S) circle(2);
+\draw[thick,defblue] (P)--(A) (P)--(B);
+\draw[thick,chapterred] (S)--(A) (S)--(B);
+\foreach \n/\pos in {S/below,P/above,A/below left,B/below right}{\fill (\n) circle(1.7pt) node[\pos] {$\n$};}
+\node[chapterred] at (0,-.65) {$2\alpha$};\node[defblue] at (0,1.37) {$\alpha$};
+\node at (3,1.1) {obvodový};\node[chapterred] at (3,.55) {středový};
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}{o středovém a obvodovém úhlu}
+Středový úhel nad daným obloukem má dvojnásobnou velikost příslušného obvodového úhlu:
+\[\boxed{|\angle ASB|=2|\angle APB|.}\]
+Pro větší oblouk odpovídá nekonvexní středový úhel příslušnému tupému obvodovému úhlu.
+\end{theorem}
+\textbf{Důkaz, základní případ.} Nejprve předpokládejme, že přímka $PS$ prochází bodem $A$, tedy $PA$ je průměr. Protože $SP=SB$, je trojúhelník $SPB$ rovnoramenný. Označíme-li obvodový úhel při $P$ jako $\alpha$, také úhel $SBP$ je $\alpha$. Proto $\angle PSB=\pi-2\alpha$. Paprsky $SA$ a $SP$ jsou opačné, takže $\angle ASB=\pi-(\pi-2\alpha)=2\alpha$.
+
+\textbf{Obecný případ.} Bodem $P$ vedeme průměr a jeho druhý konec označíme $D$. Tím rozdělíme obvodový úhel $\angle APB$ na dva úhly s ramenem $PD$. Jejich odpovídající středové úhly mají podle předchozího odstavce dvojnásobnou velikost. Podle polohy bodů je buď sečteme, nebo odečteme; v obou případech zůstane faktor $2$. U tupého obvodového úhlu je třeba uvažovat středový úhel nad větším obloukem. Tím jsou vyčerpány všechny polohy. $\square$
+
+\textbf{Důsledky.} Obvodové úhly nad stejným obloukem jsou shodné. V tětivovém čtyřúhelníku je součet protějších vnitřních úhlů $\pi$. Thaletova věta je případ obvodového úhlu nad půlkružnicí: středový úhel má velikost $\pi$, obvodový tedy $\frac\pi2$.
+
+\begin{definition}{úsekový úhel}
+\textbf{Úsekový úhel} je úhel sevřený tětivou $AB$ a tečnou ke kružnici v jednom z jejích krajních bodů, například v $A$. Pro odpovídající oblouk volíme správnou polopřímku tečny.
+\end{definition}
+\begin{theorem}{o úsekovém úhlu}
+Úsekový úhel nad daným obloukem je shodný s obvodovým úhlem nad týmž obloukem.
+\end{theorem}
+\textbf{Důkaz.} Poloměr $SA$ je kolmý k tečně $t$ v bodě $A$. Trojúhelník $SAB$ je rovnoramenný, takže jsou-li jeho základní úhly $\beta$, pak středový úhel $\angle ASB=\pi-2\beta$. Menší úsekový úhel $\omega$ mezi tětivou $AB$ a vhodným ramenem tečny má velikost $\frac\pi2-\beta$. Proto
+\[\omega=\frac\pi2-\beta=\frac{\pi-2\beta}{2}=\frac12|\angle ASB|=|\angle APB|.\]
+Poslední rovnost plyne z věty o obvodovém a středovém úhlu. Druhou polopřímku tečny řešíme vedlejším úhlem. $\square$
+
+\begin{center}
+\begin{tikzpicture}[scale=.90]
+\coordinate (S) at (0,0); \coordinate (A) at (0,-2); \coordinate (B) at (135:2);\coordinate (P) at (35:2);
+\draw[thick] (S) circle(2);
+\draw[thick,chapterred] (-2.8,-2)--(2.8,-2) node[right] {$t$};
+\draw[defblue,thick] (A)--(B) (P)--(A) (P)--(B);
+\draw[gray,dashed] (S)--(A) (S)--(B);
+\draw[gray] (0,-1.7)--(.3,-1.7)--(.3,-2);
+\foreach \n/\pos in {S/right,A/below,B/above left,P/above right}{\fill (\n) circle(1.7pt) node[\pos] {$\n$};}
+\node[chapterred] at (-.7,-1.7) {$\omega$}; \node[defblue] at (.45,.94) {$\alpha$};
+\end{tikzpicture}
+\end{center}
+
+\sectiontitle{3. Goniometrické funkce a trojúhelník}
+
+\begin{definition}{sinus a kosinus v pravoúhlém trojúhelníku}
+Pro ostrý úhel $\alpha$ v pravoúhlém trojúhelníku definujeme
+\[
+\boxed{\sin\alpha=\frac{\text{protilehlá odvěsna}}{\text{přepona}},\qquad
+\cos\alpha=\frac{\text{přilehlá odvěsna}}{\text{přepona}}.}
+\]
+Dále $\operatorname{tg}\alpha=\sin\alpha/\cos\alpha$ a $\operatorname{cotg}\alpha=\cos\alpha/\sin\alpha$, pokud jsou podíly definovány.
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=.92]
+ \coordinate (A) at (0,0);\coordinate (B) at (4.1,0);\coordinate (C) at (4.1,2.6);
+ \draw[thick] (A)--(B)--(C)--cycle;
+ \draw (3.84,0)--(3.84,.26)--(4.1,.26);
+ \draw[chapterred,very thick] ($(A)+(0.82,0)$) arc[start angle=0,end angle=32.35,radius=.82];\node[chapterred] at ($(A)+(1.01,.31)$) {$\alpha$};
+ \fill (A) circle(1.8pt) node[below left] {$A$};\fill (B) circle(1.8pt) node[below] {$B$};\fill (C) circle(1.8pt) node[above right] {$C$};
+ \node[below] at (2,0) {$b$};\node[right] at (4.1,1.3) {$a$};\node[above left] at (2.0,1.45) {$c$};
+\end{tikzpicture}
+\end{center}
+
+Pro obecný reálný úhel zavádíme sinus a kosinus na jednotkové kružnici pomocí souřadnic bodu $(\cos\alpha,\sin\alpha)$. Z Pythagorovy věty ihned plyne
+\[\sin^2\alpha+\cos^2\alpha=1.\]
+Takto lze počítat i s tupými úhly; například $\sin(\pi-\alpha)=\sin\alpha$ a $\cos(\pi-\alpha)=-\cos\alpha$.
+
+\begin{theorem}{sinová věta}
+V trojúhelníku $ABC$ se stranami $a=|BC|$, $b=|CA|$, $c=|AB|$ a příslušnými vnitřními úhly $\alpha,\beta,\gamma$ platí
+\[\boxed{\frac{a}{\sin\alpha}=\frac{b}{\sin\beta}=\frac{c}{\sin\gamma}.}\]
+\end{theorem}
+\textbf{Důkaz.} Spusťme z vrcholu $C$ výšku na přímku $AB$ a označme její délku $v_c$. V pravoúhlých trojúhelnících (u tupých úhlů využijeme sinus vedlejšího úhlu) dostáváme
+\[v_c=b\sin\alpha=a\sin\beta.\]
+Po vydělení $ab$ máme
+\[\frac{\sin\alpha}{a}=\frac{\sin\beta}{b},\]
+což po převrácení dává $a/\sin\alpha=b/\sin\beta$. Cyklickou záměnou vrcholů získáme i třetí rovnost. \hfill$\square$
+
+\begin{theorem}{o ose vnitřního úhlu trojúhelníku}
+Osa vnitřního úhlu při vrcholu $A$ protíná stranu $BC$ v bodě $D$. Potom
+\[\boxed{\frac{|BD|}{|DC|}=\frac{|AB|}{|AC|}=\frac{c}{b}.}\]
+\end{theorem}
+\textbf{Důkaz.} Trojúhelníky $ABD$ a $ACD$ mají stejnou výšku z $A$ na přímku $BC$. Proto se jejich obsahy mají jako základny:
+\[\frac{S_{ABD}}{S_{ACD}}=\frac{|BD|}{|DC|}.\]
+Zároveň lze obsahy vyjádřit dvěma stranami a sinem sevřeného úhlu. Protože $AD$ je osa úhlu,
+\[S_{ABD}=\frac12 |AB|\,|AD|\sin\frac\alpha2,\qquad
+S_{ACD}=\frac12 |AC|\,|AD|\sin\frac\alpha2.\]
+Po vydělení se $|AD|$, $\sin(\alpha/2)$ i faktor $\frac{1}{2}$ zkrátí. Dostáváme tvrzení.
+
+\begin{center}
+\begin{tikzpicture}[scale=.93]
+ \coordinate (A) at (.25,2.7);\coordinate (B) at (-2.4,0);\coordinate (C) at (3.0,0);
+ \coordinate (D) at (.27,0);
+ \draw[thick] (A)--(B)--(C)--cycle;\draw[very thick,constructgreen] (A)--(D);
+ \fill (A) circle(1.8pt) node[above] {$A$};\fill (B) circle(1.8pt) node[below left] {$B$};\fill (C) circle(1.8pt) node[below right] {$C$};\fill (D) circle(1.8pt) node[below] {$D$};
+ \node at (-1.23,1.5) {$c$};\node at (1.63,1.5) {$b$};
+ \node at (-.35,2.17) {$\frac\alpha2$};\node at (.70,2.17) {$\frac\alpha2$};
+\end{tikzpicture}
+\end{center}
+
+
+\subt{Věta o ose úhlu odvozená přímo ze sinové věty}
+V trojúhelníku $ABD$ použijeme sinovou větu:
+\[\frac{|BD|}{\sin\angle BAD}=\frac{|AB|}{\sin\angle ADB}.
+\]
+V trojúhelníku $ACD$ obdobně:
+\[\frac{|DC|}{\sin\angle DAC}=\frac{|AC|}{\sin\angle ADC}.
+\]
+Protože $AD$ půlí úhel $A$, je $\sin\angle BAD=\sin\angle DAC$; úhly $ADB$, $ADC$ jsou vedlejší, takže mají rovněž stejné sinusy. Podíl obou rovností tedy dává
+\[\boxed{\frac{|BD|}{|DC|}=\frac{|AB|}{|AC|}.}\]
+Jde o druhý, nezávislý důkaz, tentokrát skutečně založený na sinové větě.
+
+\begin{theorem}{Eukleidova věta o výšce}
+V pravoúhlém trojúhelníku $ABC$ s pravým úhlem u $C$ spusťme výšku $CD$ na přeponu $AB$. Označme $p=|AD|$, $q=|DB|$ a $v_c=|CD|$. Pak
+\[\boxed{v_c^2=pq.}\]
+\end{theorem}
+\begin{center}
+\begin{tikzpicture}[scale=.80]
+\coordinate (A) at (-2.4,0);\coordinate (B) at (3,0);\coordinate (D) at (0,0);\coordinate (C) at (0,2.68328);
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[very thick,constructgreen] (C)--(D);
+\draw[gray] (-.22,0)--(-.22,.22)--(0,.22);
+\foreach \n/\pos in {A/below left,B/below right,C/above,D/below}{\fill (\n) circle(1.8pt) node[\pos] {$\n$};}
+\node[below] at (-1.2,0) {$p$};\node[below] at (1.6,0) {$q$};\node[right,constructgreen] at (0,1.4) {$v_c$};
+\end{tikzpicture}
+\end{center}
+\textbf{Důkaz podobností.} Trojúhelníky $ACD$ a $CBD$ jsou oba pravoúhlé v $D$. Ostrý úhel $CAD$ se rovná úhlu $BCD$, protože jde o úhel mezi dvěma dvojicemi navzájem kolmých přímek. Trojúhelníky jsou proto podobné podle $uu$. Při správném přiřazení stran dostaneme
+\[\frac{|AD|}{|CD|}=\frac{|CD|}{|DB|}\quad\Longrightarrow\quad \frac p{v_c}=\frac{v_c}{q}.
+\]
+Vynásobením získáme $pq=v_c^2$. Věta je tedy přímým důsledkem podobnosti dvou trojúhelníků, které výška vytvořila. $\square$
+
+\sectiontitle{4. Podobnost -- syntetická definice}
+
+\begin{definition}{podobné zobrazení}
+Zobrazení $f:\rho\to\rho$ se nazývá \textbf{podobnost}, právě když existuje kladné reálné číslo $k$ takové, že pro libovolné dva body $A,B$ a jejich obrazy $A'=f(A)$, $B'=f(B)$ platí
+\[\boxed{|A'B'|=k\,|AB|,\qquad k>0.}\]
+Číslo $k$ nazýváme \textbf{koeficient podobnosti}.
+\end{definition}
+
+V definici stojí \emph{jedno společné číslo $k$ pro všechny dvojice bodů}. Není dovoleno zvolit pro každou úsečku jiné číslo. Znamená to, že se všechny vzdálenosti zvětší či zmenší ve stejném poměru.
+
+Podle terminologie Zambojova handoutu rozlišujeme \textbf{vlastní podobnost} ($k\neq1$) a \textbf{nevlastní podobnost} ($k=1$), přičemž při $k=1$ jde o shodnost. Je-li $k>1$, útvary se zvětšují; je-li $0<k<1$, zmenšují. Pro $k=1$ se délky nemění.
+
+\begin{definition}{přímá a nepřímá podobnost}
+\textbf{Přímá podobnost} zachovává orientaci roviny (např. pořadí vrcholů trojúhelníku při obcházení). \textbf{Nepřímá podobnost} orientaci obrací. Oba druhy mohou mít stejný koeficient $k$.
+\end{definition}
+
+
+\subt{Rozklad přímé a nepřímé podobnosti}
+Každá podobnost má tvar $f=kQ\mathbf x+\mathbf b$ (odvodíme dále), kde $k>0$ a $Q$ zachovává vzdálenosti. Proto ji lze rozložit na \textbf{stejnolehlost s kladným koeficientem a shodnost}. Pokud shodnost zachovává orientaci, jde o přímou podobnost; pokud ji obrací, jde o nepřímou. Přímá shodnost v rovině je identita, posunutí či otočení; nepřímá je osová nebo posunutá osová souměrnost. Věta od spolužačky je tedy věcně blízko správnému tvrzení, ale sama \emph{přímá shodnost} není obecně vlastní podobnost -- chybí nenulový faktor škálování odlišný od $1$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.83]
+ \coordinate (A) at (-4.2,0); \coordinate (B) at (-2.65,0); \coordinate (C) at (-3.74,1.55);
+ \draw[very thick,defblue,-{Stealth[length=2mm]}] (A)--(B)--(C)--cycle;
+ \fill (A) circle(1.8pt) node[below] {$A$};\fill (B) circle(1.8pt) node[below] {$B$};\fill (C) circle(1.8pt) node[above] {$C$};
+ \begin{scope}[shift={(1.1,-.15)},rotate=20,scale=1.4]
+  \coordinate (A1) at (-1,0);\coordinate (B1) at (.55,0);\coordinate (C1) at (-.54,1.55);
+  \draw[very thick,constructgreen,-{Stealth[length=2mm]}] (A1)--(B1)--(C1)--cycle;
+  \fill (A1) circle(1.5pt) node[below] {$A'$};\fill (B1) circle(1.5pt) node[below] {$B'$};\fill (C1) circle(1.5pt) node[above] {$C'$};
+ \end{scope}
+ \node at (-3.4,-.95) {původní};\node at (1,-.95) {přímá podobnost, $k=1{,}4$};
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}{podobnost je prostá}
+Je-li $A\neq B$, pak $|AB|>0$. Z definice podobnosti platí
+\[|f(A)f(B)|=k|AB|>0,\]
+a tedy $f(A)\neq f(B)$. Obrazy různých bodů nemohou splynout.
+\end{theorem}
+
+\sectiontitle{5. Vlastnosti podobnosti a jejich zdůvodnění}
+
+\begin{theorem}{základní vlastnosti podobnosti}
+Podobnost zachovává \textbf{incidenci, uspořádání bodů na přímce, rovnoběžnost, dělicí poměr, středy úseček, dvojpoměr, poměry délek a velikosti úhlů}. Délky obecně násobí číslem $k$ a obsahy číslem $k^2$; jejich číselné hodnoty tedy pro $k\neq1$ nezachovává.
+\end{theorem}
+
+\subt{Zachování uspořádání a incidence}
+
+Nechť $C$ leží mezi různými body $A,B$. Pak
+\[|AB|=|AC|+|CB|.\]
+Po vynásobení $k$ dostáváme
+\[|A'B'|=|A'C'|+|C'B'|.\]
+Rovnost v trojúhelníkové nerovnosti nastává právě tehdy, když $A',C',B'$ leží na jedné přímce v tomto pořadí. Tedy $C'$ leží mezi $A'$ a $B'$ a obraz úsečky $AB$ leží na úsečce $A'B'$. Stejnou argumentací získáme celou přímku. Podobnost tak zachovává kolinearitu i incidenci.
+
+\subt{Zachování dělicího poměru}
+
+Pro tři kolineární body $A,B,C$ platí
+\[(AB;C)=\frac{\overline{AC}}{\overline{BC}},\]
+kde pruh označuje orientované délky na společné přímce. Podobnost zachová pořadí a násobí absolutní hodnoty obou orientovaných délek týmž kladným číslem $k$. Proto
+\[
+(A'B';C')=\frac{k\overline{AC}}{k\overline{BC}}=\frac{\overline{AC}}{\overline{BC}}=(AB;C).
+\]
+\textbf{Důsledek:} je-li $C$ střed úsečky $AB$, pak $(AB;C)=-1$, a tedy i $(A'B';C')=-1$. Obraz středu je opět středem obrazu úsečky. Dvojpoměr se zachovává proto, že je podílem dvou dělicích poměrů:
+\[\frac{(AB;C)}{(AB;D)}=\frac{(A'B';C')}{(A'B';D')}.\]
+
+\subt{Zachování velikostí úhlů}
+
+Uvažujme úhel $\alpha=\angle BAC$ s nenulovými délkami $a=|BC|$, $b=|CA|$, $c=|AB|$. Kosinová věta dává
+\[\cos\alpha=\frac{b^2+c^2-a^2}{2bc}.\]
+Po podobnosti jsou odpovídající délky $a'=ka$, $b'=kb$, $c'=kc$. Proto
+\[
+\cos\alpha'=\frac{k^2b^2+k^2c^2-k^2a^2}{2k^2bc}=
+\frac{b^2+c^2-a^2}{2bc}=\cos\alpha.
+\]
+Pro velikosti neorientovaných úhlů v $\langle 0;\pi\rangle$ je kosinus prostý, a tudíž $\alpha'=\alpha$. Tím je dokázáno zachování velikosti úhlu; u nepřímé podobnosti se může obrátit jeho \emph{orientace}.
+
+\subt{Poměry délek, rovnoběžnost, obsahy}
+
+Pro libovolné dvě nenulové úsečky platí
+\[\frac{|A'B'|}{|C'D'|}=\frac{k|AB|}{k|CD|}=\frac{|AB|}{|CD|}.\]
+Poměry délek se tedy zachovávají. Také rovnoběžnost se zachovává, protože rovnoběžné přímky mají shodný úhel směru $0$ (modulo $\pi$) a podobnost zachovává úhly.
+
+Obsah trojúhelníku vypočteme pomocí dvou stran a sevřeného úhlu:
+\[S=\frac12 ab\sin\gamma.\]
+Po podobnosti
+\[S'=\frac12(ka)(kb)\sin\gamma=k^2S.\]
+Rozkladem mnohoúhelníku na trojúhelníky plyne stejný vztah pro všechny mnohoúhelníky. Obecně tedy $S'=k^2S$, nikoli $S'=kS$.
+
+\begin{note}{Přehled vztahů mezi geometrickými zobrazeními}
+{\small
+\begin{center}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Vlastnost} & \textbf{Kolineace} & \textbf{Afinita} & \textbf{Podobnost} & \textbf{Shodnost}\\
+\midrule
+incidence & ano & ano & ano & ano\\
+dvojpoměr & ano & ano & ano & ano\\
+dělicí poměr & obecně ne & ano & ano & ano\\
+střed úsečky & obecně ne & ano & ano & ano\\
+rovnoběžnost & obecně ne & ano & ano & ano\\
+velikost úhlu & obecně ne & obecně ne & ano & ano\\
+délka & obecně ne & obecně ne & obecně ne & ano\\
+obsah & obecně ne & obecně ne & obecně ne & ano\\
+\bottomrule
+\end{tabular}
+\end{center}
+\par\noindent\textit{Poznámka:} Zachování délky či obsahu znamená zachování jejich číselné hodnoty. Při podobnosti se délky násobí $k$ a obsahy $k^2$.
+}
+\end{note}
+
+\sectiontitle{6. Podobné útvary a věty o podobnosti trojúhelníků}
+
+\begin{definition}{podobné útvary}
+Útvary $P_1,P_2$ nazýváme \textbf{podobné}, existuje-li podobnost $f$, pro kterou $f(P_1)=P_2$. Značíme $P_1\sim P_2$.
+\end{definition}
+
+\begin{theorem}{kritéria podobnosti trojúhelníků}
+Dva trojúhelníky jsou podobné, jestliže mají odpovídající:
+\begin{enumerate}
+\item \textbf{sss} -- všechny tři poměry stran shodné;
+\item \textbf{sus} -- poměry dvou stran shodné a úhel jimi sevřený stejný;
+\item \textbf{uu} -- dva vnitřní úhly stejné;
+\item \textbf{Ssu} -- dva poměry stran shodné a stejný úhel \emph{proti delší} z obou uvedených stran.
+\end{enumerate}
+\end{theorem}
+
+\subt{Proč platí sss}
+
+Předpokládejme $a'=ka$, $b'=kb$, $c'=kc$ pro jediné $k>0$. Z kosinové věty máme
+\[\cos\alpha'=\frac{b'^2+c'^2-a'^2}{2b'c'}
+=\frac{k^2b^2+k^2c^2-k^2a^2}{2k^2bc}=\cos\alpha.\]
+Proto $\alpha'=\alpha$. Dvojice stran $b,c$ a $b',c'$ mají stejný poměr a sevřený úhel je stejný; podobnost tedy plyne z kritéria sus.
+
+\subt{Proč stačí podobnost podle uu}
+
+Nechť mají $\triangle ABC$ a $\triangle A'B'C'$ stejné úhly při $A,A'$ a při $B,B'$. Ze součtu úhlů se shoduje také třetí úhel. Ze sinové věty pak
+\[
+a:b:c=\sin\alpha:\sin\beta:\sin\gamma
+=a':b':c'.\]
+Existuje proto jedno číslo $k>0$ s $a'=ka$, $b'=kb$, $c'=kc$. Trojúhelníky jsou podobné podle definice podobnosti a věty sss.
+
+\subt{Proč platí sus}
+
+Nechť $\angle A=\angle A'$ a $b'/b=c'/c=k$. Zvětšíme-li trojúhelník $ABC$ stejnolehlostí s koeficientem $k$ a případně jej otočíme či překlopíme tak, aby se odpovídající ramena úhlů překryla, leží nové body $B,C$ na týchž ramenech jako $B',C'$ a ve stejných vzdálenostech od vrcholu. Trojúhelníky proto splynou. Jde tedy o podobné trojúhelníky.
+
+\begin{note}{Proč v kritériu Ssu záleží na delší straně}
+U údaje \emph{dvě strany a úhel proti kratší} může existovat dvojí řešení (známý nejednoznačný případ $ssu$). Sinová věta totiž vede k rovnici $\sin\beta=t$ a úhly $\beta$ a $\pi-\beta$ mají stejný sinus. Pokud je však známý úhel proti \emph{delší} straně, druhá možnost odporuje součtu úhlů nebo uspořádání stran a nevznikají dva různé trojúhelníky. Například při $a=5$, $b=7$ a $\alpha=30^\circ$ máme $\sin\beta=7/10$; vyhovují dva úhly $\beta\doteq44{,}4^\circ$ a $135{,}6^\circ$ a vzniknou dva trojúhelníky. Proto Zambojův materiál výslovně zdůrazňuje \emph{delší} stranu.
+\end{note}
+
+\subt{Srovnání dvou konkrétních trojúhelníků}
+
+\begin{center}
+\begin{tikzpicture}[scale=.92]
+ \coordinate (A) at (-3.4,0);\coordinate (B) at (-1.7,0);\coordinate (C) at (-2.95,1.45);
+ \coordinate (Ap) at (.20,-.2);\coordinate (Bp) at (2.75,-.2);\coordinate (Cp) at (.875,1.975);
+ \draw[very thick,defblue] (A)--(B)--(C)--cycle;
+ \draw[very thick,constructgreen] (Ap)--(Bp)--(Cp)--cycle;
+ \fill (A) circle(1.8pt) node[below] {$A$};\fill (B) circle(1.8pt) node[below] {$B$};\fill (C) circle(1.8pt) node[above] {$C$};
+ \fill (Ap) circle(1.8pt) node[below] {$A'$};\fill (Bp) circle(1.8pt) node[below] {$B'$};\fill (Cp) circle(1.8pt) node[above] {$C'$};
+ \node at (-2.5,-1.0) {délka $c$};\node at (1.48,-1.0) {délka $c'=1{,}5c$};
+\end{tikzpicture}
+\end{center}
+
+V obrázku je druhý trojúhelník výsledkem zvětšení prvního v koeficientu $k=3/2$ a posunutí. Všechny jeho strany mají $1{,}5$násobnou délku a všechny odpovídající úhly zůstávají stejně velké.
+
+\sectiontitle{7. Určenost podobnosti}
+
+\begin{theorem}{určenost podobnosti}
+V rovině je podobnost jednoznačně určena
+\begin{enumerate}
+ \item \textbf{dvěma páry různých odpovídajících si bodů a určením orientace} (přímá nebo nepřímá podobnost);
+ \item \textbf{třemi páry nekolineárních odpovídajících si bodů}, pokud mezi nimi existuje podobnost.
+\end{enumerate}
+\end{theorem}
+
+\textbf{Vysvětlení první možnosti.} Nechť $A\neq B$ a jejich požadované obrazy jsou $A'\neq B'$. Nejdříve je určen koeficient
+\[k=\frac{|A'B'|}{|AB|}.\]
+Pomocí posunutí a otočení lze úsečku $AB$ převést na $A'B'$, a tím získáme jednu přímou podobnost. Jestliže pak složíme toto zobrazení se zrcadlením podle přímky $A'B'$, získáme jinou, nepřímou podobnost se stejnými obrazy $A,B$. Volba orientace tedy odlišuje právě tyto dvě možnosti.
+
+\textbf{Vysvětlení druhé možnosti.} Když známe ještě obraz bodu $C\notin AB$, není možné zaměnit jednu orientaci za druhou: odraz podle $A'B'$ by poslal obraz $C$ na opačnou stranu. Proto tři nekolineární dvojice určují podobnost jednoznačně, jsou-li slučitelné s jedním společným koeficientem.
+
+
+\subt{Dvě dvojice bodů u přímé podobnosti -- podrobný důkaz}
+\begin{theorem}{určenost přímé podobnosti dvěma páry bodů}
+Nechť $A\neq B$ a $A'\neq B'$ jsou body roviny. Existuje právě jedna \textbf{přímá} podobnost $f$ splňující $f(A)=A'$, $f(B)=B'$. Její koeficient je
+\[k=\frac{|A'B'|}{|AB|}.\]
+\end{theorem}
+\textbf{Důkaz existence.} Nejdříve sestrojíme stejnolehlost $H(A;k)$. Bod $A$ zůstane na místě a bod $B$ přejde do bodu $B_0$ na polopřímce $AB$ s $|AB_0|=k|AB|$. Úsečky $AB_0$ a $A'B'$ mají stejnou délku. Existuje tedy přímá shodnost (posunutí a případně otočení), která uspořádanou dvojici $A,B_0$ převede na $A',B'$. Její složení s $H(A;k)$ je hledanou přímou podobností.
+
+\textbf{Důkaz jednoznačnosti.} Předpokládejme dvě taková zobrazení $f,g$. Potom $g^{-1}\circ f$ je přímá shodnost, která fixuje dva různé body $A,B$. Přímá shodnost roviny s dvěma různými samodružnými body musí být identita: nenulové posunutí nemá samodružný bod a nenulové otočení má nejvýše jeden. Tedy $f=g$.
+
+\begin{note}{Geometrická poloha úseček $AB$ a $A'B'$}
+Jsou-li úsečky $AB$ a $A'B'$ \textbf{rovnoběžné se stejně orientovanými směrovými vektory}, jde v případě vlastní přímé podobnosti přímo o stejnolehlost s $\lambda=k>0$. Jsou-li směrové vektory opačné, může jít o stejnolehlost se záporným koeficientem $\lambda=-k$ (která je také přímou podobností). Jsou-li jejich nositelky různoběžné, jde o otočení spojené se stejnolehlostí, nikoli obecně o stejnolehlost. \textbf{Průsečík přímek $AB$ a $A'B'$ nemusí být středem podobnosti.} Střed lze sestrojit nebo určit z rovnice pevného bodu, uvedené v analytické části.
+\end{note}
+
+\sectiontitle{8. Analytické zavedení podobnosti}
+
+Pro analytický zápis budeme potřebovat několik pojmů z lineární algebry. Nejdříve je vysvětlíme na konkrétních dvousložkových vektorech, až potom přejdeme k obecnému zápisu.
+
+\subt{Souřadnice, vektory a jejich délka}
+Bod $X=(x_1,x_2)$ popisujeme dvěma souřadnicemi. Vektor $\mathbf u=(u_1,u_2)$ vyjadřuje směr a velikost posunutí. Má-li bod $A=(1,2)$ a bod $B=(4,6)$, pak
+\[\overrightarrow{AB}=B-A=(3,4).\]
+Pythagorova věta říká, že vzdálenost $A,B$ je $5$. Stejně definujeme \textbf{normu} (délku) každého vektoru:
+\begin{definition}{norma vektoru a skalární součin}
+Pro $\mathbf u=(u_1,u_2)$ a $\mathbf v=(v_1,v_2)$ definujeme
+\[\boxed{\|\mathbf u\|=\sqrt{u_1^2+u_2^2},\qquad \mathbf u\cdot\mathbf v=u_1v_1+u_2v_2.}\]
+Dvojice svislých čar $\|\mathbf u\|$ znamená \textbf{délku vektoru}, nikoli „velikost jeho velikosti“. Jedny čáry $|AB|$ používáme pro vzdálenost bodů, dvojité čáry pro normu vektoru; jejich číselné hodnoty jsou stejné: $|AB|=\|B-A\|$.
+\end{definition}
+Například $\|(3,4)\|=5$ a $(3,4)\cdot(1,0)=3$; zároveň platí $\|\mathbf u\|^2=\mathbf u\cdot\mathbf u$.
+
+\subt{Co je matice a jak ji násobíme vektorem}
+Dvě lineární rovnice lze zapsat jedinou maticovou rovnicí:
+\[\begin{pmatrix}x'_1\\x'_2\end{pmatrix}=
+\underbrace{\begin{pmatrix}a&b\\c&d\end{pmatrix}}_{M}
+\begin{pmatrix}x_1\\x_2\end{pmatrix}
+=\begin{pmatrix}ax_1+bx_2\\cx_1+dx_2\end{pmatrix}.\]
+Například matice $\begin{psmallmatrix}2&0\\0&2\end{psmallmatrix}$ zdvojnásobuje oba souřadnicové směry. Přidáme-li ještě vektor $\mathbf b$, dostaneme afinní předpis $\mathbf x'=M\mathbf x+\mathbf b$.
+
+\begin{definition}{transponovaná matice}
+\textbf{Transponovanou matici} $Q^T$ získáme výměnou řádků a sloupců:
+\[Q=\begin{pmatrix}a&b\\c&d\end{pmatrix}
+\quad\Longrightarrow\quad
+\boxed{Q^T=\begin{pmatrix}a&c\\b&d\end{pmatrix}.}\]
+Tedy prvek v řádku $i$ a sloupci $j$ se přesune do řádku $j$ a sloupce $i$.
+\end{definition}
+
+\subt{Matice otočení a osové souměrnosti}
+Otočení proti směru hodinových ručiček o úhel $\varphi$ je popsáno maticí
+\[R_\varphi=\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix}.\]
+Zvlášť pro $\varphi=90^\circ$:
+\[R_{90^\circ}=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad R_{90^\circ}(2,1)=(-1,2).\]
+Osová souměrnost podle osy $x$ má matici
+\[Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad Z(2,1)=(2,-1).\]
+Obě zobrazení zachovávají vzdálenost; první zachovává orientaci a druhé ji obrací.
+
+\begin{definition}{ortogonální matice}
+Matice $Q$ je \textbf{ortogonální}, jestliže
+\[\boxed{Q^TQ=I,\qquad I=\begin{pmatrix}1&0\\0&1\end{pmatrix}.}\]
+Rovnost říká, že $Q^T$ je inverzní matice k $Q$, tedy $Q^{-1}=Q^T$. Geometricky taková matice zachovává délky a úhly vektorů.
+\end{definition}
+\textbf{Ověření na otočení o $90^\circ$.} Platí
+\[Q^TQ=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\begin{pmatrix}0&-1\\1&0\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}=I.\]
+Pro libovolný $\mathbf u$ dostáváme
+\[\|Q\mathbf u\|^2=(Q\mathbf u)^T(Q\mathbf u)=\mathbf u^TQ^TQ\mathbf u=\mathbf u^T\mathbf u=\|\mathbf u\|^2.\]
+Normy jsou nezáporné, tedy $\|Q\mathbf u\|=\|\mathbf u\|$. Současně $\det Q=1$ pro otočení a $\det Q=-1$ pro osové souměrnosti (zde $\det\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}=ad-bc$).
+
+\begin{theorem}{analytický tvar podobnosti}
+Každá podobnost v eukleidovské rovině má při volbě kartézských souřadnic právě tvar
+\[\boxed{f(\mathbf x)=kQ\mathbf x+\mathbf b,\qquad k>0,\quad Q^TQ=I.}\]
+Zde $k$ je koeficient podobnosti, $Q$ je matice otočení či osové souměrnosti (obecně ortogonální matice) a $\mathbf b$ vyjadřuje posunutí. Podobnost je přímá právě při $\det Q=1$, nepřímá při $\det Q=-1$.
+\end{theorem}
+
+\textbf{Důkaz, že tento předpis skutečně dává podobnost.} Pro body $A,B$ se souřadnicovými vektory $\mathbf a,\mathbf b_0$ (abychom nepletli posunutí $\mathbf b$) je
+\[f(\mathbf a)-f(\mathbf b_0)=kQ(\mathbf a-\mathbf b_0).\]
+Posunutí se odečtením zruší. Vezmeme normu:
+\[\|f(\mathbf a)-f(\mathbf b_0)\|=k\|Q(\mathbf a-\mathbf b_0)\|=k\|\mathbf a-\mathbf b_0\|.\]
+To je přímo definiční vztah podobnosti.
+
+\textbf{Důkaz obráceně, proč každá podobnost má tento tvar.} Mějme libovolnou podobnost $f$ s koeficientem $k$ a položme
+\[g(\mathbf x)=\frac{f(\mathbf x)-f(\mathbf0)}{k}.\]
+Pak $g(\mathbf0)=\mathbf0$ a pro všechny body platí
+\[\|g(\mathbf x)-g(\mathbf y)\|=\|\mathbf x-\mathbf y\|.\]
+Tedy $g$ zachovává vzdálenosti a počátek. Ze vztahu
+\[2\mathbf x\cdot\mathbf y=\|\mathbf x\|^2+\|\mathbf y\|^2-\|\mathbf x-\mathbf y\|^2\]
+vyplývá, že zachovává i skalární součin: $g(\mathbf x)\cdot g(\mathbf y)=\mathbf x\cdot\mathbf y$. Vezměme základní vektory $\mathbf e_1=(1,0)$, $\mathbf e_2=(0,1)$. Obrazy $g(\mathbf e_1)$ a $g(\mathbf e_2)$ jsou jednotkové a kolmé. Sestavíme z nich sloupce matice $Q$; pak $Q^TQ=I$.
+
+Má-li $\mathbf x=(x_1,x_2)$, jeho souřadnice vzhledem k této ortonormální dvojici určíme skalárními součiny:
+\[g(\mathbf x)\cdot g(\mathbf e_i)=\mathbf x\cdot\mathbf e_i=x_i.\]
+Proto musí $g(\mathbf x)=x_1g(\mathbf e_1)+x_2g(\mathbf e_2)=Q\mathbf x$; dosazením zpět dostáváme $f(\mathbf x)=kQ\mathbf x+f(\mathbf0)$. $\square$
+
+\subt{Proč je to více než „jen nějaký vzorec“}
+Matice $Q$ mění pouze orientaci či směr útvaru, \emph{nezvětšuje} jeho délky. Skalár $k$ násobí všechny délky stejným poměrem. Vektor $\mathbf b$ přesune celý útvar na jiné místo. Pro analýzu neznámé podobnosti tak přirozeně rozložíme pohyb do tří známých operací: \textbf{otočení nebo zrcadlení + změna měřítka + posunutí}.
+
+\subt{Konkrétní příklad krok za krokem}
+Nechť nejprve otočíme bod o $90^\circ$ proti směru hodinových ručiček, poté jeho vzdálenosti od počátku zdvojnásobíme a nakonec posuneme o $(3,-1)$. Předpis je
+\[f(\mathbf x)=2\begin{pmatrix}0&-1\\1&0\end{pmatrix}\mathbf x+\begin{pmatrix}3\\-1\end{pmatrix}.\]
+Pro $X=(2,1)$ dostaneme:
+\[\underbrace{\binom{2}{1}}_{\text{výchozí bod}}\longmapsto
+\underbrace{\binom{-1}{2}}_{\text{otočení}}\longmapsto
+\underbrace{\binom{-2}{4}}_{\text{zvětšení}}\longmapsto
+\underbrace{\binom{1}{3}}_{\text{posunutí}}.\]
+Je to přímá vlastní podobnost s koeficientem $k=2$. Při zrcadlení by se změnilo znaménko determinantu $Q$ na $-1$, a šlo by o nepřímou podobnost.
+
+\sectiontitle{9. Skládání podobností, grupy a Mongeova grupa}
+
+Skládání geometrických zobrazení znamená, že na bod nejprve použijeme jedno zobrazení a na jeho obraz další. Zapisujeme $g\circ f$, tedy $g(f(X))$.
+
+\begin{definition}{grupoid, pologrupa, monoid a grupa}
+\textbf{Grupoid} v elementární algebře (též magma) je neprázdná množina $G$ s jednou \textbf{uzavřenou binární operací} $\ast$: $a,b\in G\Rightarrow a\ast b\in G$.
+
+\textbf{Pologrupa} je grupoid s asociativní operací: $(a\ast b)\ast c=a\ast(b\ast c)$.
+
+\textbf{Monoid} je pologrupa obsahující neutrální prvek $e$: $e\ast a=a\ast e=a$.
+
+\textbf{Grupa} je monoid, v němž má každý $a$ inverzní prvek $a^{-1}$: $a\ast a^{-1}=a^{-1}\ast a=e$.
+\end{definition}
+Termín \emph{grupoid} má také jiný význam v teorii kategorií; tam jde o kategorii, ve které jsou všechny morfismy invertibilní. Termín \emph{polygrupa} se používá v teorii hyperoperací, není to další běžný stupeň tohoto řetězce. Pro naše skládání zobrazení budeme potřebovat standardní čtyři pojmy výše.
+
+\begin{theorem}{všechna podobná zobrazení roviny tvoří grupu}
+Množina všech podobností roviny je grupou vzhledem ke skládání zobrazení.
+\end{theorem}
+\textbf{Důkaz po jednotlivých axiomech.}
+
+\textit{Uzavřenost.} Mají-li podobnosti $f,g$ koeficienty $k_1,k_2$, pak
+\[|g(f(A))g(f(B))|=k_2|f(A)f(B)|=k_2k_1|AB|.\]
+Složení je opět podobnost (s koeficientem $k_1k_2>0$).
+
+\textit{Asociativita.} Pro libovolný bod $X$ platí
+\[((h\circ g)\circ f)(X)=h(g(f(X)))=(h\circ(g\circ f))(X).\]
+
+\textit{Neutrální prvek.} Identické zobrazení $\mathrm{id}(X)=X$ je podobnost s $k=1$ a $\mathrm{id}\circ f=f=f\circ\mathrm{id}$.
+
+\textit{Inverzní prvek.} Podobnost je bijekce; z analytického předpisu $f(\mathbf x)=kQ\mathbf x+\mathbf b$ přímo řešíme
+\[\boxed{f^{-1}(\mathbf y)=\frac1kQ^T(\mathbf y-\mathbf b).}\]
+Protože $Q^T$ je opět ortogonální, je inverze také podobnost a její koeficient je $\frac1k$. Tím jsou dokázány všechny axiomy grupy. $\square$
+
+\begin{note}{Podgrupy a komutativita}
+Přímé podobnosti tvoří podgrupu všech podobností. Shodnosti tvoří jinou podgrupu (všechny mají $k=1$). Obecná grupa podobností \textbf{není komutativní}: otočení a posunutí v různém pořadí zpravidla dávají jiný výsledek.
+\end{note}
+
+\subt{Mongeova grupa: proč nestačí jen stejnolehlosti}
+Složíme-li dvě stejnolehlosti s \emph{různými} středy, nemusí být výsledkem opět stejnolehlost: může vzniknout \textbf{posunutí}. Přidáním všech posunutí dostaneme uzavřenou strukturu.
+
+\begin{definition}{Mongeova grupa}
+\textbf{Mongeova grupa} roviny je grupa všech stejnolehlostí a translací (posunutí) vzhledem ke skládání. Její prvky lze jednotně zapsat
+\[\boxed{f(\mathbf x)=\lambda\mathbf x+\mathbf b,\quad\lambda\in\R\setminus\{0\},\quad\mathbf b\in\R^2.}\]
+Pro $\lambda=1$ jde o translaci; pro $\lambda\neq1$ jde o stejnolehlost s jednoznačným středem $S=\frac{\mathbf b}{1-\lambda}$. Identita patří do obou popisů.
+\end{definition}
+
+\begin{theorem}{Mongeova věta o skládání stejnolehlostí}
+Složení dvou stejnolehlostí je buď stejnolehlost, nebo posunutí. Mají-li dvě stejnolehlosti různá středy $S_1,S_2$ a výsledná stejnolehlost střed $S$, leží body $S_1,S_2,S$ na jedné přímce.
+\end{theorem}
+\textbf{Důkaz.} Označme
+\[H_i(\mathbf x)=\lambda_i\mathbf x+(1-\lambda_i)\mathbf s_i,\qquad i=1,2.\]
+Po složení dostaneme
+\[H_2(H_1(\mathbf x))=\lambda_1\lambda_2\mathbf x+\underbrace{\lambda_2(1-\lambda_1)\mathbf s_1+(1-\lambda_2)\mathbf s_2}_{\mathbf c}.\]
+Je-li $\lambda_1\lambda_2=1$, výsledkem je posunutí $\mathbf x\mapsto\mathbf x+\mathbf c$. Je-li $\lambda_1\lambda_2\neq1$, upravíme předpis do tvaru
+\[\lambda_1\lambda_2(\mathbf x-\mathbf s)+\mathbf s,\qquad
+\mathbf s=\frac{\lambda_2(1-\lambda_1)\mathbf s_1+(1-\lambda_2)\mathbf s_2}{1-\lambda_1\lambda_2}.\]
+Koeficienty u $\mathbf s_1$ a $\mathbf s_2$ dávají v součtu $1$; bod $S$ je tedy jejich \emph{afinní kombinací}, a proto leží na přímce $S_1S_2$. $\square$
+
+\textbf{Grupové axiomy Mongeovy grupy.} Zapsaná zobrazení jsou uzavřená na skládání, skládání je asociativní, identita má $\lambda=1,\mathbf b=\mathbf0$ a inverze má předpis $f^{-1}(\mathbf y)=\frac1\lambda\mathbf y-\frac1\lambda\mathbf b$. Mongeova grupa proto skutečně je grupa; obecně opět není komutativní.
+
+\sectiontitle{10. Stejnolehlost neboli homotetie}
+
+Dosud jsme mluvili o libovolné podobnosti, která může obsahovat otočení, zrcadlení i posunutí. U \textbf{stejnolehlosti} navíc existuje jeden pevný bod, ze kterého se všechny obrazy bodů měří stejným násobkem.
+
+\begin{definition}{stejnolehlost (homotetie)}
+Pro daný střed $S$ a číslo $\lambda\in\R\setminus\{0\}$ je \textbf{stejnolehlost} $H(S;\lambda)$ zobrazení, které každému bodu $X$ přiřazuje bod $X'$ tak, že
+\[
+\boxed{\vct{SX'}=\lambda\,\vct{SX}.}
+\]
+Pro střed platí $H(S;\lambda)(S)=S$. Číslo $\lambda$ je \textbf{koeficient stejnolehlosti}.
+\end{definition}
+
+Na rozdíl od koeficientu podobnosti $k$, který je vždy kladný, může být $\lambda$ i záporné. Znaménko určuje, na které polopřímce vůči středu $S$ obraz leží:
+\begin{itemize}
+\item $\lambda>0$: $X'$ leží na polopřímce $SX$;
+\item $\lambda<0$: $X'$ leží na opačné polopřímce;
+\item $\lambda=1$: identita;
+\item $\lambda=-1$: středová souměrnost;
+\item $0<|\lambda|<1$: zmenšení, $|\lambda|>1$: zvětšení.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=.88]
+ \begin{scope}[shift={(-3.5,0)}]
+  \coordinate (S) at (0,0);\coordinate (X) at (1.2,1);\coordinate (Xp) at (2.25,1.875);
+  \draw[gray,dashed] (S)--(2.65,2.21);
+  \draw[very thick,constructgreen,-{Stealth[length=2mm]}] (X)--(Xp);
+  \fill (S) circle(2pt) node[below left] {$S$};\fill (X) circle(2pt) node[above left] {$X$};\fill (Xp) circle(2pt) node[above] {$X'$};
+  \node at (0,-1.3) {$\lambda=\frac{15}{8}>0$};
+ \end{scope}
+ \begin{scope}[shift={(3.1,0)}]
+  \coordinate (S) at (0,0);\coordinate (X) at (1.4,1.05);\coordinate (Xp) at (-2.1,-1.575);
+  \draw[gray,dashed] (Xp)--(X);
+  \draw[very thick,chapterred,-{Stealth[length=2mm]}] (S)--(Xp);
+  \fill (S) circle(2pt) node[below right] {$S$};\fill (X) circle(2pt) node[above right] {$X$};\fill (Xp) circle(2pt) node[below] {$X'$};
+  \node at (0,-2.2) {$\lambda=-\frac32<0$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}{stejnolehlost je podobností}
+Stejnolehlost $H(S;\lambda)$ je podobnost s koeficientem
+\[\boxed{k=|\lambda|.}\]
+\end{theorem}
+\textbf{Důkaz.} Pro libovolné body $A,B$ odečteme dvě rovnice definující stejnolehlost:
+\[
+\vct{SA'}=\lambda\vct{SA},\qquad \vct{SB'}=\lambda\vct{SB}.
+\]
+Proto
+\[
+\vct{A'B'}=\vct{SB'}-\vct{SA'}=\lambda(\vct{SB}-\vct{SA})=\lambda\vct{AB}.
+\]
+Po přechodu k délkám dostáváme
+\[|A'B'|=|\lambda|\,|AB|,\]
+což je definice podobnosti s koeficientem $k=|\lambda|$.
+
+\begin{note}{Záporný koeficient neznačí nepřímou podobnost}
+Jestliže $\lambda<0$, vektory $\vct{SX}$ a $\vct{SX'}$ mají opačnou orientaci. V \emph{rovině} však stejnolehlost orientaci celých útvarů \textbf{zachovává}, protože $\det(\lambda I)=\lambda^2>0$. Negativní stejnolehlost je tedy \textbf{přímá podobnost}: je složením kladné stejnolehlosti a otočení o $180^\circ$.
+\end{note}
+
+\subt{Analytické vyjádření stejnolehlosti}
+
+Je-li $S=(s_1,s_2)$, $X=(x,y)$, pak rovnice $\vct{SX'}=\lambda\vct{SX}$ dává
+\[
+\boxed{\begin{aligned}
+x'&=s_1+\lambda(x-s_1)=\lambda x+(1-\lambda)s_1,\\
+y'&=s_2+\lambda(y-s_2)=\lambda y+(1-\lambda)s_2.
+\end{aligned}}
+\]
+V maticovém zápisu
+\[\boxed{\mathbf x'=\lambda I\,\mathbf x+(1-\lambda)\mathbf s.}\]
+Je tak přímo vidět, že jde o afinitu s maticí $M=\lambda I$ a současně o podobnost s koeficientem $|\lambda|$.
+
+\sectiontitle{11. Samodružné prvky a vlastnosti stejnolehlosti}
+
+\begin{theorem}{samodružné prvky při $\lambda\neq1$}
+Je-li $\lambda\neq0,1$, potom
+\begin{enumerate}
+ \item \textbf{jediným samodružným bodem} je střed $S$;
+ \item \textbf{samodružnými přímkami} jsou všechny přímky procházející $S$;
+ \item \textbf{všechny směry} přímek jsou samodružné;
+ \item přímka neprocházející $S$ se zobrazí na \textbf{rovnoběžnou přímku}.
+\end{enumerate}
+\end{theorem}
+\textbf{Důkaz prvního tvrzení.} Je-li $X'=X$, pak
+\[\vct{SX}=\lambda\vct{SX}\quad\Longrightarrow\quad(1-\lambda)\vct{SX}=\vec0.\]
+Při $\lambda\neq1$ odtud $\vct{SX}=\vec0$, tedy $X=S$. Naopak střed je samodružný vždy.
+
+\textbf{Důkaz tvrzení o přímkách.} Jestliže $S\in p$, pak každému bodu $X\in p$ odpovídá $X'$ ležící na přímce $SX=p$. Přímka se tedy zobrazí sama na sebe. Jestliže $S\notin p$ a $A,B\in p$, pak jsme již dokázali $\vct{A'B'}=\lambda\vct{AB}$. Přímky $AB$ a $A'B'$ jsou proto rovnoběžné. Při $\lambda\neq1$ se nemohou překrývat, jinak by tato přímka procházela středem.
+
+\begin{center}
+\begin{tikzpicture}[scale=.90]
+ \coordinate (S) at (-4.2,-.1);
+ \coordinate (A) at (-1.4,1.05);\coordinate (B) at (1.0,1.05);\coordinate (C) at (-.5,2.55);
+ \coordinate (Ap) at ($(S)!1.45!(A)$);\coordinate (Bp) at ($(S)!1.45!(B)$);\coordinate (Cp) at ($(S)!1.45!(C)$);
+ \draw[gray,dashed] (S)--($(S)!1.62!(A)$) (S)--($(S)!1.62!(B)$) (S)--($(S)!1.56!(C)$);
+ \draw[thick,defblue] (A)--(B)--(C)--cycle;
+ \draw[thick,constructgreen] (Ap)--(Bp)--(Cp)--cycle;
+ \fill (S) circle(2pt) node[below] {$S$};
+ \foreach \p/\lab/\where in {A/A/below,B/B/below,C/C/above,Ap/A'/below,Bp/B'/right,Cp/C'/above}{\fill (\p) circle(1.8pt) node[\where] {$\lab$};}
+ \node[constructgreen] at (3.55,3.1) {$\lambda=1{,}45$};
+\end{tikzpicture}
+\end{center}
+
+\begin{note}{Stejnolehlost jako speciální středová kolineace}
+V projektivním rozšíření lze stejnolehlost s $\lambda\neq1$ chápat jako \textbf{středovou kolineaci se středem $S$ a nevlastní osou}. Odpovídající si body $X,X'$ leží na přímkách procházejících $S$ a obrazy přímek neprocházejících $S$ jsou rovnoběžné s původními, tedy mají společné nevlastní body. V obyčejné eukleidovské rovině není nevlastní osa konečnou přímkou; jde proto o projektivní interpretaci, nikoli o kolineaci s konečnou osou $o$ z našich dřívějších konstrukcí.
+\end{note}
+
+\sectiontitle{12. Určenost a konstrukce stejnolehlosti}
+
+\begin{theorem}{určenost stejnolehlosti}
+Stejnolehlost je určena středem $S$ a koeficientem $\lambda\neq0$. Je-li $S$ znám a máme bod $A\neq S$ s obrazem $A'$, je-li $S,A,A'$ kolineární a $A'\neq S$, pak je určeno
+\[\lambda=\frac{\overline{SA'}}{\overline{SA}}.\]
+V nedegenerovaném případě lze stejnolehlost určit také dvěma páry odpovídajících si bodů.
+\end{theorem}
+
+\begin{construction}{obraz bodu při daném středu a koeficientu}
+Je dáno $S$, $\lambda\neq0$ a bod $X$.
+\begin{enumerate}
+ \item Sestrojíme přímku $SX$.
+ \item Je-li $\lambda>0$, naneseme na polopřímku $SX$ vzdálenost $|SX'|=\lambda|SX|$; je-li $\lambda<0$, naneseme ji na opačnou polopřímku.
+ \item Sestrojený bod $X'$ splňuje $\vct{SX'}=\lambda\vct{SX}$.
+\end{enumerate}
+Konstrukce násobku úsečky racionálním číslem se provádí pomocí rovnoběžek (Thaletovy věty); pro obecně zadaný koeficient záleží na způsobu jeho geometrického zadání.
+\end{construction}
+
+\begin{construction}{obraz bodu při znalosti $S$ a $A\mapsto A'$}
+Je dána stejnolehlost středem $S$ a párem $A\mapsto A'$, kde $A\neq S$. Pro další bod $X$:
+\begin{enumerate}
+ \item sestrojíme přímku $SX$;
+ \item bodem $A'$ vedeme rovnoběžku s $AX$;
+ \item její průsečík s přímkou $SX$ je hledaný $X'$.
+\end{enumerate}
+\textbf{Odůvodnění.} Z podobnosti trojúhelníků $SAX$ a $SA'X'$ plyne
+\[\frac{\overline{SX'}}{\overline{SX}}=\frac{\overline{SA'}}{\overline{SA}}=\lambda,\]
+proto vzniká právě obraz bodu $X$ ve stejnolehlosti.
+\end{construction}
+
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+ \coordinate (S) at (-2,-1.15);\coordinate (A) at (-.9,.55);\coordinate (X) at (1.0,.75);
+ \coordinate (Ap) at ($(S)!1.48!(A)$);\coordinate (Xp) at ($(S)!1.48!(X)$);
+ \draw[gray,dashed] (S)--($(S)!1.65!(A)$) (S)--($(S)!1.65!(X)$);
+ \draw[very thick,defblue] (A)--(X);\draw[very thick,constructgreen] (Ap)--(Xp);
+ \foreach \p/\lab/\loc in {S/S/below left,A/A/above left,X/X/above,Ap/A'/left,Xp/X'/above}{\fill (\p) circle(2pt) node[\loc] {$\lab$};}
+ \node[align=left] at (2.1,-1.0) {$AX\parallel A'X'$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Dvě dvojice obrazů.} Pro $\lambda\neq1$ a vhodnou vzájemnou polohu bodů platí $S=AA'\cap BB'$, protože spojnice odpovídajících si bodů procházejí středem. Dále $\lambda=\overline{A'B'}/\overline{AB}$, neboť $\vct{A'B'}=\lambda\vct{AB}$. Jestliže tyto spojnice splývají, lze střed dopočítat pomocí již určeného $\lambda$; u identity $\lambda=1$ není střed jednoznačně určen.
+
+\sectiontitle{13. Skládání stejnolehlostí}
+
+\begin{theorem}{grupa stejnolehlostí se společným středem}
+Všechny stejnolehlosti s pevným středem $S$ a koeficientem $\lambda\in\R\setminus\{0\}$ tvoří komutativní grupu vzhledem ke skládání. Platí
+\[\boxed{H(S;\lambda_2)\circ H(S;\lambda_1)=H(S;\lambda_1\lambda_2).}\]
+\end{theorem}
+\textbf{Důkaz.} Pro $X$ a jeho postupné obrazy $X',X''$ platí
+\[\vct{SX'}=\lambda_1\vct{SX},\qquad
+\vct{SX''}=\lambda_2\vct{SX'}=\lambda_2\lambda_1\vct{SX}.\]
+Složení je tedy opět stejnolehlost se stejným středem. Asociativita plyne ze skládání, identita odpovídá $\lambda=1$ a inverzní stejnolehlost má koeficient $1/\lambda$. Komutativita vyplývá z $\lambda_1\lambda_2=\lambda_2\lambda_1$.
+
+\sectiontitle{14. Stejnolehlost dvou kružnic a Mongeova věta}
+
+Mějme dvě kružnice $k_1(S_1,r_1)$ a $k_2(S_2,r_2)$ s poloměry $r_1,r_2>0$. Stejnolehlost převede první kružnici na druhou, právě když převede jejich středy $S_1\mapsto S_2$ a poměr poloměrů splňuje $|\lambda|=\frac{r_2}{r_1}$.
+
+\begin{theorem}{dva středy stejnolehlosti dvou kružnic}
+Jsou-li kružnice nesoustředné, existuje vždy \textbf{vnitřní střed} $I$ stejnolehlosti s koeficientem $\lambda_i=-\frac{r_2}{r_1}$. Pro $r_1\neq r_2$ existuje také \textbf{vnější střed} $E$ s koeficientem $\lambda_e=\frac{r_2}{r_1}$. Oba leží na spojnici středů kružnic. Při $r_1=r_2$ není vnější střed konečný: kladný koeficient je $1$ a příslušným zobrazením je translace.
+\end{theorem}
+\textbf{Odvození.} Stejnolehlost $H(S;\lambda)$ převádí $S_1$ na $S_2$, jestliže
+\[\mathbf s_2=\mathbf s+\lambda(\mathbf s_1-\mathbf s)=(1-\lambda)\mathbf s+\lambda\mathbf s_1.\]
+Je-li $\lambda\neq1$, pak
+\[\boxed{\mathbf s=\frac{\mathbf s_2-\lambda\mathbf s_1}{1-\lambda}.}\]
+Dosadíme $\lambda_e=\frac{r_2}{r_1}$ a $\lambda_i=-\frac{r_2}{r_1}$. Dostáváme
+\[\boxed{\mathbf e=\frac{r_1\mathbf s_2-r_2\mathbf s_1}{r_1-r_2},\qquad
+\mathbf i=\frac{r_1\mathbf s_2+r_2\mathbf s_1}{r_1+r_2}.}\]
+Vnitřní střed leží mezi $S_1,S_2$, zatímco vnější leží vně úsečky $S_1S_2$ (pro různé poloměry). Tyto body se v běžné poloze kružnic objevují jako průsečíky jejich společných vnitřních a vnějších tečen, pokud takové tečny existují.
+
+\begin{center}
+\begin{tikzpicture}[scale=.87]
+\draw[gray,dashed] (-3.3,0)--(6.3,0);
+\coordinate (S1) at (-2,0);\coordinate (S2) at (2.1,0);\coordinate (I) at (.8385,0);\coordinate (E) at (5.38,0);
+\draw[thick,defblue] (S1) circle(.9);\draw[thick,constructgreen] (S2) circle(.4);
+\foreach \n/\pos in {S1/below,S2/below,I/above,E/above}{\fill (\n) circle(2pt);}
+\node[below] at (S1) {$S_1$};\node[below] at (S2) {$S_2$};\node[above] at (I) {$I$};\node[above] at (E) {$E$};
+\node[defblue] at (-2,1.25) {$r_1$};\node[constructgreen] at (2.1,.75) {$r_2$};
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}{Mongeova věta o třech kružnicích}
+Uvažujme tři nesoustředné kružnice s \textbf{navzájem různými poloměry}. Jejich tři \textbf{vnější středy stejnolehlosti}, vždy pro jednu dvojici kružnic, leží na jedné přímce (v některých zvláštních konfiguracích mohou splývat).
+\end{theorem}
+\textbf{Důkaz skládáním.} Označme $H_{12}$ kladnou stejnolehlost převádějící první kružnici na druhou, analogicky $H_{23}$ a $H_{13}$. Koeficienty jsou $\frac{r_2}{r_1}$, $\frac{r_3}{r_2}$ a $\frac{r_3}{r_1}$. Proto $H_{23}\circ H_{12}$ převádí první střed na třetí a má kladný koeficient $\frac{r_3}{r_1}$, takže se musí rovnat jediné kladné stejnolehlosti $H_{13}$ (poloměry jsou různé). Z Mongeovy věty o skládání stejnolehlostí víme, že střed výsledné stejnolehlosti leží na přímce spojující středy obou složek. Tedy vnější středy pro dvojice $(1,2)$, $(2,3)$ a $(1,3)$ jsou kolineární. $\square$
+
+\sectiontitle{15. Trojúhelníky vzniklé stejnolehlostí}
+
+\begin{theorem}{příčkový trojúhelník}
+Označme $S_a,S_b,S_c$ středy stran $BC,CA,AB$ trojúhelníku $ABC$ a $T$ jeho těžiště. Příčkový trojúhelník $S_aS_bS_c$ je podobný $ABC$ s koeficientem $\frac{1}{2}$.
+\end{theorem}
+\textbf{První důkaz.} Zvolme stejnolehlost $H(C;\frac{1}{2})$. Pak $A\mapsto S_b$, $B\mapsto S_a$, $C\mapsto C$. Vzniká trojúhelník $S_bS_aC$, a tedy
+\[|S_aS_b|=\frac12|AB|.\]
+Analogicky $|S_aS_c|=\frac12|AC|$ a $|S_bS_c|=\frac12|BC|$. Podle sss je příčkový trojúhelník podobný původnímu.
+
+\textbf{Druhý důkaz -- stejnolehlost se středem v těžišti.} Z vlastnosti těžiště $AT:TS_a=2:1$ (a analogicky u ostatních těžnic) plyne
+\[\vct{TS_a}=-\frac12\vct{TA},\quad
+\vct{TS_b}=-\frac12\vct{TB},\quad
+\vct{TS_c}=-\frac12\vct{TC}.\]
+Proto
+\[\boxed{H(T;-\frac12):\quad ABC\longmapsto S_aS_bS_c.}\]
+
+\begin{center}
+\begin{tikzpicture}[scale=.94]
+ \coordinate (A) at (-2.7,0);\coordinate (B) at (2.7,0);\coordinate (C) at (.45,3.2);
+ \coordinate (Sa) at ($(B)!.5!(C)$);\coordinate (Sb) at ($(A)!.5!(C)$);\coordinate (Sc) at ($(A)!.5!(B)$);
+ \coordinate (T) at (0.15,1.0666667);
+ \draw[thick] (A)--(B)--(C)--cycle;
+ \draw[very thick,constructgreen] (Sa)--(Sb)--(Sc)--cycle;
+ \draw[gray,dashed] (A)--(Sa) (B)--(Sb) (C)--(Sc);
+ \foreach \p/\lab/\where in {A/A/below left,B/B/below right,C/C/above,Sa/S_a/right,Sb/S_b/left,Sc/S_c/below,T/T/above right}{\fill (\p) circle(1.8pt) node[\where] {$\lab$};}
+ \node[constructgreen] at (3.25,2.8) {$H(T;-\frac{1}{2})$};
+\end{tikzpicture}
+\end{center}
+
+\subt{Ortocentrum -- souvislost s podobností}
+
+Zambojův handout dále používá podobné pravoúhlé trojúhelníky ke studiu výšek. Výšky trojúhelníku $ABC$ jsou úsečky vedené vrcholy kolmo na přímky protějších stran; všechny tři příslušné přímky se protínají v jediném bodě, \textbf{ortocentru}. V ostroúhlém případě se konkurence dá dokázat pomocí podobnosti pravoúhlých trojúhelníků a obrácené Cevovy věty. Úplný důkaz lze také provést jednoduše z vektorů či souřadnic (následující doplnění).
+
+Zvolme $A=\mathbf0$, $B=\mathbf b$, $C=\mathbf c$. Výška z $A$ je množina bodů $\mathbf x$, pro které $\mathbf x\cdot(\mathbf b-\mathbf c)=0$. Výška z $B$ splňuje $(\mathbf x-\mathbf b)\cdot\mathbf c=0$, tedy $\mathbf x\cdot\mathbf c=\mathbf b\cdot\mathbf c$. Při průsečíku těchto výšek proto $\mathbf x\cdot\mathbf b=\mathbf x\cdot\mathbf c=\mathbf b\cdot\mathbf c$. Třetí výška z $C$ vyžaduje $(\mathbf x-\mathbf c)\cdot\mathbf b=0$, což nyní skutečně platí. Obě první výšky se v nedegenerovaném trojúhelníku protínají v jediném bodě, a ten leží i na třetí.
+
+\begin{note}{Pozor na ortický trojúhelník}
+V přiloženém pracovním listu se objevuje zadání prokázat podobnost libovolného trojúhelníku a jeho ortického (tvořeného patami výšek). Toto tvrzení \textbf{obecně neplatí}. Například pro ostroúhlý trojúhelník s úhly $50^\circ,60^\circ,70^\circ$ má ortický trojúhelník úhly $80^\circ,60^\circ,40^\circ$. Naproti tomu příčkový trojúhelník je podobný vždy. Proto je vhodné rozlišovat \emph{podobné dílčí pravoúhlé trojúhelníky} od \emph{podobnosti celého ortického trojúhelníku}.
+\end{note}
+
+\sectiontitle{16. Úlohy k procvičení}
+
+\begin{enumerate}
+\item Dokažte geometricky, že součet vnitřních úhlů trojúhelníku je $180^\circ$. Proč přímka rovnoběžná s jednou stranou pomáhá?
+\item Dokažte sinovou větu alespoň pro ostroúhlý trojúhelník; vysvětlete její platnost pro tupé úhly.
+\item Dokažte větu o ose vnitřního úhlu pomocí obsahů dvou trojúhelníků.
+\item Podobnost má koeficient $k=\frac32$. Co se stane s délkou $4$~cm, obsahem $8$~cm$^2$ a s úhlem $72^\circ$?
+\item Určete, zda $f(x,y)=(2x+y,y)$ je podobnost. Srovnejte obrazy vektorů $(1,0)$ a $(0,1)$.
+\item Zapište souřadnicový předpis podobnosti složené z otočení o $90^\circ$, zvětšení v poměru $2:1$ a posunutí o vektor $(3,-1)$.
+\item Dokažte, že stejnolehlost $H(S;\lambda)$ má pro $\lambda\neq1$ právě jeden samodružný bod. Který?
+\item Sestrojte obraz trojúhelníku při $H(S;-2)$ a při $H(S;\frac12)$. Zdůvodněte rovnoběžnost odpovídajících si stran.
+\item Dokažte, že příčkový trojúhelník je stejnolehlým obrazem původního se středem v těžišti a koeficientem $-\frac12$.
+\item Sestrojte trojúhelník, je-li dána délka výšky $v_c=5$ a poměr stran $a:b:c=2:3:4$. Vysvětlete využití podobnosti a diskutujte, kdy konstrukce existuje.
+\item Sestrojte čtverec $KLMN$, jehož strana $KL$ leží na přímce $AB$ a další dva vrcholy na stranách $BC,CA$ daného trojúhelníku. Uveďte rozbor a diskusi.
+\item Vysvětlete, jak souvisí stejnolehlost s projektivní středovou kolineací. Proč je v tomto případě osa „v nekonečnu“?
+\end{enumerate}
+
+\subt{Další úlohy k důkazům a konstrukcím}
+\begin{enumerate}[start=13]
+\item Dokažte Eukleidovu větu o výšce a odvoďte ji z podobnosti dvou pravoúhlých trojúhelníků.
+\item Dokažte větu o ose úhlu přímo ze sinové věty a vysvětlete, proč je potřeba použít sinus vedlejších úhlů.
+\item Dokažte vztah středového a obvodového úhlu a následně větu o úsekovém úhlu.
+\item Sestrojte vnitřní a vnější střed stejnolehlosti dvou nestejných kružnic a odvoďte jejich souřadnice.
+\item Dokažte, že Mongeova grupa je skutečně grupou. Najděte dvojici jejích prvků, které nekomutují.
+\item Dokažte určenost přímé podobnosti dvěma páry různých bodů a uveďte, proč bez určení orientace existují zpravidla dvě podobnosti.
+\item Vypočítejte transponovanou matici $Q^T$ pro $Q=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$ a ukažte, že $Q^TQ=I$.
+\end{enumerate}
+
+\begin{note}{Základní vztahy}
+\[\boxed{|A'B'|=k|AB|,\ k>0;\qquad S'=k^2S;}\]
+\[\boxed{\mathbf x'=kQ\mathbf x+\mathbf b,\ Q^TQ=I;}\]
+\[\boxed{\vct{SX'}=\lambda\vct{SX},\quad k=|\lambda|;}\]
+\[\boxed{H(S;\lambda_2)\circ H(S;\lambda_1)=H(S;\lambda_1\lambda_2).}\]
+\end{note}
+
+\vfill
+{\footnotesize\color{gray!75!black}\textbf{Použité studijní podklady:} Michal Zamboj, \emph{Planimetrie -- Podobnost} (2025), prezentace, 30 stran; \emph{Planimetrie -- Podobnost}, cvičení (2 strany). Pro úhly v kružnici byl dále použit handout \emph{Kružnice}. Mongeova grupa a Mongeova věta jsou doplněny podle univerzitních sylabů geometrických transformací (PedF UK a UPOL). Rozvedené důkazy, analytické vzorce a příklady jsou vysvětlujícím doplněním.}
+\end{document}

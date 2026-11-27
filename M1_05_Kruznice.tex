@@ -1,0 +1,999 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[czech]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,left=19mm,right=19mm,top=18mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem,booktabs,tabularx,array,needspace,multicol}
+\usepackage{tikz}
+\usetikzlibrary{calc,intersections,positioning,arrows.meta,angles,quotes,decorations.pathreplacing}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,xcolor,graphicx,hyperref}
+\definecolor{chapterred}{HTML}{A52A2A}
+\definecolor{defblue}{HTML}{2E348C}
+\definecolor{theoremblue}{HTML}{243B73}
+\definecolor{constructgreen}{HTML}{2C7A3F}
+\definecolor{noteorange}{HTML}{C77700}
+\definecolor{softblue}{HTML}{F2F3FA}
+\definecolor{softgreen}{HTML}{F1F7F2}
+\definecolor{softyellow}{HTML}{FFF9E8}
+\definecolor{ink}{HTML}{202124}
+\hypersetup{colorlinks=true,linkcolor=chapterred,urlcolor=chapterred}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=5.5mm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=6mm,itemsep=2pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Planimetrie}\rhead{\small Kružnice, kruh a mocnost bodu}\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\proofword}{\noindent\textbf{Důkaz.}~}
+\newcommand{\proofsquare}{\hfill$\square$\par}
+\newtcolorbox{examquestion}{enhanced,breakable,colback=softyellow,colframe=chapterred,
+ colbacktitle=chapterred,coltitle=white,boxrule=.65pt,arc=1.3mm,title={\bfseries Státnicová otázka},
+ left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,before skip=5pt,after skip=8pt}
+\newtcolorbox{definition}[1]{enhanced,colback=softblue,colframe=defblue,
+ colbacktitle=defblue,coltitle=white,boxrule=.65pt,arc=1.3mm,title={\bfseries Definice -- #1},
+ left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,before skip=6pt,after skip=7pt}
+\newtcolorbox{theorem}[1]{enhanced,breakable,colback=softblue,colframe=theoremblue,
+ colbacktitle=theoremblue,coltitle=white,boxrule=.65pt,arc=1.3mm,title={\bfseries Věta -- #1},
+ left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,before skip=6pt,after skip=7pt}
+\newtcolorbox{construction}[1]{enhanced,colback=softgreen,colframe=constructgreen,
+ colbacktitle=constructgreen,coltitle=white,boxrule=.65pt,arc=1.3mm,title={\bfseries Konstrukce -- #1},
+ left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,before skip=6pt,after skip=7pt}
+\newtcolorbox{note}[1]{enhanced,breakable,colback=softyellow,colframe=noteorange,
+ boxrule=.55pt,arc=1.3mm,title={\bfseries #1},coltitle=ink,colbacktitle=softyellow,
+ left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,before skip=6pt,after skip=7pt}
+\newcommand{\sectiontitle}[1]{\par\Needspace{6\baselineskip}\vspace{3mm}{\Large\bfseries\color{chapterred}#1}\par\vspace{1.5mm}\hrule height .45pt\vspace{2mm}}
+\newcommand{\subt}[1]{\par\Needspace{5\baselineskip}\medskip\noindent{\large\bfseries #1}\par\smallskip}
+\begin{document}
+\shorthandoff{"}
+\begin{center}
+ {\fontsize{24}{27}\selectfont\bfseries\color{chapterred} Kružnice, kruh a mocnost bodu}\\[1mm] {\large\color{chapterred}ke kružnici}\\[2mm]
+ {\large Planimetrie}\\[5mm]
+\end{center}
+
+\begin{examquestion}
+\textbf{Kružnice, kruh a jejich vlastnosti. Mocnost bodu ke kružnici.}
+
+\smallskip
+\textit{Typické podotázky:} definice základních pojmů, vzájemná poloha přímky a kružnice, sečna a tečna, kružnice opsaná a vepsaná, mocnost bodu, věta o sečně a tečně, chordála, společné tečny a ortogonální kružnice.
+\end{examquestion}
+
+Kružnice patří mezi nejzákladnější geometrické útvary. V elementární geometrii slouží jako množina bodů dané vlastnosti, v analytické geometrii je popisována rovnicí a v konstrukčních úlohách je jedním z nejdůležitějších nástrojů. Tato kapitola spojuje oba pohledy: nejprve přesně zavedeme základní pojmy, potom přejdeme k mocnosti bodu, která elegantně sjednocuje tečny, sečny, chordálu i vzájemnou polohu kružnic.
+
+\sectiontitle{1. Kružnice, kruh a základní pojmy}
+
+\begin{definition}{kružnice a kruh}
+\textbf{Kružnice} se středem $S$ a poloměrem $r>0$ je množina všech bodů roviny, které mají od bodu $S$ vzdálenost právě $r$:
+\[
+ k(S,r)=\{X\in\rho\,;\, |SX|=r\}.
+\]
+\textbf{Kruh} se středem $S$ a poloměrem $r$ je množina všech bodů, jejichž vzdálenost od $S$ není větší než $r$:
+\[
+ K(S,r)=\{X\in\rho\,;\, |SX|\le r\}.
+\]
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+ \coordinate (S) at (0,0);
+ \draw[fill=softyellow,draw=defblue,thick] (S) circle (2.1);
+ \fill (S) circle (1.7pt) node[below left] {$S$};
+ \draw[chapterred,thick] (S)--(35:2.1) node[midway,below] {$r$};
+ \node at (2.6,1.9) {$k(S,r)$};
+ \node at (0,-2.7) {hranice je kružnice, vnitřek s hranicí tvoří kruh};
+\end{tikzpicture}
+\end{center}
+
+\begin{definition}{základní části kružnice}
+Je-li dána kružnice $k(S,r)$, potom:
+\begin{itemize}
+\item \textbf{poloměr} je úsečka spojující střed $S$ s bodem kružnice,
+\item \textbf{průměr} je tětiva procházející středem kružnice; jeho délka je $2r$,
+\item \textbf{tětiva} je úsečka spojující dva body kružnice,
+\item \textbf{sečna} je přímka mající s kružnicí dva společné body,
+\item \textbf{tečna} je přímka mající s kružnicí právě jeden společný bod,
+\item \textbf{vnější přímka} je přímka bez společného bodu s kružnicí,
+\item \textbf{oblouk} je část kružnice vymezená dvěma body,
+\item \textbf{kruhová výseč} je část kruhu omezená dvěma poloměry a příslušným obloukem,
+\item \textbf{kruhová úseč} je část kruhu omezená tětivou a příslušným obloukem.
+\end{itemize}
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.10]
+ \pgfmathsetmacro{\rad}{2.10}
+ \pgfmathsetmacro{\chordheight}{.85}
+ \pgfmathsetmacro{\chordhalf}{sqrt(\rad*\rad-\chordheight*\chordheight)}
+ \coordinate (S) at (0,0);
+ \coordinate (A) at (-\chordhalf,\chordheight);
+ \coordinate (B) at (\chordhalf,\chordheight);
+ \coordinate (C) at (-42:\rad);
+ \coordinate (T) at (\rad,0);
+ \draw[thick] (S) circle (\rad);
+ \draw[chapterred,very thick] (A)--(B);
+ \node[chapterred,above] at (0,\chordheight) {tětiva $AB$};
+ \draw[theoremblue,very thick] (0,-\rad)--(0,\rad);
+ \node[theoremblue,below] at (0,-2.34) {průměr};
+ \draw[theoremblue,thick] (S)--(52:\rad) node[midway,right] {$r$};
+ % The secant is y=-.72 and intersects the circle twice.
+ \draw[constructgreen,thick] (-2.75,-.72)--(2.76,-.72);
+ \node[constructgreen,right] at (2.76,-.72) {sečna};
+ % The tangent is the vertical line x=r and meets the circle in T only.
+ \draw[noteorange,very thick] (\rad,-2.38)--(\rad,2.36);
+ \node[noteorange,right] at (\rad,1.45) {tečna};
+ \fill (S) circle(1.7pt) node[below left] {$S$};
+ \foreach \point/\pos in {A/left,B/right,C/below right,T/below right}{
+   \fill (\point) circle(1.6pt) node[\pos] {$\point$};}
+\end{tikzpicture}
+\end{center}
+
+\subt{Délka oblouku a obsah výseče}
+Je-li středový úhel výseče roven $\varphi$ radiánům, potom délka příslušného oblouku je
+\[
+ \boxed{l=r\varphi}
+\]
+a obsah výseče je
+\[
+ \boxed{S_{\text{výseče}}=\frac12 r^2\varphi.}
+\]
+Pro úhel $\alpha$ měřený ve stupních dostaneme ekvivalentně
+\[
+ l=\frac{\alpha}{360^\circ}\cdot 2\pi r,
+ \qquad
+ S_{\text{výseče}}=\frac{\alpha}{360^\circ}\cdot \pi r^2.
+\]
+
+Pro \textbf{menší kruhovou úseč} určenou tětivou a obloukem se středovým úhlem $0<\varphi\leq\pi$ odečteme od obsahu výseče obsah rovnoramenného trojúhelníku se stranami $r,r$ a sevřeným úhlem $\varphi$:
+\[
+ \boxed{S_{\text{úseče}}=\frac{r^2}{2}(\varphi-\sin\varphi).}
+\]
+Pro větší kruhovou úseč odečítáme od obsahu celého kruhu obsah menší úseče.
+
+\sectiontitle{2. Vzájemná poloha přímky a kružnice}
+
+Nechť $p$ je přímka a $S$ střed kružnice $k(S,r)$. Rozhodující je vzdálenost středu od přímky.
+
+\begin{theorem}{vzájemná poloha přímky a kružnice}
+Pro přímku $p$ a kružnici $k(S,r)$ platí:
+\begin{align*}
+ d(S,p)&<r &&\Longleftrightarrow && p \text{ je sečna},\\
+ d(S,p)&=r &&\Longleftrightarrow && p \text{ je tečna},\\
+ d(S,p)&>r &&\Longleftrightarrow && p \text{ je vnější přímka}.
+\end{align*}
+\end{theorem}
+
+\proofword Označme $P$ kolmý průmět středu $S$ na přímku $p$. Každý bod $X\in p$ splňuje podle Pythagorovy věty $|SX|^2=|SP|^2+|PX|^2$. Nejmenší možná vzdálenost bodů přímky od středu je tedy $|SP|=d(S,p)$. Jestliže je menší než $r$, přímka prochází kružnicí ve dvou bodech; je-li rovna $r$, má právě jeden společný bod, a je tedy tečnou; je-li větší než $r$, nemá s kružnicí společný bod. \proofsquare
+
+\begin{theorem}{poloměr do bodu dotyku}
+Jestliže přímka $t$ je tečnou kružnice $k(S,r)$ v bodě $T$, potom poloměr $ST$ je na tečnu kolmý. Naopak, je-li přímka procházející bodem $T\in k$ kolmá k poloměru $ST$, je tečnou kružnice v bodě $T$.
+\end{theorem}
+\proofword Vzdálenost středu $S$ od tečny $t$ je právě $|ST|=r$. Bod $T$ je tedy patou kolmice z $S$ na $t$, a proto $ST\perp t$. Obrácení je bezprostřední: přímka kolmá k $ST$ v bodě $T$ má od středu vzdálenost $r$, takže je tečnou. \proofsquare
+
+\sectiontitle{3. Kružnice opsaná, vepsaná a připsaná}
+
+\begin{theorem}{kružnice opsaná trojúhelníku}
+V každém nedegenerovaném trojúhelníku existuje právě jedna kružnice opsaná. Její střed je průsečík os stran trojúhelníku.
+\end{theorem}
+\proofword Osy stran se protínají v jediném bodě $S_o$, který má stejnou vzdálenost od všech tří vrcholů. Kružnice se středem $S_o$ a poloměrem $|S_oA|$ tedy prochází body $A,B,C$. Jednoznačnost plyne z jednoznačnosti středu. \proofsquare
+
+\begin{theorem}{kružnice vepsaná trojúhelníku}
+V každém nedegenerovaném trojúhelníku existuje právě jedna kružnice vepsaná. Její střed je průsečík os vnitřních úhlů trojúhelníku.
+\end{theorem}
+\proofword Každý bod osy úhlu má stejnou vzdálenost od obou jeho ramen. Průsečík $S_v$ dvou os úhlů trojúhelníku má tedy stejnou vzdálenost od všech tří stran. Kružnice se středem $S_v$ a tímto poloměrem se dotýká všech stran, a je tedy kružnicí vepsanou. \proofsquare
+
+\begin{theorem}{kružnice připsané trojúhelníku}
+Každému trojúhelníku lze připsat tři kružnice. Středy připsaných kružnic jsou průsečíky jedné vnitřní osy úhlu a dvou vnějších os zbývajících úhlů.
+\end{theorem}
+
+\newpage
+\textbf{Kružnice opsaná a kružnice vepsaná}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \coordinate (A) at (1,1); \coordinate (B) at (2,3); \coordinate (C) at (5,1);
+ \coordinate (Sv) at (2.315258351,1.812874365);
+ \coordinate (So) at (3,1.25);
+ \draw[chapterred,thick] (So) circle (2.015564437);
+ \draw[constructgreen,very thick] (Sv) circle (0.812874365);
+ \draw[thick] (A)--(B)--(C)--cycle;
+ \coordinate (U) at (1.588201416,2.176402832);
+ \coordinate (V) at (2.766159921,2.489226720);
+ \coordinate (W) at (2.315258351,1.000000000);
+ \draw[constructgreen!70,densely dashed] (Sv)--(U) (Sv)--(V) (Sv)--(W);
+ \foreach \P in {U,V,W}{\fill[constructgreen] (\P) circle(1.7pt);}
+ \fill (Sv) circle(1.6pt) node[above left] {$S_v$};
+ \fill (So) circle(1.6pt) node[below right] {$S_o$};
+ \fill (A) circle(1.8pt) node[below left] {$A$};
+ \fill (B) circle(1.8pt) node[above] {$B$};
+ \fill (C) circle(1.8pt) node[below right] {$C$};
+ \node[chapterred,anchor=west] at (4.6,2.5) {kružnice opsaná};
+ \node[constructgreen,anchor=west] at (-1.7,2) {kružnice vepsaná};
+\end{tikzpicture}
+\end{center}
+
+
+\textbf{Kružnice připsané} 
+\begin{center}
+\begin{tikzpicture}[x=.56cm,y=.56cm]
+ \coordinate (A) at (1,1); \coordinate (B) at (2,3); \coordinate (C) at (5,1);
+ \coordinate (Sv) at (2.315258351,1.812874365);
+ \coordinate (Sa) at (5.920809626,4.041227601);
+ \coordinate (Sb) at (3.684741649,-3.344003239);
+ \coordinate (Sc) at (0.079190374,2.489901273);
+ \draw[constructgreen,very thick] (Sv) circle (0.812874365);
+ \draw[chapterred,thick] (Sa) circle (3.041227601);
+ \draw[theoremblue,thick] (Sb) circle (4.344003239);
+ \draw[noteorange,thick] (Sc) circle (1.489901273);
+ \draw[very thick] (A)--(B)--(C)--cycle;
+ \draw[gray!60] (A)--($(A)!2.2!(Sa)$);
+ \draw[gray!60] (A)--($(A)!1.9!(Sv)$);
+ \draw[gray!60] (B)--($(B)!2.2!(Sb)$);
+ \draw[gray!60] (B)--($(B)!1.8!(Sv)$);
+ \draw[gray!60] (C)--($(C)!1.8!(Sc)$);
+ \draw[gray!60] (C)--($(C)!1.8!(Sv)$);
+ \draw[thick, gray, dashed] (-2,-5) -- (4.5,8);
+ \draw[thick, gray, dashed] (-1,5) -- (9.5,-2);
+ \draw[thick, gray, dashed] (-2,1) -- (9,1);
+ \foreach \P/\lab/\pos in {A/A/below left,B/B/above,C/C/below right}{\fill (\P) circle(1.8pt) node[\pos] {$\lab$};}
+ \foreach \P/\lab/\col/\pos in {Sv/{S_v}/constructgreen/left,Sa/{S_{p,A}}/chapterred/right,Sb/{S_{p,B}}/theoremblue/right,Sc/{S_{p,C}}/noteorange/left}{\fill[\col] (\P) circle(1.9pt) node[\pos=2pt] {$\lab$};}
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\small
+\textcolor{constructgreen}{vepsaná} \quad
+\textcolor{chapterred}{připsaná proti $A$} \quad
+\textcolor{theoremblue}{připsaná proti $B$} \quad
+\textcolor{noteorange}{připsaná proti $C$}
+\end{center}
+
+
+\newpage
+
+\sectiontitle{4. Mocnost bodu ke kružnici}
+
+\begin{definition}{mocnost bodu ke kružnici}
+Mějme kružnici $k(S,r)$ a libovolný bod $A$. \textbf{Mocností bodu $A$ ke kružnici $k$} nazýváme číslo
+\[
+ \boxed{M(A;k)=|SA|^2-r^2.}
+\]
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=.92]
+ \pgfmathsetmacro{\rad}{2}
+ \pgfmathsetmacro{\ay}{.75}
+ \pgfmathsetmacro{\ax}{3.4}
+ \pgfmathsetmacro{\dxx}{\ax*\ax+\ay*\ay}
+ \pgfmathsetmacro{\fac}{\rad*\rad/\dxx}
+ \pgfmathsetmacro{\facperp}{\rad*sqrt(\dxx-\rad*\rad)/\dxx}
+ \pgfmathsetmacro{\tx}{\fac*\ax-\facperp*\ay}
+ \pgfmathsetmacro{\ty}{\fac*\ay+\facperp*\ax}
+ \pgfmathsetmacro{\xint}{sqrt(\rad*\rad-\ay*\ay)}
+ \coordinate (S) at (0,0);
+ \coordinate (A) at (\ax,\ay);
+ \coordinate (T) at (\tx,\ty);
+ \coordinate (X) at (-\xint,\ay);
+ \coordinate (Y) at (\xint,\ay);
+ \draw[thick] (S) circle (\rad);
+ \draw[constructgreen,thick] (-2.65,\ay)--(3.95,\ay);
+ \draw[chapterred,thick] (S)--(A) node[pos=.38,below=3pt] {$|SA|$};
+ \draw[theoremblue,thick] (S)--(T) node[pos=.57,left] {$r$};
+ \draw[noteorange,very thick] (T)--(A) node[pos=.6,above] {tečna};
+ \fill (S) circle(1.7pt) node[below left] {$S$};
+ \foreach \Q/\pos in {A/right,X/left,Y/below,T/above left}{\fill (\Q) circle(1.7pt) node[\pos] {$\Q$};}
+ \node at (-1.75,1.85) {$k$};
+\end{tikzpicture}
+\end{center}
+
+Znaménko mocnosti určuje polohu bodu vzhledem ke kružnici:
+\[
+\begin{aligned}
+M(A;k)>0&\iff A\text{ leží vně kružnice},\\
+M(A;k)=0&\iff A\in k,\\
+M(A;k)<0&\iff A\text{ leží uvnitř kružnice}.
+\end{aligned}
+\]
+Je to bezprostřední důsledek definice, protože rozhoduje, zda je $|SA|$ větší, rovno, nebo menší než $r$.
+
+\subt{Zvláštní případ: sečna prochází středem}
+
+Nejprve uvažujme sečnu procházející bodem $A$ i středem $S$ kružnice. Oba průsečíky této přímky s kružnicí označíme $X$ a $Y$. Rozlišíme polohu bodu $A$ vně kružnice, uvnitř kružnice a na kružnici.
+
+\begin{theorem}{mocnost bodu na sečně procházející středem}
+Je-li $A$ bod na přímce $XY$ procházející středem $S$ kružnice $k(S,r)$, pak platí
+\[
+ \boxed{|XA|\,|YA|=|M(A;k)|.}
+\]
+Přesněji:
+\begin{itemize}
+ \item je-li $A$ vně kružnice, pak $|XA|\,|YA|=M(A;k)$,
+ \item je-li $A$ uvnitř kružnice, pak $|XA|\,|YA|=-M(A;k)$,
+ \item je-li $A\in k$, pak $|XA|\,|YA|=0=M(A;k)$.
+\end{itemize}
+\end{theorem}
+
+\proofword Rozlišíme tři případy.
+
+
+\noindent
+\begin{minipage}[c]{0.55\textwidth}
+    \textit{1. Bod $A$ leží vně kružnice.}
+
+    \medskip
+
+    Po vhodném označení bodů je jejich
+    pořadí na přímce $X-S-Y-A$.
+
+    Proto platí
+    \begin{align*}
+        |AX| &= |AS| + r,\\
+        |AY| &= |AS| - r.
+    \end{align*}
+
+    Vynásobením obou rovností dostáváme
+    \begin{align*}
+        |AX|\cdot|AY|
+        &= (|AS|+r)(|AS|-r)\\
+        &= |AS|^2-r^2\\
+        &= \boxed{M(A;k)}.
+    \end{align*}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.40\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.85]
+        \coordinate (S) at (0,0);
+        \coordinate (X) at (-1.2,0);
+        \coordinate (Y) at (1.2,0);
+        \coordinate (A) at (2.15,0);
+
+        % Kružnice a sečna
+        \draw[thick] (S) circle (1.2);
+        \draw[constructgreen,thick]
+            (-1.65,0)--(2.65,0);
+
+        % Poloměr
+        \draw[theoremblue,very thick]
+            (S)--(Y)
+            node[midway,above] {$r$};
+
+        % Body
+        \fill (S) circle (1.5pt)
+            node[below] {$S$};
+        \fill (X) circle (1.5pt)
+            node[below left] {$X$};
+        \fill (Y) circle (1.5pt)
+            node[below right] {$Y$};
+        \fill (A) circle (1.5pt)
+            node[below] {$A$};
+
+        \node[chapterred] at (0,1.55)
+            {$M(A;k)>0$};
+    \end{tikzpicture}
+\end{minipage}
+
+\par\medskip
+
+
+
+\noindent
+\begin{minipage}[c]{0.55\textwidth}
+    \textit{2. Bod $A$ leží uvnitř kružnice.}
+
+    \medskip
+
+    Po vhodném označení můžeme
+    předpokládat pořadí bodů $X-A-S-Y$.
+
+    Potom platí
+    \begin{align*}
+        |AX| &= r-|AS|,\\
+        |AY| &= r+|AS|.
+    \end{align*}
+
+    Vynásobením obou rovností dostáváme
+    \begin{align*}
+        |AX|\cdot|AY|
+        &= (r-|AS|)(r+|AS|)\\
+        &= r^2-|AS|^2\\
+        &= \boxed{-M(A;k)}.
+    \end{align*}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.40\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.85]
+        \coordinate (S) at (0,0);
+        \coordinate (X) at (-1.2,0);
+        \coordinate (Y) at (1.2,0);
+        \coordinate (A) at (-0.45,0);
+
+        % Kružnice a sečna
+        \draw[thick] (S) circle (1.2);
+        \draw[constructgreen,thick]
+            (-1.65,0)--(1.65,0);
+
+        % Poloměr
+        \draw[theoremblue,very thick]
+            (S)--(Y)
+            node[midway,above] {$r$};
+
+        % Body
+        \fill (S) circle (1.5pt)
+            node[below right] {$S$};
+        \fill (X) circle (1.5pt)
+            node[below left] {$X$};
+        \fill (Y) circle (1.5pt)
+            node[below right] {$Y$};
+        \fill (A) circle (1.5pt)
+            node[below] {$A$};
+
+        \node[chapterred] at (0,1.55)
+            {$M(A;k)<0$};
+    \end{tikzpicture}
+\end{minipage}
+
+\par\medskip
+
+
+\noindent
+\begin{minipage}[c]{0.55\textwidth}
+    \textit{3. Bod $A$ leží na kružnici.}
+
+    \medskip
+
+    Jeden z bodů $X,Y$ splývá
+    s bodem $A$. Předpokládejme
+    tedy, že $A=Y$.
+
+    Potom platí
+    \[
+        |AY|=0,
+    \]
+    a tudíž
+    \[
+        |AX|\cdot|AY|=0.
+    \]
+
+    Současně $|AS|=r$, a proto
+    \begin{align*}
+        M(A;k)
+        &= |AS|^2-r^2\\
+        &= r^2-r^2\\
+        &= \boxed{0}.
+    \end{align*}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.40\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.85]
+        \coordinate (S) at (0,0);
+        \coordinate (X) at (-1.2,0);
+        \coordinate (Y) at (1.2,0);
+
+        % Kružnice a sečna
+        \draw[thick] (S) circle (1.2);
+        \draw[constructgreen,thick]
+            (-1.65,0)--(1.65,0);
+
+        % Poloměr
+        \draw[theoremblue,very thick]
+            (S)--(Y)
+            node[midway,above] {$r$};
+
+        % Body
+        \fill (S) circle (1.5pt)
+            node[below] {$S$};
+        \fill (X) circle (1.5pt)
+            node[below left] {$X$};
+        \fill (Y) circle (1.5pt)
+            node[below right] {$A=Y$};
+
+        \node[chapterred] at (0,1.55)
+            {$M(A;k)=0$};
+    \end{tikzpicture}
+\end{minipage}
+
+\par\medskip
+
+Ve všech třech případech tedy platí
+\[
+    \boxed{|AX|\cdot|AY|=|M(A;k)|}.
+\]
+\proofsquare
+
+
+\subt{Obecný případ: sečna středem neprochází}
+
+Pro sečnu procházející středem jsme ukázali vztah
+\[
+  |AX|\,|AY|=\bigl||AS|^2-r^2\bigr|.
+\]
+Abychom odvodili stejný výsledek pro libovolnou sečnu, nejprve dokážeme, že součin vzdáleností od průsečíků nezávisí na jejím směru. Použijeme přitom podobnost trojúhelníků.
+
+\begin{theorem}{dvě sečny vedené z vnějšího bodu}
+Nechť $M$ leží vně kružnice $k$ a vedeme jím dvě různé sečny. První protíná kružnici v bodech $B,A$ (v tomto pořadí od $M$), druhá v bodech $D,C$. Potom platí
+\[
+  \boxed{|MA|\,|MB|=|MC|\,|MD|.}
+\]
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=2.9cm,y=2.9cm]
+  % Souřadnice převzaté z konstrukce GeoGebra.
+  % S=(0,0), poloměr r=1.
+  % GeoGebra: X -> A, Y -> B, C -> C, D_1 -> D, původní D -> M.
+  \coordinate (S) at (0,0);
+  \coordinate (A) at (-0.8,-0.6);
+  \coordinate (B) at (0.8,0.6);
+  \coordinate (C) at (-0.979564722647,0.201129197644);
+  \coordinate (D) at (0.631643124506,0.775259287764);
+  \coordinate (M) at (1.397591600802,1.048193700602);
+  \draw[thick] (S) circle (1);
+  \draw[constructgreen,very thick] (A)--(M);
+  \draw[chapterred,very thick] (C)--(M);
+  \draw[theoremblue!70,thick] (A)--(D) (C)--(B);
+  \fill (S) circle (1.2pt) node[below left] {$S$};
+  \fill (A) circle (1.7pt) node[below left] {$A$};
+  \fill (B) circle (1.7pt) node[below right] {$B$};
+  \fill (C) circle (1.7pt) node[left] {$C$};
+  \fill (D) circle (1.7pt) node[above left] {$D$};
+  \fill (M) circle (1.7pt) node[above right] {$M$};
+\end{tikzpicture}
+
+\smallskip
+{\small\color{ink} Souřadnice jsou odvozeny z konstrukce v GeoGebře; spojnice $AD$ a $CB$ pomáhají doložit podobnost.}
+\end{center}
+
+\proofword Porovnáme trojúhelníky $\triangle MAD$ a $\triangle MCB$. Jejich vrcholový úhel v bodě $M$ je společný, protože ramena leží na stejných dvou sečnách:
+\[
+ \angle AMD=\angle CMB.
+\]
+Dále body $M,B,A$ leží na první sečně a body $M,D,C$ na druhé. Proto můžeme úhel při vrcholu $A$ prvního trojúhelníku a úhel při vrcholu $C$ druhého přepsat jako
+\[
+ \angle MAD=\angle BAD,\qquad
+ \angle MCB=\angle DCB.
+\]
+Úhly $\angle BAD$ a $\angle DCB$ jsou obvodové úhly příslušné témuž oblouku $BD$ kružnice, tedy jsou stejně velké:
+\[
+ \angle MAD=\angle MCB.
+\]
+Máme tak dvě dvojice shodných úhlů, a podle věty \textbf{uu} jsou trojúhelníky podobné:
+\[
+ \triangle MAD\sim\triangle MCB.
+\]
+Ze správně přiřazených odpovídajících stran plyne
+\[
+ \frac{|MA|}{|MC|}=\frac{|MD|}{|MB|}.
+\]
+Vynásobením obou stran číslem $|MC|\,|MB|$ dostáváme
+\[
+  \boxed{|MA|\,|MB|=|MC|\,|MD|.}
+\]
+Součin je tedy stejný pro každou sečnu vedenou z daného vnějšího bodu $M$. \proofsquare
+
+\begin{theorem}{protínající se tětivy}
+Nechť $P$ leží uvnitř kružnice $k$ a dvě tětivy $XY$ a $UV$ se protínají právě v bodě $P$. Pak platí
+\[
+  \boxed{|PX|\,|PY|=|PU|\,|PV|.}
+\]
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1.15cm]
+  % Bod P a oba směry byly zvoleny napřed; X,Y,U,V jsou
+  % matematicky vypočtené průsečíky přímek s kružnicí x^2+y^2=2.1^2.
+  \coordinate (S) at (0,0);
+  \coordinate (P) at (0.24,-0.17);
+  \coordinate (X) at (-1.998566849980,0.644771700808);
+  \coordinate (Y) at (1.945442289984,-0.790730229813);
+  \coordinate (U) at (-0.445097034426,-2.052288632221);
+  \coordinate (V) at (0.978221594421,1.858247161227);
+  \draw[thick] (S) circle (2.1);
+  \draw[constructgreen,very thick] (X)--(Y);
+  \draw[chapterred,very thick] (U)--(V);
+  \draw[theoremblue!65,thick] (X)--(U) (Y)--(V);
+  \fill (S) circle (1.3pt) node[below left] {$S$};
+  \fill (X) circle (1.6pt) node[left] {$X$};
+  \fill (Y) circle (1.6pt) node[right] {$Y$};
+  \fill (U) circle (1.6pt) node[below] {$U$};
+  \fill (V) circle (1.6pt) node[above] {$V$};
+  \fill (P) circle (1.6pt) node[below right] {$P$};
+\end{tikzpicture}
+\end{center}
+
+\proofword Porovnáme trojúhelníky $\triangle PXU$ a $\triangle PVY$. Úhly
+\[
+ \angle XPU=\angle VPY
+\]
+jsou vrcholové úhly při průsečíku tětiv, a proto jsou shodné. Navíc body $X,P,Y$ leží na jedné přímce a body $U,P,V$ na druhé, takže
+\[
+ \angle PXU=\angle YXU,\qquad
+ \angle PVY=\angle UVY.
+\]
+Oba úhly na pravých stranách jsou obvodové úhly nad týmž obloukem $UY$. Proto jsou stejně velké a platí
+\[
+ \triangle PXU\sim\triangle PVY.
+\]
+Ze shodných poměrů odpovídajících stran dostáváme
+\[
+ \frac{|PX|}{|PV|}=\frac{|PU|}{|PY|},
+\]
+po úpravě
+\[
+ \boxed{|PX|\,|PY|=|PU|\,|PV|.}
+\]
+\proofsquare
+
+\begin{theorem}{obecná věta o sečně}
+Je dána kružnice $k(S,r)$ a bod $P$. Libovolná sečna procházející bodem $P$ protíná kružnici v bodech $X,Y$. Pak
+\[
+ \boxed{|PX|\,|PY|=|M(P;k)|.}
+\]
+Je-li $P$ vně kružnice, součin je roven $M(P;k)$; je-li uvnitř kružnice, je roven $-M(P;k)$. Je-li $P$ na kružnici a jeden průsečík sečny s kružnicí splývá s $P$, je součin roven nule.
+\end{theorem}
+
+\proofword Je-li $P$ vně kružnice, vedeme jím druhou sečnu procházející středem $S$. Její průsečíky s kružnicí označme $E,F$. Podle právě dokázané věty o dvou sečnách máme
+\[
+ |PX|\,|PY|=|PE|\,|PF|.
+\]
+Protože druhá sečna prochází středem $S$, umíme již její součin vypočítat:
+\[
+ |PE|\,|PF|=|PS|^2-r^2=M(P;k).
+\]
+Tím je dokázán vnější případ.
+
+Leží-li $P$ uvnitř kružnice, zvolíme místo druhé sečny průměr $EF$ procházející bodem $P$. Z věty o protínajících se tětivách plyne
+\[
+ |PX|\,|PY|=|PE|\,|PF|=r^2-|PS|^2=-M(P;k).
+\]
+Pokud $P$ leží na kružnici, jeden z bodů $X,Y$ splývá s $P$, takže
+\[
+ |PX|\,|PY|=0=|PS|^2-r^2.
+\]
+V každém případě součin absolutních vzdáleností odpovídá absolutní hodnotě mocnosti. \proofsquare
+
+\begin{theorem}{věta o tečně a sečně}
+Je-li z bodu $A$ vně kružnice $k(S,r)$ vedena tečna s bodem dotyku $T$ a sečna protínající kružnici v bodech $X,Y$, pak
+\[
+ \boxed{|AT|^2=|AX|\,|AY|=|AS|^2-r^2=M(A;k).}
+\]
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=1.18cm,y=1.18cm]
+  % Kružnice r=2.1, vnější bod A=(3,.5).
+  % Bod T je vypočten jako průsečík kružnice s tečnou z bodu A.
+  % Bod X a Y jsou přesné průsečíky y=.5 s kružnicí.
+  \coordinate (S) at (0,0);
+  \coordinate (A) at (3,0.5);
+  \coordinate (T) at (1.180540540541,1.736756756757);
+  \coordinate (X) at (-2.039607805437,0.5);
+  \coordinate (Y) at (2.039607805437,0.5);
+  \draw[thick] (S) circle (2.1);
+  \draw[constructgreen,thick] (-2.55,0.5)--(3.55,0.5);
+  \draw[noteorange,very thick] (A)--(T);
+  \draw[theoremblue,thick] (S)--(T) node[midway,above left] {$r$};
+  \draw[gray,densely dashed] (S)--(A);
+  \fill (S) circle (1.7pt) node[below] {$S$};
+  \fill (A) circle (1.7pt) node[right] {$A$};
+  \fill (T) circle (1.7pt) node[above] {$T$};
+  \fill (X) circle (1.7pt) node[above left] {$X$};
+  \fill (Y) circle (1.7pt) node[below] {$Y$};
+\end{tikzpicture}
+\end{center}
+
+\proofword Protože $AT$ je tečna v bodě $T$, poloměr $ST$ je k ní kolmý. Trojúhelník $AST$ je tudíž pravoúhlý, a z Pythagorovy věty
+\[
+ |AS|^2=|AT|^2+|ST|^2=|AT|^2+r^2.
+\]
+Odtud
+\[
+ |AT|^2=|AS|^2-r^2=M(A;k).
+\]
+Podle obecné věty o sečně ovšem také
+\[
+ |AX|\,|AY|=M(A;k).
+\]
+Spojením obou rovností získáme právě tvrzení věty. \proofsquare
+
+\begin{construction}{bod na zadané sečně o předepsané kladné mocnosti}
+Je dána kružnice $k(S,r)$, různé body $X,Y\in k$ a kladné číslo $m$, pro které umíme sestrojit délku $\sqrt m$. Hledáme všechny body $A\in XY$ splňující $M(A;k)=m$.
+\begin{enumerate}
+ \item V bodě $X$ sestrojíme tečnu $\ell$ ke kružnici $k$.
+ \item Sestrojíme pomocnou kružnici $k_1(X,\sqrt m)$ a vybereme její průsečík $Q$ s tečnou $\ell$.
+ \item Protože $SX\perp XQ$, podle Pythagorovy věty platí
+ \[
+    |SQ|^2=|SX|^2+|XQ|^2=r^2+m.
+ \]
+ \item Sestrojíme kružnici $h(S,|SQ|)$. Její průsečíky s přímkou $XY$ označíme $A_1,A_2$.
+ \item Pro oba body máme $|SA_i|=|SQ|$, a proto
+ \[
+   M(A_i;k)=|SA_i|^2-r^2=m.
+ \]
+\end{enumerate}
+Pro $m>0$ leží oba hledané body vně kružnice $k$.
+\end{construction}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.23]
+ \pgfmathsetmacro{\rad}{2}
+ \pgfmathsetmacro{\yy}{.75}
+ \pgfmathsetmacro{\mroot}{1.5}
+ \pgfmathsetmacro{\xx}{sqrt(\rad*\rad-\yy*\yy)}
+ \pgfmathsetmacro{\Rext}{sqrt(\rad*\rad+\mroot*\mroot)}
+ \pgfmathsetmacro{\xa}{sqrt(\Rext*\Rext-\yy*\yy)}
+ \pgfmathsetmacro{\qx}{\xx-\mroot*\yy/\rad}
+ \pgfmathsetmacro{\qy}{\yy+\mroot*\xx/\rad}
+ \coordinate (S) at (0,0);
+ \coordinate (X) at (\xx,\yy);
+ \coordinate (Y) at (-\xx,\yy);
+ \coordinate (Q) at (\qx,\qy);
+ \coordinate (A1) at (\xa,\yy);
+ \coordinate (A2) at (-\xa,\yy);
+ \draw[thick] (S) circle (\rad);
+ \draw[constructgreen,dashed,thick] (S) circle (\Rext);
+ \draw[gray,densely dashed] (X) circle (\mroot);
+ % tangent: direction (-y/r,x/r)
+ \draw[theoremblue,thick] ({\xx+1.55*\yy/\rad},{\yy-1.55*\xx/\rad})--({\xx-2.05*\yy/\rad},{\yy+2.05*\xx/\rad}) node[above left] {$\ell$};
+ \draw[chapterred,thick] (-3.05,\yy)--(3.05,\yy) node[right] {$XY$};
+ \draw[gray,thick] (S)--(X) (S)--(Q);
+ \draw[constructgreen,thick] (X)--(Q) node[midway,right] {$\sqrt m$};
+
+ \fill (S) circle(1.7pt) node[below left] {$S$};
+ \foreach \P/\pos in {X/below left,Y/below right,Q/above left}{\fill (\P) circle(1.65pt) node[\pos] {$\P$};}
+ \fill (A1) circle(1.65pt) node[above right] {$A_1$};
+ \fill (A2) circle(1.65pt) node[above left] {$A_2$};
+ \node[constructgreen,right] at (2.5,-1.05) {$h$};
+ \node[gray] at (-3.1,-1.7) {$k_1$};
+ \node at (-1.25,1.60) {$k$};
+\end{tikzpicture}
+\end{center}
+
+\begin{note}{Analytické ověření konstrukce}
+V~příkladové konfiguraci na obrázku je $S=(0,0)$, $r=2$, přímka $XY$ má rovnici $y=\frac34$ a zvolili jsme $m=\frac94$. Potom $|SQ|=\sqrt{4+\frac94}=\frac52$ a hledané body splňují
+\[
+ x^2+\left(\frac34\right)^2=\left(\frac52\right)^2,
+ \quad\Longrightarrow\quad
+ x=\pm\frac{\sqrt{91}}4.
+\]
+V~obou průsečících $A_i$ s~$h$ tedy opravdu vychází $M(A_i;k)=\frac94$.
+\end{note}
+
+\sectiontitle{5. Vzájemná poloha dvou kružnic}
+
+Mějme dvě kružnice $k_1(S_1,r_1)$ a $k_2(S_2,r_2)$, jejichž středy mají vzdálenost $d=|S_1S_2|$. Potom:
+\begin{itemize}
+\item $d>r_1+r_2$ \hfill kružnice jsou vnější a nemají společný bod,
+\item $d=r_1+r_2$ \hfill kružnice se vně dotýkají,
+\item $|r_1-r_2|<d<r_1+r_2$ \hfill kružnice se protínají ve dvou bodech,
+\item $d=|r_1-r_2|>0$ \hfill kružnice se vnitřně dotýkají,
+\item $0<d<|r_1-r_2|$ \hfill jedna kružnice leží uvnitř druhé bez průniku,
+\item $d=0$ a $r_1\ne r_2$ \hfill různé soustředné kružnice bez průniku,
+\item $d=0$ a $r_1=r_2$ \hfill kružnice splývají.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+ % Seven analytically specified configurations, r1=.63,r2=.42.
+ \def\rA{.63}\def\rB{.42}
+ \begin{scope}[shift={(0,0)}]
+  \draw[thick] (0,0) circle (\rA);
+  \draw[chapterred,thick] (1.35,0) circle (\rB);
+  \fill (0,0) circle(1.1pt);\fill (1.35,0) circle(1.1pt);
+  \node[below,font=\small] at (.68,-.95) {vně bez průniku};
+ \end{scope}
+ \begin{scope}[shift={(3.35,0)}]
+  \draw[thick] (0,0) circle (\rA);
+  \draw[chapterred,thick] (1.05,0) circle (\rB);
+  \fill (0,0) circle(1.1pt);\fill (1.05,0) circle(1.1pt);
+  \node[below,font=\small] at (.55,-.95) {vnější dotyk};
+ \end{scope}
+ \begin{scope}[shift={(6.70,0)}]
+  \draw[thick] (0,0) circle (\rA);
+  \draw[chapterred,thick] (.75,0) circle (\rB);
+  \fill (0,0) circle(1.1pt);\fill (.75,0) circle(1.1pt);
+  \node[below,font=\small] at (.50,-.95) {dva průsečíky};
+ \end{scope}
+ \begin{scope}[shift={(10.05,0)}]
+  \draw[thick] (0,0) circle (\rA);
+  \draw[chapterred,thick] (.21,0) circle (\rB);
+  \fill (0,0) circle(1.1pt);\fill (.21,0) circle(1.1pt);
+  \node[below,font=\small] at (.45,-.95) {vnitřní dotyk};
+ \end{scope}
+ \begin{scope}[shift={(1.55,-2.85)}]
+  \draw[thick] (0,0) circle (\rA);
+  \draw[chapterred,thick] (.08,0) circle (\rB);
+  \fill (0,0) circle(1.1pt);\fill (.08,0) circle(1.1pt);
+  \node[below,font=\small] at (.28,-.95) {jedna uvnitř};
+ \end{scope}
+ \begin{scope}[shift={(5.60,-2.85)}]
+  \draw[thick] (0,0) circle (\rA);
+  \draw[chapterred,thick] (0,0) circle (\rB);
+  \fill (0,0) circle(1.1pt);
+  \node[below,font=\small] at (.25,-.95) {soustředné};
+ \end{scope}
+ \begin{scope}[shift={(9.65,-2.85)}]
+  \draw[thick] (0,0) circle (\rA);
+  \draw[chapterred,dashed,thick] (0,0) circle (\rA);
+  \fill (0,0) circle(1.1pt);
+  \node[below,font=\small] at (.30,-.95) {splývající};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subt{Ortogonální kružnice}
+Dvě protínající se kružnice nazýváme \textbf{ortogonální}, jsou-li jejich tečny v obou průsečících navzájem kolmé.
+
+\begin{theorem}{kritérium ortogonality}
+Kružnice $k_1(S_1,r_1)$ a $k_2(S_2,r_2)$ jsou ortogonální právě tehdy, když
+\[
+\boxed{|S_1S_2|^2=r_1^2+r_2^2.}
+\]
+\end{theorem}
+\proofword Nechť $P$ je průsečík kružnic. Tečna ke kružnici v bodě $P$ je kolmá k příslušnému poloměru, takže ortogonalita tečen je ekvivalentní kolmosti poloměrů $S_1P$ a $S_2P$. Trojúhelník $S_1PS_2$ je tedy pravoúhlý a z Pythagorovy věty máme
+\[
+|S_1S_2|^2=|S_1P|^2+|S_2P|^2=r_1^2+r_2^2.
+\]
+Obrácení je stejné. \proofsquare
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+ \pgfmathsetmacro{\ra}{1.65}
+ \pgfmathsetmacro{\rb}{1.2}
+ \pgfmathsetmacro{\dd}{sqrt(\ra*\ra+\rb*\rb)}
+ \pgfmathsetmacro{\px}{\ra*\ra/\dd}
+ \pgfmathsetmacro{\py}{sqrt(\ra*\ra-\px*\px)}
+ \coordinate (S1) at (0,0);\coordinate (S2) at (\dd,0);\coordinate (P) at (\px,\py);
+ \draw[thick] (S1) circle (\ra);
+ \draw[chapterred,thick] (S2) circle (\rb);
+ \draw[theoremblue,thick] (S1)--(P)--(S2);
+
+ \fill (S1) circle(1.8pt) node[below left] {$S_1$};
+ \fill (S2) circle(1.8pt) node[below right] {$S_2$};
+ \fill (P) circle(1.8pt) node[above] {$P$};
+ \node[below] at (1,-1.96) {$|S_1S_2|^2=r_1^2+r_2^2$};
+\end{tikzpicture}
+\end{center}
+
+\sectiontitle{6. Společné tečny dvou kružnic}
+
+Dvě nepřekrývající se kružnice mohou mít čtyři společné tečny: dvě \textbf{vnější}, které mají oba středy na stejné straně tečny, a dvě \textbf{vnitřní}, které mají středy na opačných stranách. Počet tečen závisí na vzájemné poloze kružnic: pro $d>r_1+r_2$ jsou čtyři, při vnějším dotyku tři, při dvou průsečících dvě, při vnitřním dotyku jedna a pro vnitřní polohu bez dotyku žádná.
+
+\begin{theorem}{středy stejnolehlosti a společné tečny}
+Jsou-li kružnice nesoustředné a mají různé poloměry, jejich společné vnější tečny procházejí \emph{vnějším středem stejnolehlosti} na spojnici středů; vnitřní tečny procházejí \emph{vnitřním středem stejnolehlosti}. Vnější střed je vnější bod dělící spojnici středů v poměru $r_1:r_2$, vnitřní střed ji dělí vnitřně v témž poměru. Pro $r_1=r_2$ jsou společné vnější tečny rovnoběžné a vnější střed je nevlastní.
+\end{theorem}
+
+\proofword Poloměry vedené do bodů dotyku obou kružnic jsou kolmé ke společné tečně, tedy navzájem rovnoběžné. Trojúhelníky určené průsečíkem tečny s přímkou středů a příslušnými poloměry jsou podobné. Odtud plyne dělicí poměr vzdáleností $r_1:r_2$; podle polohy středů na téže či opačné straně tečny jde o vnější nebo vnitřní stejnolehlost. \proofsquare
+
+\subt{Geometrický náčrt ověřený rovnicí tečny}
+Pro $S_1=(0,0)$, $r_1=\frac32$, $S_2=(\frac92,0)$, $r_2=\frac45$ lze společnou tečnu popsat rovnicí $y=mx+b$. Aby byla tečná k oběma kružnicím, její vzdálenost od středů musí být právě $r_1,r_2$:
+\[
+ \frac{|b|}{\sqrt{1+m^2}}=r_1,\qquad
+ \frac{|\frac92m+b|}{\sqrt{1+m^2}}=r_2.
+\]
+Volbou stejného znaménka získáme vnější tečny, volbou opačného znaménka vnitřní tečny. Na obrázku jsou takto vypočteny \emph{všechny čtyři} společné tečny, nikoli pouze odhadnuty.
+
+\begin{center}
+\begin{tikzpicture}[scale=.78]
+ % S1=(0,0), r1=1.5; S2=(4.5,0), r2=0.8.
+ % From distance-of-center-to-line equations:
+ % external m=-0.1574724447, b=1.5184842885;
+ % internal m=-0.5946508435, b=1.7451709537.
+ \draw[thick] (0,0) circle (1.5);
+ \draw[thick] (4.5,0) circle (.8);
+ \draw[defblue,thick] (-1.8,1.801935)--(6.3,.526412);
+ \draw[defblue,thick] (-1.8,-1.801935)--(6.3,-.526412);
+ \draw[constructgreen,thick,dashed] (-1.8,2.815543)--(6.3,-2.001129);
+ \draw[constructgreen,thick,dashed] (-1.8,-2.815543)--(6.3,2.001129);
+ \fill (0,0) circle(1.7pt) node[below left] {$S_1$};
+ \fill (4.5,0) circle(1.7pt) node[below right] {$S_2$};
+ \node[defblue,right] at (6.3,.55) {vnější};
+ \node[constructgreen,right] at (6.3,-2.02) {vnitřní};
+\end{tikzpicture}
+\end{center}
+
+\begin{construction}{společné tečny pomocí středů stejnolehlosti}
+\begin{enumerate}
+\item Určíme vnitřní a případně vnější střed stejnolehlosti $H_-,H_+$ na přímce $S_1S_2$ podle poměru poloměrů.
+\item Z~příslušného bodu $H$ sestrojíme tečny ke kružnici $k_1$. Konstrukci tečny lze provést Thaletovou kružnicí nad průměrem $HS_1$.
+\item Je-li konfigurace přípustná, získané tečny jsou společné i kružnici $k_2$. Vnější tečny odpovídají $H_+$, vnitřní $H_-$. Pokud $H$ leží uvnitř dané kružnice, reálné tečny nevzniknou.
+\end{enumerate}
+\end{construction}
+
+\begin{construction}{dilatační metoda}
+Nechť $r_1\ge r_2$ a kružnice jsou nesoustředné.
+\begin{enumerate}
+\item Pro vnější tečny sestrojíme pomocnou kružnici $k'(S_1,r_1-r_2)$; pro vnitřní tečny používáme $k''(S_1,r_1+r_2)$.
+\item Z~bodu $S_2$ sestrojíme tečny k~pomocné kružnici (při nulovém rozdílu poloměrů použijeme přímo dvojici rovnoběžek se spojnicí středů).
+\item Každou získanou přímku posuneme do odpovídající polohy o vzdálenost $r_2$ kolmo na ni, aby se dotýkala také $k_2$. Tím dostáváme skutečné společné tečny.
+\end{enumerate}
+\end{construction}
+
+\sectiontitle{7. Chordála a radikální střed}
+
+\begin{definition}{chordála dvou kružnic}
+Je-li dána dvojice různých kružnic $k_1,k_2$, pak \textbf{chordála} (radikální osa) je množina všech bodů, které mají ke kružnicím stejnou mocnost:
+\[
+ c(k_1,k_2)=\{X\in\rho\,;\, M(X;k_1)=M(X;k_2)\}.
+\]
+\end{definition}
+
+\begin{theorem}{vlastnosti chordály}
+Jsou-li středy $S_1\ne S_2$, chordála kružnic $k_1(S_1,r_1)$ a $k_2(S_2,r_2)$ je přímka kolmá ke spojnici středů. Pokud se kružnice protínají v bodech $P,Q$, je chordála přímka $PQ$. Pro dvě různé soustředné kružnice je chordála prázdná; splývající kružnice mají stejnou mocnost v celé rovině.
+\end{theorem}
+\proofword Pro bod $X$ na chordále platí
+\[
+|XS_1|^2-r_1^2=|XS_2|^2-r_2^2.
+\]
+Po roznásobení se kvadratické členy v souřadnicích bodu $X$ zkrátí. Při $S_1\ne S_2$ zůstává netriviální lineární rovnice s normálovým vektorem $2(\mathbf s_2-\mathbf s_1)$, proto je množina řešení přímka kolmá ke spojnici středů. Při $S_1=S_2$ se rovnost mění na $r_1^2=r_2^2$: pro různé poloměry nemá řešení, pro stejné ji splňuje každý bod. Jsou-li $P,Q$ průsečíky kružnic, mají k oběma nulovou mocnost, a proto leží na chordále. \proofsquare
+
+\begin{center}
+\begin{tikzpicture}[scale=.93]
+ \pgfmathsetmacro{\ra}{2}
+ \pgfmathsetmacro{\rb}{1.8}
+ \pgfmathsetmacro{\d}{2.4}
+ \pgfmathsetmacro{\xx}{(\ra*\ra-\rb*\rb)/(2*\d)}
+ \pgfmathsetmacro{\yy}{sqrt(\ra*\ra-(\xx+\d/2)*(\xx+\d/2))}
+ \coordinate (S1) at (-1.2,0);
+ \coordinate (S2) at (1.2,0);
+ \coordinate (P) at (\xx,\yy);
+ \coordinate (Q) at (\xx,-\yy);
+ \draw[thick] (S1) circle (\ra);
+ \draw[chapterred,thick] (S2) circle (\rb);
+ \draw[gray,dashed] (S1)--(S2);
+ \draw[theoremblue,very thick] (\xx,-2.15)--(\xx,2.15) node[above] {chordála};
+ \fill (S1) circle(1.5pt) node[below left] {$S_1$};
+ \fill (S2) circle(1.5pt) node[below right] {$S_2$};
+ \fill (P) circle(1.7pt) node[above left] {$P$};
+ \fill (Q) circle(1.7pt) node[below left] {$Q$};
+\end{tikzpicture}
+\end{center}
+
+V~příkladové soustavě $S_1=(-\frac65,0)$, $r_1=2$, $S_2=(\frac65,0)$ a $r_2=\frac95$ dostaneme odečtením rovnic kružnic
+\[
+ (x+\tfrac65)^2+y^2-4=(x-\tfrac65)^2+y^2-\left(\tfrac95\right)^2,
+\]
+tedy $\frac{24}{5}x=\frac{19}{25}$ a chordála má rovnici $x=\frac{19}{120}$. Právě na této svislici leží oba analyticky vypočtené průsečíky $P,Q$.
+
+
+\begin{theorem}{radikální střed tří kružnic}
+Chordály trojice kružnic, jejichž středy neleží na jedné přímce, se protínají v jediném bodě. Tento bod nazýváme \textbf{radikální střed}.
+\end{theorem}
+\proofword Průsečík chordál $c(k_1,k_2)$ a $c(k_1,k_3)$ má stejnou mocnost ke kružnicím $k_1,k_2$ i $k_3$, a tedy i ke kružnicím $k_2,k_3$. Leží proto i na třetí chordále. \proofsquare
+
+\sectiontitle{8. Co je dobré ještě vědět}
+
+\begin{note}{užitečné vztahy a souvislosti}
+\begin{itemize}
+\item Kružnice je speciální elipsa se splývajícími ohnisky.
+\item Mnohé konstrukce s kružnicemi lze převést na úlohy o stejnolehlosti a podobnosti.
+\item Chordála je přirozeným přechodem k Apolloniovým úlohám a ke kruhové inverzi.
+\item Mocnost bodu je výhodný nástroj nejen pro důkazy, ale i pro konstrukce: dovoluje převádět vztahy mezi sečnami a tečnami na číselné rovnosti.
+\end{itemize}
+\end{note}
+
+\sectiontitle{9. Procvičovací úlohy}
+
+\begin{enumerate}
+\item Dokaž, že nejdelší tětivou kružnice je průměr.
+\item Dokaž, že kolmice vedená ze středu kružnice na tětivu půlí tuto tětivu.
+\item V trojúhelníku sestroj střed kružnice opsané a střed kružnice vepsané.
+\item Je dána kružnice $k(S,5)$ a bod $A$ s $|AS|=13$. Urči mocnost bodu $A$ ke kružnici.
+\item Z bodu $A$ vně kružnice vede tečna délky $12$. Jaká je mocnost bodu $A$ ke kružnici?
+\item Sečna vedená bodem $A$ protíná kružnici v bodech $X,Y$ tak, že $|AX|=4$ a $|AY|=9$. Urči mocnost bodu $A$.
+\item Dokaž větu o tečně a sečně jako důsledek věty o sečně.
+\item Ukaž, že dvě ortogonální kružnice splňují vztah $|S_1S_2|^2=r_1^2+r_2^2$.
+\item Sestroj společné vnější tečny dvou kružnic pomocí vnějšího středu stejnolehlosti.
+\item Sestroj chordálu dvou kružnic, které se neprotínají.
+\item Dokaž, že chordála dvou soustředných různých kružnic neexistuje.
+\item Dokaž, že chordály tří kružnic se protínají v radikálním středu.
+\item Je dán bod $A$ a kružnice $k$. Sestroj všechny tečny z bodu $A$ ke kružnici.
+\item Dokaž, že množina bodů se stejnou mocností ke dvěma \emph{nesoustředným} kružnicím je přímka, a rozeber soustředný případ.
+\end{enumerate}
+
+\end{document}

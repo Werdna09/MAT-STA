@@ -1,0 +1,913 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[czech]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,left=19mm,right=19mm,top=18mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs,tabularx,array}
+\usepackage{tikz}
+\usetikzlibrary{calc,intersections,positioning,arrows.meta,angles,quotes,decorations.pathreplacing}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{chapterred}{HTML}{A52A2A}
+\definecolor{defblue}{HTML}{2E348C}
+\definecolor{theoremblue}{HTML}{243B73}
+\definecolor{constructgreen}{HTML}{2C7A3F}
+\definecolor{noteorange}{HTML}{C77700}
+\definecolor{softblue}{HTML}{F2F3FA}
+\definecolor{softgreen}{HTML}{F1F7F2}
+\definecolor{softyellow}{HTML}{FFF9E8}
+\definecolor{ink}{HTML}{202124}
+
+\hypersetup{colorlinks=true,linkcolor=chapterred,urlcolor=chapterred}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=5.5mm,itemsep=1.5pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=6mm,itemsep=1.5pt,topsep=3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Planimetrie}
+\rhead{\small Afinita}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newcommand{\vct}[1]{\overrightarrow{#1}}
+\newcommand{\dpr}[3]{(#1#2;#3)}
+\newcommand{\crr}[4]{(#1#2;#3#4)}
+\newcommand{\R}{\mathbb{R}}
+
+\newtcolorbox{examquestion}{
+  enhanced,breakable,
+  colback=softyellow,colframe=chapterred,colbacktitle=chapterred,coltitle=white,
+  boxrule=0.65pt,arc=1.3mm,
+  title={\bfseries Státnicová otázka},
+  left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,
+  before skip=5pt,after skip=8pt
+}
+\newtcolorbox{definition}[1]{
+  enhanced,breakable,
+  colback=softblue,colframe=defblue,colbacktitle=defblue,coltitle=white,
+  boxrule=0.65pt,arc=1.3mm,
+  title={\bfseries Definice -- #1},
+  left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,
+  before skip=6pt,after skip=7pt
+}
+\newtcolorbox{theorem}[1]{
+  enhanced,breakable,
+  colback=softblue,colframe=theoremblue,colbacktitle=theoremblue,coltitle=white,
+  boxrule=0.65pt,arc=1.3mm,
+  title={\bfseries Věta -- #1},
+  left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,
+  before skip=6pt,after skip=7pt
+}
+\newtcolorbox{construction}[1]{
+  enhanced,breakable,
+  colback=softgreen,colframe=constructgreen,colbacktitle=constructgreen,coltitle=white,
+  boxrule=0.65pt,arc=1.3mm,
+  title={\bfseries Konstrukce -- #1},
+  left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,
+  before skip=6pt,after skip=7pt
+}
+\newtcolorbox{note}[1]{
+  enhanced,breakable,
+  colback=softyellow,colframe=noteorange,
+  boxrule=0.55pt,arc=1.3mm,
+  title={\bfseries #1},coltitle=ink,colbacktitle=softyellow,
+  left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,
+  before skip=6pt,after skip=7pt
+}
+\newcommand{\sectiontitle}[1]{%
+  \vspace{3mm}
+  {\Large\bfseries\color{chapterred}#1}\par
+  \vspace{1.5mm}\hrule height 0.45pt\vspace{2mm}
+}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{25}{29}\selectfont\bfseries\color{chapterred} Afinita}\\[2mm]
+  {\large Planimetrie}\\[5mm]
+\end{center}
+
+\begin{examquestion}
+\textbf{Afinní zobrazení, osová afinita; syntetické a analytické zavedení a vlastnosti, dělicí poměr, Cevova a Menelaova věta.}
+
+\smallskip
+\textit{Příklad formulace z předchozího termínu:} afinita, osová afinita, dělicí poměr, věty o dělicím poměru, využití afinity při řezu hranolu.
+\end{examquestion}
+
+\sectiontitle{1. Afinní zobrazení}
+
+U kolineace jsme požadovali, aby se kolineární body zobrazovaly opět na kolineární body. Afinita tento požadavek zpřísňuje: kromě kolinearity zachovává i \textbf{dělicí poměr}.
+
+\begin{definition}{afinní zobrazení v rovině}
+Zobrazení
+\[
+f:\rho\to\rho
+\]
+se nazývá \textbf{afinní zobrazení} (afinní transformace, afinita), právě když obrazy $A',B',C'$ libovolných tří různých kolineárních bodů $A,B,C$ jsou opět kolineární a platí
+\[
+\boxed{(AB;C)=(A'B';C').}
+\]
+\end{definition}
+
+Pro tři různé body $A,B,C$ je
+\[
+\lambda=(AB;C)\in\mathbb R\setminus\{0,1\}.
+\]
+Hodnota $\lambda=0$ by znamenala $C=A$ a hodnota $\lambda=1$ není pro dělicí poměr možná. Navíc $C\neq B$, takže dělicí poměr je definován.
+
+\subsection*{Proč zůstanou obrazy tří různých bodů různé}
+
+Zapišme definici dělicího poměru ve vektorovém tvaru:
+\[
+\lambda\,\vct{B'C'}=\vct{A'C'}.
+\]
+Protože výraz $(A'B';C')$ musí být definován, musí platit $B'\neq C'$.
+
+Kdyby $A'=C'$, pak
+\[
+\vct{A'C'}=\vec0,
+\]
+a tedy
+\[
+\lambda\vct{B'C'}=\vec0.
+\]
+Protože $\lambda\neq0$, dostali bychom $B'=C'$, což je spor.
+
+Kdyby $A'=B'$, pak
+\[
+\lambda\vct{A'C'}=\vct{A'C'}.
+\]
+Jelikož $A'\neq C'$, je $\vct{A'C'}\neq\vec0$, a proto by nutně $\lambda=1$, opět spor.
+
+Tedy tři různé kolineární body se při afinitě zobrazí na tři různé kolineární body.
+
+\begin{note}{Vztah ke kolineaci}
+Každá afinita je kolineace, protože zachovává kolinearitu. Obráceně to neplatí: obecná kolineace nemusí zachovávat dělicí poměr. Afinita je tedy speciálním případem kolineace s dodatečnou podmínkou.
+\end{note}
+
+\subsection*{Co přímo plyne ze zachování dělicího poměru}
+
+Je-li $C$ středem úsečky $AB$, pak
+\[
+(AB;C)=-1.
+\]
+Z definice afinity proto
+\[
+(A'B';C')=(AB;C)=-1,
+\]
+a bod $C'$ je středem úsečky $A'B'$.
+
+Stejně se zachová jakýkoli pevně daný dělicí poměr. Pokud například bod $C$ dělí úsečku $AB$ v určitém poměru, jeho obraz $C'$ dělí obrazovou úsečku $A'B'$ ve stejném orientovaném poměru.
+
+
+\sectiontitle{2. Směr a rovnoběžnost}
+
+Pro studium osové afinity budeme potřebovat pojem směru přímky. Dvě rovnoběžné přímky mají stejný neorientovaný směr.
+
+\begin{definition}{samodružný směr}
+Jestliže se při zobrazení $f$ zobrazí přímka $p$ na přímku $p'$ tak, že
+\[
+p\parallel p',
+\]
+říkáme, že jejich společný neorientovaný směr je \textbf{samodružný}.
+\end{definition}
+
+Afinita zachovává rovnoběžnost. Je-li
+\[
+p\parallel q,
+\]
+pak také
+\[
+\boxed{p'\parallel q'.}
+\]
+
+\subsection*{Geometrické odůvodnění}
+
+Předpokládejme, že $p\parallel q$. Kdyby se jejich obrazy $p'$ a $q'$ protínaly v bodě $Y'$, pak by díky bijektivitě afinity existoval jediný bod $Y=f^{-1}(Y')$. Zachování incidence by dalo
+\[
+Y\in p\qquad\text{a současně}\qquad Y\in q,
+\]
+což je spor s $p\parallel q$. Proto obrazy rovnoběžných přímek musí být opět rovnoběžné.
+
+\subsection*{Analytické odůvodnění}
+
+Mají-li rovnoběžné přímky směrové vektory $\mathbf v$ a $\alpha\mathbf v$, pak po afinitě $f(\mathbf x)=A\mathbf x+\mathbf b$ mají směry
+\[
+A\mathbf v,
+\qquad
+A(\alpha\mathbf v)=\alpha A\mathbf v.
+\]
+Tyto vektory jsou znovu lineárně závislé, a proto jsou obrazové přímky rovnoběžné.
+
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+  \begin{scope}[shift={(-3.1,0)}]
+    \draw[thick,defblue] (-1.8,-.7)--(1.5,.2) node[right] {$p$};
+    \draw[thick,defblue] (-1.5,.7)--(1.8,1.6) node[right] {$q$};
+    \node at (0,-1.25) {před zobrazením};
+  \end{scope}
+  \draw[-{Stealth[length=2.4mm]},chapterred,thick] (-.7,.4)--(.7,.4) node[midway,above] {$f$};
+  \begin{scope}[shift={(3.1,0)}]
+    \draw[thick,constructgreen] (-1.8,-.9)--(1.4,.45) node[right] {$p'$};
+    \draw[thick,constructgreen] (-1.4,.5)--(1.8,1.85) node[right] {$q'$};
+    \node at (0,-1.25) {po zobrazení};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+
+\sectiontitle{3. Vlastnosti afinity}
+
+\begin{theorem}{vlastnosti afinity}
+Afinita
+\begin{enumerate}
+  \item zachovává incidenci,
+  \item zachovává uspořádání bodů na přímce (vztah „mezi“),
+  \item zachovává dvojpoměr,
+  \item zachovává středy úseček a obecně dělicí poměr,
+  \item zachovává rovnoběžnost,
+  \item obecně nezachovává velikosti úhlů,
+  \item obecně nezachovává délky úseček ani obsahy.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Proč se zachovává uspořádání}
+
+Leží-li bod $C$ mezi body $A$ a $B$, pak
+\[
+(AB;C)<0.
+\]
+Afinita dělicí poměr zachová, takže
+\[
+(A'B';C')<0.
+\]
+Podle geometrického významu dělicího poměru tedy $C'$ leží mezi $A'$ a $B'$. Orientace přímky se může obrátit, ale vztah „bod leží mezi dvěma jinými body“ zůstává zachován.
+
+\subsection*{Proč se zachovává dvojpoměr}
+
+Dvojpoměr je podíl dvou dělicích poměrů:
+\[
+(AB;CD)=\frac{(AB;C)}{(AB;D)}.
+\]
+Proto
+\[
+(A'B';C'D')
+=\frac{(A'B';C')}{(A'B';D')}
+=\frac{(AB;C)}{(AB;D)}
+=(AB;CD).
+\]
+Tedy
+\[
+\boxed{(AB;CD)=(A'B';C'D').}
+\]
+
+\subsection*{Pozor na „poměry úseček“}
+
+Afinita zachovává dělicí poměry na jedné přímce. Nezachovává ale obecně poměry délek libovolných úseček různých směrů. Lineární část afinity může jeden směr natahovat jinak než jiný.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Vlastnost} & \textbf{Kolineace} & \textbf{Afinita}\\
+\midrule
+incidence & ano & ano\\
+dvojpoměr & ano & ano\\
+dělicí poměr & obecně ne & ano\\
+střed úsečky & obecně ne & ano\\
+rovnoběžnost & obecně ne & ano\\
+velikost úhlu & obecně ne & obecně ne\\
+délka & obecně ne & obecně ne\\
+obsah & obecně ne & obecně ne\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\sectiontitle{4. Afinita v analytické geometrii}
+
+\begin{note}{Důležitá terminologická poznámka}
+Obecná afinita není lineární zobrazení vektorového prostoru. Lineární zobrazení musí zobrazovat počátek na počátek. Afinita může obsahovat posunutí, a proto má tvar \emph{invertibilní lineární část + translace}.
+\end{note}
+
+V kartézské soustavě souřadnic lze afinitu zapsat ve tvaru
+\[
+\boxed{\mathbf x'=M\mathbf x+\mathbf b,}
+\]
+kde
+\[
+M=\begin{pmatrix}a&b\\c&d\end{pmatrix},
+\qquad
+\mathbf b=\begin{pmatrix}e\\f\end{pmatrix},
+\qquad
+\boxed{\det M\neq0.}
+\]
+Podmínka $\det M\neq0$ zaručuje invertibilitu lineární části, a tedy bijektivitu celého zobrazení.
+
+Pro bod $X=(x,y)^T$ tedy
+\[
+\begin{pmatrix}x'\\y'\end{pmatrix}
+=
+\begin{pmatrix}a&b\\c&d\end{pmatrix}
+\begin{pmatrix}x\\y\end{pmatrix}
++
+\begin{pmatrix}e\\f\end{pmatrix}.
+\]
+
+\subsection*{Proč se přímka zobrazí na přímku}
+
+Přímku zapíšeme parametricky
+\[
+\mathbf x=\mathbf p+t\mathbf v.
+\]
+Potom
+\[
+f(\mathbf x)=M(\mathbf p+t\mathbf v)+\mathbf b
+=(M\mathbf p+\mathbf b)+t(M\mathbf v).
+\]
+To je opět parametrická rovnice přímky. Protože $M$ je invertibilní, z $\mathbf v\neq\vec0$ plyne $M\mathbf v\neq\vec0$.
+
+\subsection*{Analytický důkaz zachování dělicího poměru}
+
+Nechť
+\[
+\lambda\vct{BC}=\vct{AC},
+\]
+tedy
+\[
+\lambda(C-B)=C-A.
+\]
+Po afinitě platí
+\[
+A'=MA+\mathbf b,\qquad B'=MB+\mathbf b,\qquad C'=MC+\mathbf b.
+\]
+Odečtením souřadnic dostáváme
+\[
+C'-A'=M(C-A),
+\qquad
+C'-B'=M(C-B).
+\]
+Z původní rovnosti proto
+\[
+C'-A'=M(C-A)=M\bigl(\lambda(C-B)\bigr)=\lambda M(C-B)=\lambda(C'-B').
+\]
+Tedy
+\[
+\boxed{(AB;C)=(A'B';C').}
+\]
+Translační člen $\mathbf b$ se při rozdílu souřadnic zruší. Právě proto posunutí nemění dělicí poměr.
+
+\subsection*{Geometrický význam lineární části}
+
+Matice $M$ může měnit délky i úhly. Například
+\[
+M=\begin{pmatrix}2&1\\0&1\end{pmatrix}
+\]
+převádí čtverec na rovnoběžník: rovnoběžnost a dělicí poměry zůstanou zachovány, ale pravé úhly a délky obecně ne.
+
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+  \draw[->,gray] (-.5,0)--(6.0,0) node[right] {$x$};
+  \draw[->,gray] (0,-.5)--(0,3.2) node[above] {$y$};
+  \draw[very thick,defblue] (.5,.5)--(1.8,.5)--(1.8,1.8)--(.5,1.8)--cycle;
+  \node[defblue] at (1.15,2.15) {čtverec};
+  \draw[-{Stealth[length=2.3mm]},chapterred,thick] (2.15,1.15)--(2.95,1.15);
+  \draw[very thick,constructgreen] (3.3,.5)--(4.9,.5)--(5.55,1.8)--(3.95,1.8)--cycle;
+  \node[constructgreen] at (4.42,2.15) {rovnoběžník};
+\end{tikzpicture}
+\end{center}
+
+Afinní zobrazení zahrnují například translace, rotace, osové a středové souměrnosti, stejnolehlosti, zkosení a jejich skládání. Rovnoběžné promítání mezi dvěma vhodně položenými rovinami rovněž určuje afinní korespondenci.
+
+
+\sectiontitle{5. Osová afinita}
+
+\begin{definition}{osová afinita}
+\textbf{Osová afinita} je afinita, která má přímku samodružných bodů $o$, nazývanou \textbf{osa afinity}, a samodružný směr $\vec s$, nazývaný \textbf{směr afinity}. Body a jejich obrazy leží na přímkách směru $\vec s$.
+\end{definition}
+
+Jinými slovy, všechny spojnice odpovídajících si bodů jsou navzájem rovnoběžné:
+\[
+\boxed{XX'\parallel YY'\parallel ZZ'\parallel\vec s.}
+\]
+Body osy $o$ jsou samodružné.
+
+\subsection*{Osová afinita jako středová kolineace se středem v nekonečnu}
+
+U středové kolineace všechny spojnice $XX'$ procházejí jedním konečným bodem $S$. Posouváme-li $S$ stále dále stejným směrem, svazek těchto přímek se stále více blíží rovnoběžnému svazku. V projektivním rozšíření lze říci, že střed odešel do nevlastního bodu daného směru. Dostáváme osovou afinitu.
+
+\begin{center}
+\includegraphics[width=.74\linewidth]{/mnt/data/osova_afinita_vzor.png}
+\end{center}
+
+Na obrázku je zachycena typická situace osové afinity. Přímka $o$ je osa afinity, směr $s$ je směr afinity a odpovídající si dvojice bodů jsou například
+\[
+A\mapsto A',\qquad B\mapsto B'.
+\]
+Spojnice $AA'$ a $BB'$ jsou navzájem rovnoběžné a mají směr $s$. Body
+\[
+A_0=AA'\cap o,\qquad B_0=BB'\cap o
+\]
+určují na ose odpovídající průsečíky spojnic s osou afinity. Tento obrázek je pro pochopení osové afinity vhodnější než schematické „utíkání středu do nekonečna“, protože přímo ukazuje osu, směr i odpovídající si body.
+
+
+\begin{definition}{charakteristika osové afinity}
+Nechť osová afinita zobrazí $X$ na $X'$ a nechť
+\[
+X_0=XX'\cap o.
+\]
+Číslo
+\[
+\boxed{k=(X'X;X_0)}
+\]
+nazýváme \textbf{charakteristikou osové afinity}.
+\end{definition}
+
+Charakteristika popisuje, jak se body podél směru afinity zobrazují vzhledem k ose. U jedné osové afinity je stejná pro všechny odpovídající si dvojice bodů mimo osu.
+
+\subsection*{Proč je charakteristika konstantní}
+
+Zvolme souřadnice tak, aby osa byla
+\[
+o:\ y=0
+\]
+a směr afinity byl svislý. Osová afinita má potom tvar
+\[
+(x,y)\longmapsto(x,\alpha y),
+\qquad \alpha\neq0.
+\]
+Pro
+\[
+X=(x,y),\qquad X'=(x,\alpha y),\qquad X_0=(x,0)
+\]
+platí
+\[
+\vct{X'X_0}=\alpha\vct{XX_0}.
+\]
+Podle definice dělicího poměru tedy
+\[
+\boxed{k=(X'X;X_0)=\alpha,}
+\]
+a hodnota nezávisí na volbě bodu $X$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+  \begin{scope}[shift={(-3.2,0)}]
+    \draw[very thick,chapterred] (-2.4,0)--(2.4,0) node[right] {$o$};
+    \coordinate (X0) at (0,0); \coordinate (X) at (0,2.2); \coordinate (Xp) at (0,1.05);
+    \draw[gray,dashed] (0,3.1)--(0,-.35);
+    \fill (X) circle(1.8pt) node[left] {$X$}; \fill (Xp) circle(1.8pt) node[right] {$X'$}; \fill (X0) circle(1.8pt) node[below] {$X_0$};
+    \node at (0,-.8) {bod mimo osu};
+  \end{scope}
+  \begin{scope}[shift={(3.2,0)}]
+    \draw[very thick,chapterred] (-2.4,0)--(2.4,0) node[right] {$o$};
+    \coordinate (P) at (0,0); \fill (P) circle(1.8pt) node[above] {$P=P'$};
+    \node at (0,-.8) {bod na ose je samodružný};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Pro bod na ose platí $P=P'$. Charakteristiku tedy určujeme pomocí bodu mimo osu.
+
+\begin{definition}{elace}
+\textbf{Elace} je osová afinita, jejíž směr je rovnoběžný s osou afinity:
+\[
+\boxed{\vec s\parallel o.}
+\]
+\end{definition}
+
+U elace je přímka $XX'$ rovnoběžná s osou, takže její průsečík $X_0$ s osou je v projektivním smyslu bodem v nekonečnu.
+
+\begin{construction}{obraz bodu při zadání $o$, $\vec s$, $A\mapsto A'$}
+Je dána osa $o$, směr afinity $\vec s$ a jeden pár $A\mapsto A'$. Obraz bodu $X$ sestrojíme takto:
+\begin{enumerate}
+  \item Sestrojíme přímku $AX$.
+  \item Určíme $P=AX\cap o$. Bod $P$ je samodružný.
+  \item Obrazem přímky $AX$ je přímka $A'P$.
+  \item Bodem $X$ vedeme přímku směru $\vec s$.
+  \item Její průsečík s $A'P$ je hledaný obraz
+  \[
+  \boxed{X'=A'P\cap(X\parallel\vec s).}
+  \]
+\end{enumerate}
+\end{construction}
+
+\begin{center}
+\begin{tikzpicture}[scale=.88]
+  \coordinate (A) at (-2.7,2.1); \coordinate (Ap) at (-1.65,.75); \coordinate (P) at (1.5,0); \coordinate (X) at ($(A)!.56!(P)$);
+  \draw[name path=o,very thick,chapterred] (-3.6,0)--(3.8,0) node[right] {$o$};
+  \draw[thick] (A)--(P); \draw[name path=ApP,constructgreen,thick] (Ap)--(P);
+  \draw[name path=sx,dashed,gray!80] ($(X)+(-1.0,1.286)$)--($(X)+(2.0,-2.572)$);
+  \path[name intersections={of=ApP and sx,by=Xp}];
+  \draw[dashed,gray!80] (A)--(Ap);
+  \fill (A) circle(1.8pt) node[left] {$A$}; \fill (Ap) circle(1.8pt) node[left] {$A'$};
+  \fill (X) circle(1.8pt) node[above] {$X$}; \fill (Xp) circle(1.8pt) node[right] {$X'$}; \fill (P) circle(1.8pt) node[below] {$P=P'$};
+  \node[gray!70] at (2.2,2.0) {$\parallel\vec s$};
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}{určenost osové afinity a obecné afinity}
+Osová afinita je určena
+\begin{enumerate}
+  \item osou, směrem a jedním párem odpovídajících si bodů,
+  \item osou, směrem a charakteristikou.
+\end{enumerate}
+Obecná afinita je určena třemi páry odpovídajících si nekolineárních bodů.
+\end{theorem}
+
+\begin{theorem}{rozklad afinity}
+Libovolné afinní zobrazení roviny lze rozložit na nejvýše tři osové afinity.
+\end{theorem}
+
+\subsection*{Konstruktivní důkaz rozkladu}
+
+Nechť $f$ je afinita a zvolme tři nekolineární body $A,B,C$. Budeme $f$ postupně skládat s osovými afinitami tak, až dostaneme identitu.
+
+\textbf{1. krok.} Bod $f(A)$ převedeme osovou afinitou $\alpha_1$ na $A$. Směr zvolíme ve směru spojnice $f(A)A$ a vhodně zvolíme osu. Zobrazení
+\[
+g_1=\alpha_1\circ f
+\]
+pak fixuje bod $A$.
+
+\textbf{2. krok.} Označme $B_1=g_1(B)$. Zvolíme osovou afinitu $\alpha_2$, jejíž osa prochází bodem $A$, takže $A$ zůstane pevný, a která zobrazí $B_1$ na $B$. Potom
+\[
+g_2=\alpha_2\circ g_1
+\]
+fixuje $A$ i $B$.
+
+\textbf{3. krok.} Označme $C_2=g_2(C)$. Zvolíme osovou afinitu $\alpha_3$ s osou $AB$, která zobrazí $C_2$ na $C$. Je-li $C_2C\parallel AB$, jde o elaci. Zobrazení
+\[
+g_3=\alpha_3\circ g_2
+\]
+fixuje tři nekolineární body $A,B,C$.
+
+Afinita, která fixuje tři nekolineární body, je identita. Proto
+\[
+\alpha_3\circ\alpha_2\circ\alpha_1\circ f=\operatorname{id}.
+\]
+Odtud
+\[
+f=\alpha_1^{-1}\circ\alpha_2^{-1}\circ\alpha_3^{-1}.
+\]
+Inverzní zobrazení k osové afinitě je opět osová afinita. Tím je rozklad dokázán.
+
+\begin{center}
+\begin{tikzpicture}[scale=.78]
+  \coordinate (A) at (-4,0); \coordinate (B) at (-2.5,0); \coordinate (C) at (-3.2,1.7);
+  \coordinate (A1) at (-.9,0); \coordinate (B1) at (.6,.2); \coordinate (C1) at (-.1,1.9);
+  \coordinate (A2) at (2.2,0); \coordinate (B2) at (3.7,0); \coordinate (C2) at (3.1,1.9);
+  \draw[thick] (A)--(B)--(C)--cycle; \draw[thick] (A1)--(B1)--(C1)--cycle; \draw[thick] (A2)--(B2)--(C2)--cycle;
+  \node at (-3.2,-.65) {$f(ABC)$}; \node at (-.1,-.65) {postupná oprava}; \node at (3.0,-.65) {$ABC$};
+  \draw[-{Stealth[length=2mm]},chapterred] (-2.0,.8)--(-1.2,.8) node[midway,above] {$\alpha_1,\alpha_2$};
+  \draw[-{Stealth[length=2mm]},chapterred] (.9,.8)--(1.8,.8) node[midway,above] {$\alpha_3$};
+\end{tikzpicture}
+\end{center}
+
+
+\sectiontitle{6. Menelaova věta}
+
+Menelaova a Cevova věta jsou přirozenými aplikacemi dělicího poměru. Používáme orientované dělicí poměry v konvenci zavedené v předchozí kapitole.
+
+\begin{theorem}{Menelaova věta}
+V rovině je dán trojúhelník $ABC$. Na přímkách $AB$, $BC$, $CA$ leží po řadě body $K,L,M$, různé od vrcholů. Leží-li $K,L,M$ na jedné přímce, pak
+\[
+\boxed{(AB;K)(BC;L)(CA;M)=1.}
+\]
+Platí i obrácená věta.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+  \coordinate (A) at (-3,0); \coordinate (B) at (3,0); \coordinate (C) at (.5,3.1);
+  \coordinate (K) at (-1,0); \coordinate (M) at (-3.7,-.62); \coordinate (L) at (2.375,.775); \coordinate (X) at (2.0625,1.1625);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[gray!55] (C)--(M);
+  \draw[chapterred,thick] (M)--(L);
+  \draw[dashed,constructgreen,thick] (A)--(X) node[midway,above] {$\parallel KLM$};
+  \foreach \P/\lab/\pos in {A/A/left,B/B/right,C/C/above,K/K/below,L/L/right,M/M/left,X/X/right}{\fill (\P) circle(1.8pt) node[\pos] {$\lab$};}
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Důkaz přímé věty}
+
+Předpokládejme, že $K,L,M$ leží na jedné přímce. Bodem $A$ vedeme přímku $AX$ rovnoběžnou s $KM$ a označíme
+\[
+X=AX\cap BC.
+\]
+Z podobnosti trojúhelníků vzniklých rovnoběžkami dostáváme
+\[
+\boxed{(AB;K)=(XB;L)}
+\]
+a
+\[
+\boxed{(CA;M)=(CX;L)}.
+\]
+Proto
+\[
+(AB;K)(BC;L)(CA;M)
+=(XB;L)(BC;L)(CX;L).
+\]
+
+Nyní stačí algebraická kontrola na jediné přímce $BC$. Zvolme na ní souřadnice
+\[
+B=0,\qquad C=1,\qquad X=x,\qquad L=l.
+\]
+Pak
+\[
+(XB;L)=\frac{l-x}{l},
+\qquad
+(BC;L)=\frac{l}{l-1},
+\qquad
+(CX;L)=\frac{l-1}{l-x}.
+\]
+Po vynásobení
+\[
+\frac{l-x}{l}\cdot\frac{l}{l-1}\cdot\frac{l-1}{l-x}=1.
+\]
+Tedy
+\[
+\boxed{(AB;K)(BC;L)(CA;M)=1.}
+\]
+
+\subsection*{Obrácená Menelaova věta}
+
+Nechť součin dělicích poměrů je $1$. Přímka $KL$ protne $CA$ v bodě $M'$. Pro $K,L,M'$ platí právě dokázaná Menelaova věta, tedy
+\[
+(AB;K)(BC;L)(CA;M')=1.
+\]
+Porovnáním s předpokladem
+\[
+(AB;K)(BC;L)(CA;M)=1
+\]
+dostáváme
+\[
+(CA;M')=(CA;M).
+\]
+Dělicí poměr určuje bod na přímce jednoznačně, tedy $M'=M$. Body $K,L,M$ jsou kolineární.
+
+
+\sectiontitle{7. Cevova věta}
+
+\begin{theorem}{Cevova věta}
+V rovině je dán trojúhelník $ABC$. Na přímkách $AB$, $BC$, $CA$ leží po řadě body $K,L,M$, různé od vrcholů. Procházejí-li přímky
+\[
+CK,\qquad AL,\qquad BM
+\]
+jedním bodem, nebo jsou-li navzájem rovnoběžné, pak
+\[
+\boxed{(AB;K)(BC;L)(CA;M)=-1.}
+\]
+Platí i obrácená věta.
+\end{theorem}
+
+\subsection*{A. Konkurentní případ}
+
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+  \coordinate (A) at (-3,0); \coordinate (B) at (3,0); \coordinate (C) at (0,3.2); \coordinate (S) at (.15,1.15);
+  \path[name path=CS] (C)--($(C)!2!(S)$); \path[name path=AB] (A)--(B);
+  \path[name intersections={of=CS and AB,by=K}];
+  \path[name path=AS] (A)--($(A)!2!(S)$); \path[name path=BC] (B)--(C);
+  \path[name intersections={of=AS and BC,by=L}];
+  \path[name path=BS] (B)--($(B)!2!(S)$); \path[name path=CA] (C)--(A);
+  \path[name intersections={of=BS and CA,by=M}];
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[chapterred,thick] (C)--(K) (A)--(L) (B)--(M);
+  \foreach \P/\lab/\pos in {A/A/left,B/B/right,C/C/above,K/K/below,L/L/right,M/M/left,S/S/right}{\fill (\P) circle(1.8pt) node[\pos] {$\lab$};}
+\end{tikzpicture}
+\end{center}
+
+Nechť se přímky $CK,AL,BM$ protínají v bodě $S$. Použijeme dvakrát Menelaovu větu.
+
+V trojúhelníku $AKC$ leží body $B,S,M$ na přímce $BM$, proto
+\[
+(AK;B)(KC;S)(CA;M)=1.
+\]
+V trojúhelníku $BCK$ leží body $A,L,S$ na přímce $AL$, proto
+\[
+(KB;A)(BC;L)(CK;S)=1.
+\]
+Rovnosti vynásobíme:
+\[
+(AK;B)(KB;A)\,(KC;S)(CK;S)\,(BC;L)(CA;M)=1.
+\]
+Pro body $K,C,S$ platí
+\[
+(KC;S)(CK;S)=1.
+\]
+Pro body $A,B,K$ zase
+\[
+(AK;B)(KB;A)=-(AB;K).
+\]
+Dostáváme
+\[
+-(AB;K)(BC;L)(CA;M)=1,
+\]
+a tedy
+\[
+\boxed{(AB;K)(BC;L)(CA;M)=-1.}
+\]
+
+\subsection*{B. Rovnoběžný případ}
+
+\begin{center}
+\begin{tikzpicture}[scale=.62]
+  \coordinate (A) at (-3,0); \coordinate (B) at (3,0); \coordinate (C) at (0,3.1);
+  \coordinate (K) at (0,0); \coordinate (L) at (-3,6.2); \coordinate (M) at (3,6.2);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[gray!55] (B)--(L); \draw[gray!55] (A)--(M);
+  \draw[chapterred,thick] (0,-.7)--(0,6.9);
+  \draw[chapterred,thick] (-3,-.7)--(-3,6.9);
+  \draw[chapterred,thick] (3,-.7)--(3,6.9);
+  \foreach \P/\lab/\pos in {A/A/left,B/B/right,C/C/right,K/K/below,L/L/left,M/M/right}{\fill (\P) circle(2pt) node[\pos] {$\lab$};}
+  \node[chapterred] at (5.0,4.6) {$CK\parallel AL\parallel BM$};
+\end{tikzpicture}
+\end{center}
+
+Předpokládejme
+\[
+CK\parallel AL\parallel BM.
+\]
+Z podobnosti trojúhelníků, respektive z Thaletovy věty, dostáváme vztahy
+\[
+\boxed{(AB;K)=(AM;C)},
+\qquad
+\boxed{(BC;L)=(MC;A)}.
+\]
+Proto
+\[
+(AB;K)(BC;L)(CA;M)
+=(AM;C)(MC;A)(CA;M).
+\]
+Všechny tři dělicí poměry na pravé straně leží na jediné přímce $CA$. Zvolme souřadnice
+\[
+C=0,\qquad A=1,\qquad M=m.
+\]
+Pak
+\[
+(AM;C)=\frac1m,
+\qquad
+(MC;A)=1-m,
+\qquad
+(CA;M)=\frac{m}{m-1}.
+\]
+A tedy
+\[
+\frac1m(1-m)\frac{m}{m-1}=-1.
+\]
+Také v rovnoběžném případě proto platí
+\[
+\boxed{(AB;K)(BC;L)(CA;M)=-1.}
+\]
+
+\subsection*{Obrácená Cevova věta}
+
+Nechť součin dělicích poměrů je $-1$. Přímky $CK$ a $AL$ se buď protínají v bodě $S$, nebo jsou rovnoběžné. V prvním případě přímka $BS$ protne $CA$ v bodě $M'$. Pro $K,L,M'$ platí právě dokázaná Cevova věta, takže
+\[
+(CA;M')=(CA;M).
+\]
+Proto $M'=M$ a přímka $BM$ skutečně prochází bodem $S$. V rovnoběžném případě analogicky vyjde, že třetí ceviana musí mít stejný směr.
+
+\begin{note}{Znaménková konvence}
+Používáme orientované dělicí poměry. Proto je v této konvenci Menelaův součin roven $1$, zatímco Cevův součin je roven $-1$.
+\end{note}
+
+
+\sectiontitle{8. Těžnice a těžiště jako aplikace Cevovy a Menelaovy věty}
+
+\begin{definition}{těžnice trojúhelníku}
+Těžnice trojúhelníku je úsečka spojující vrchol se středem protější strany.
+\end{definition}
+
+Nechť $K,L,M$ jsou středy stran $AB,BC,CA$. Potom
+\[
+(AB;K)=(BC;L)=(CA;M)=-1.
+\]
+Proto
+\[
+(AB;K)(BC;L)(CA;M)=(-1)^3=-1.
+\]
+Z obrácené Cevovy věty tedy plyne, že všechny tři těžnice procházejí jedním bodem $T$, který nazýváme \textbf{těžištěm}.
+
+\subsection*{Důkaz poměru $2:1$ pomocí Menelaovy věty}
+
+Uvažujme těžnici $AK$, kde $K$ je střed $BC$, a těžnici $BL$, kde $L$ je střed $CA$. Jejich průsečík označme $T$.
+
+Použijeme Menelaovu větu v trojúhelníku $AKC$ s přímkou $B-L-T$:
+\[
+(AK;T)(KC;B)(CA;L)=1.
+\]
+Protože $K$ je střed úsečky $BC$, můžeme na přímce $BC$ zvolit souřadnice
+\[
+B=-1,\qquad K=0,\qquad C=1.
+\]
+Pak
+\[
+(KC;B)=\frac{-1-0}{-1-1}=\frac12.
+\]
+Protože $L$ je střed $CA$,
+\[
+(CA;L)=-1.
+\]
+Dosadíme:
+\[
+(AK;T)\cdot\frac12\cdot(-1)=1,
+\]
+tedy
+\[
+\boxed{(AK;T)=-2.}
+\]
+Zvolíme-li na těžnici souřadnice
+\[
+A=0,\qquad K=1,\qquad T=t,
+\]
+pak
+\[
+(AK;T)=\frac{t}{t-1}=-2.
+\]
+Po úpravě
+\[
+t=-2t+2,
+\qquad
+3t=2,
+\qquad
+\boxed{t=\frac23.}
+\]
+Těžiště tedy leží ve dvou třetinách každé těžnice od vrcholu:
+\[
+\boxed{AT:TK=2:1.}
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+  \coordinate (A) at (-3,0); \coordinate (B) at (3,0); \coordinate (C) at (0,3.2);
+  \coordinate (K) at ($(B)!.5!(C)$); \coordinate (L) at ($(C)!.5!(A)$); \coordinate (M) at ($(A)!.5!(B)$);
+  \path[name path=AK] (A)--(K); \path[name path=BL] (B)--(L);
+  \path[name intersections={of=AK and BL,by=T}];
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[chapterred,thick] (A)--(K) (B)--(L) (C)--(M);
+  \foreach \P/\lab/\pos in {A/A/left,B/B/right,C/C/above,K/K/right,L/L/left,M/M/below,T/T/right}{\fill (\P) circle(1.8pt) node[\pos] {$\lab$};}
+\end{tikzpicture}
+\end{center}
+
+
+\sectiontitle{9. Afinita při řezu hranolu}
+
+Afinita se přirozeně objevuje také při rovnoběžném promítání. U hranolu jsou boční hrany navzájem rovnoběžné. Promítáme-li body jedné roviny na jinou rovinu právě ve směru bočních hran, spojnice odpovídajících si bodů jsou rovnoběžné. Dostáváme proto afinní vztah mezi podstavou a řezem.
+
+Je-li podstava v rovině $\pi$ a řezová rovina $\rho$, pak jejich průsečnice
+\[
+o=\pi\cap\rho
+\]
+tvoří osu samodružných bodů. Směr bočních hran hranolu je směrem osové afinity.
+
+\begin{center}
+\begin{tikzpicture}[scale=.88]
+  \coordinate (A) at (-2.8,0); \coordinate (B) at (1.0,0); \coordinate (C) at (2.1,1.1); \coordinate (D) at (-1.7,1.1);
+  \coordinate (Ap) at (-1.8,3.0); \coordinate (Bp) at (2.0,3.0); \coordinate (Cp) at (3.1,4.1); \coordinate (Dp) at (-.7,4.1);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[gray] (A)--(Ap) (B)--(Bp) (C)--(Cp) (D)--(Dp);
+  \draw[gray] (Ap)--(Bp)--(Cp)--(Dp)--cycle;
+  \coordinate (E) at ($(A)!.42!(Ap)$); \coordinate (F) at ($(B)!.62!(Bp)$); \coordinate (G) at ($(C)!.56!(Cp)$); \coordinate (H) at ($(D)!.34!(Dp)$);
+  \draw[very thick,constructgreen] (E)--(F)--(G)--(H)--cycle;
+  \foreach \P/\lab/\pos in {A/A/left,B/B/right,C/C/right,D/D/left,E/E/left,F/F/right,G/G/right,H/H/left}{\fill (\P) circle(1.6pt) node[\pos] {$\lab$};}
+  \draw[-{Stealth[length=2.3mm]},chapterred,thick] (3.5,.8)--(4.2,2.1) node[midway,right] {směr afinity};
+\end{tikzpicture}
+\end{center}
+
+Tato interpretace vysvětluje, proč při konstrukci řezu hranolu přirozeně používáme rovnoběžnost a zachování dělicích poměrů.
+
+\sectiontitle{10. Příklady k procvičení}
+
+\begin{enumerate}
+  \item Vysvětlete vlastními slovy rozdíl mezi kolineací a afinitou. Uveďte jednu vlastnost, kterou afinita zachovává a obecná kolineace nikoli.
+  \item Je dán bod $C$, který dělí úsečku $AB$ v dělicím poměru $(AB;C)=-2$. Jaký bude dělicí poměr jeho obrazu při afinitě?
+  \item Je dána osová afinita osou $o$, směrem $\vec s$ a párem $A\mapsto A'$. Sestrojte obraz libovolného bodu $X$.
+  \item Rozhodněte, které z následujících vlastností se při afinitě obecně zachovají: rovnoběžnost, pravý úhel, střed úsečky, obsah, dvojpoměr.
+  \item \textbf{Důkaz k procvičení:} pomocí obrácené Cevovy věty dokažte, že se těžnice protínají v jednom bodě, a pomocí Menelaovy věty dokažte, že těžiště dělí každou těžnici v poměru $2:1$.
+  \item Zformulujte Menelaovu větu a vysvětlete geometrický význam podmínky $(AB;K)(BC;L)(CA;M)=1$.
+  \item Zapište analyticky afinitu s maticí
+  \[
+  A=\begin{pmatrix}2&1\\0&1\end{pmatrix},\qquad \mathbf b=\begin{pmatrix}1\\-1\end{pmatrix},
+  \]
+  a určete obraz bodu $X=(2,3)$.
+\end{enumerate}
+
+\begin{note}{Shrnutí}
+Afinita je kolineace, která navíc zachovává dělicí poměr. Proto zachovává středy úseček, rovnoběžnost a dvojpoměr, ale obecně nikoli délky ani úhly. Osová afinita má osu samodružných bodů a jeden samodružný směr. Menelaova a Cevova věta využívají právě dělicí poměry a patří mezi nejdůležitější syntetické nástroje této kapitoly.
+\end{note}
+
+\vfill
+{\footnotesize\color{gray!70!black}Syntetické definice, vlastnosti, osová afinita, charakteristika, elace, určenost, Menelaova a Cevova věta vycházejí z materiálu Michala Zamboje \emph{Planimetrie -- Afinita} (2025). Analytické zavedení je doplněno podle požadavku státnicového okruhu.}
+
+\end{document}

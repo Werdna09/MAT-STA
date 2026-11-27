@@ -1,0 +1,128 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[czech]{babel}
+\usepackage{fontspec}
+\usepackage[margin=19mm,top=22mm,bottom=20mm]{geometry}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{amssymb}
+\usepackage{tabularx}
+\usepackage{tcolorbox}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage{titlesec}
+\setmainfont{Noto Serif}
+\setsansfont{Inter}
+\definecolor{ink}{HTML}{1E2933}
+\definecolor{quiet}{HTML}{526271}
+\definecolor{rulecolor}{HTML}{C7D0D6}
+\definecolor{bgsoft}{HTML}{F3F6F7}
+\color{ink}
+\hypersetup{colorlinks=true, linkcolor=ink, urlcolor=ink, pdftitle={Státnice z matematiky: mapa okruhů}, pdfauthor={Studijní přehled}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\fontsize{8}{11}\selectfont STÁTNICE \textbullet\ MATEMATIKA}
+\fancyhead[R]{\sffamily\fontsize{8}{11}\selectfont PŘEHLED OKRUHŮ}
+\fancyfoot[L]{\sffamily\fontsize{8}{11}\selectfont PedF UK \textbullet\ pracovní verze 20. 11. 2026}
+\fancyfoot[R]{\sffamily\fontsize{8}{11}\selectfont \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{}{0pt}{}
+\newcommand{\tagpdf}{\sffamily\fontsize{7}{9}\selectfont\color{quiet} PODKLAD PDF}
+\newcommand{\tagnone}{\sffamily\fontsize{7}{9}\selectfont\color{quiet} BEZ PODKLADU}
+\newcommand{\Track}{\sffamily\fontsize{8}{10}\selectfont\color{quiet}$\square$ pročteno \quad $\square$ pochopeno \quad $\square$ ústně zvládnuto}
+\newcommand{\Topic}[4]{%
+\Needspace{55pt}
+\vspace{4pt}
+\begin{tcolorbox}[colback=white,colframe=rulecolor,boxrule=.35pt,arc=1.2mm,left=9pt,right=9pt,top=8pt,bottom=7pt]
+{\sffamily\bfseries\large #1\quad #2}\hfill\ifnum#4=1\tagpdf\else\tagnone\fi\par
+{\fontsize{9.35}{13}\selectfont #3}\par\vspace{2pt}
+\Track
+\end{tcolorbox}
+}
+\newcommand{\GroupTitle}[3]{%
+\clearpage\phantomsection\section*{#1}\addcontentsline{toc}{section}{#1}
+{\sffamily\color{quiet}\small #2 \hfill #3}\par\vspace{4pt}\hrule\vspace{7pt}
+}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{19mm}
+{\sffamily\fontsize{12}{15}\selectfont STUDIJNÍ MAPA \hspace{4mm} / \hspace{4mm} BAKALÁŘSKÁ STÁTNÍ ZKOUŠKA}\par
+\vspace{13mm}
+{\sffamily\bfseries\fontsize{33}{39}\selectfont Státnice\par z matematiky}\par
+\vspace{6mm}
+{\fontsize{14}{20}\selectfont Úplný přehled zadaných okruhů, kontrolní seznam a podklady pro postupnou tvorbu vlastních skript.}\par
+\vspace{14mm}\hrule\vspace{9mm}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\sffamily}p{18mm}X>{\sffamily}p{23mm}@{}}
+M1 & Planimetrie, stereometrie, lineární algebra & 17 otázek\\[7pt]
+M2 & Posloupnosti a řady, funkce, infinitesimální počet, pravděpodobnost a statistika & 14 otázek\\[7pt]
+M3 & Číselné obory, kombinatorika, algebraické rovnice a nerovnice & 14 otázek\\
+\end{tabularx}
+\vspace{11mm}
+\begin{tcolorbox}[colback=bgsoft,colframe=bgsoft,boxrule=0pt,arc=2mm]
+{\sffamily\bfseries 45 otázek celkem}\quad 25 nahraných PDF podkladů k otázkám 10--34.\\[4pt]
+Ostatních 20 otázek zatím nemá mezi přiloženými soubory samostatný PDF podklad. To není hodnocení skutečné připravenosti.
+\end{tcolorbox}
+\vfill
+{\sffamily\small\bfseries Jak s dokumentem pracovat}\par
+U každé otázky lze zaškrtnout tři fáze: přečtení, porozumění a ústní zvládnutí. Označení „Podklad PDF“ pouze znamená, že je k otázce přiložen zdrojový soubor; neznamená, že je materiál ověřen či úplný.\par
+{\color{quiet}\small Poznámka k otázce 22: ve vloženém seznamu se tři symboly po „např.“ nezobrazily. Zapsána byla čitelná část zadání; nahraný podklad je zaměřen na čísla $e$ a $\pi$.}
+\clearpage
+\GroupTitle{M1}{Planimetrie, stereometrie, lineární algebra}{Otázky 1--17}
+\Topic{01}{Kolineace a středová kolineace}{Kolineace, středová kolineace; dvojpoměr, syntetické vlastnosti a incidenční věty.}{0}
+\Topic{02}{Afinní zobrazení a osová afinita}{Afinní zobrazení, osová afinita; syntetické a analytické zavedení a vlastnosti, dělicí poměr, Cevova a Menelaova věta.}{0}
+\Topic{03}{Podobná zobrazení a stejnolehlost}{Podobné zobrazení, stejnolehlost. Syntetické a analytické zavedení, vlastnosti; úhel.}{0}
+\Topic{04}{Shodná zobrazení}{Shodné zobrazení. Syntetické a analytické zavedení, vlastnosti; vzdálenost.}{0}
+\Topic{05}{Kružnice a mocnost bodu}{Kružnice, kruh a jejich vlastnosti. Mocnost bodu ke kružnici.}{0}
+\Topic{06}{Kruhová inverze}{Kruhová inverze. Apolloniovy úlohy a metody jejich řešení.}{0}
+\Topic{07}{Trojúhelníky}{Trojúhelníky, vlastnosti a věty o trojúhelníku.}{0}
+\Topic{08}{Čtyřúhelníky a mnohoúhelníky}{Čtyřúhelníky a další mnohoúhelníky. Klasifikace čtyřúhelníků.}{0}
+\Topic{09}{Množiny bodů a kuželosečky}{Množiny bodů dané vlastnosti a jejich konstrukce, kuželosečky.}{0}
+\Topic{10}{Mnohostěny}{Mnohostěny, Eulerova věta, pravidelné mnohostěny.}{1}
+\Topic{11}{Geometrická tělesa}{Zavedení základních geometrických těles, objemy a povrchy.}{1}
+\Topic{12}{Vektorové prostory}{Vektorové prostory, vlastnosti. Lineární zobrazení.}{1}
+\Topic{13}{Polohové a metrické vztahy}{Polohové a metrické vztahy v rovině a v prostoru. Synteticky i analyticky.}{1}
+\Topic{14}{Skalární a vektorový součin}{Skalární součin a vektorový součin.}{1}
+\Topic{15}{Matice a determinant}{Matice, determinant.}{1}
+\Topic{16}{Afinní a eukleidovský prostor}{Afinní a eukleidovský prostor, zavedení kartézské soustavy souřadnic.}{1}
+\Topic{17}{Soustavy lineárních rovnic}{Soustavy lineárních rovnic, maticová reprezentace a její využití k určení řešení, struktura řešení.}{1}
+\GroupTitle{M2}{Posloupnosti a řady, funkce, infinitesimální počet, pravděpodobnost a statistika}{Otázky 18--31}
+\Topic{18}{Posloupnosti}{Posloupnosti, jejich vlastnosti, limita posloupnosti, vybraná posloupnost.}{1}
+\Topic{19}{Limity aritmetických operací s posloupnostmi}{Limita součtu, rozdílu, součinu a podílu dvou konvergentních posloupností.}{1}
+\Topic{20}{Číselné řady}{Řady, jejich součet, kritéria konvergence, geometrická a harmonická řada.}{1}
+\Topic{21}{Mocninné řady}{Mocninné řady, obor konvergence, jejich derivování a integrování, rozvoj funkcí v řady.}{1}
+\Topic{22}{Řady pro výpočet čísel}{Řady pro výpočet čísel – například Eulerovo číslo, Ludolfovo číslo a jejich význam.}{1}
+\Topic{23}{Funkce a jejich vlastnosti}{Pojem funkce, elementární funkce a jejich grafy. Vlastnosti funkcí, monotonie, omezenost, extrémy.}{1}
+\Topic{24}{Skládání a inverze funkcí}{Skládání funkcí a jak se skládání projeví na grafu. Inverzní funkce.}{1}
+\Topic{25}{Limita a spojitost funkce}{Limita funkce, spojitost funkce a jejich vzájemný vztah.}{1}
+\Topic{26}{Derivace funkce}{Derivace funkce, geometrický a fyzikální význam, užití první a druhé derivace, derivování složené funkce.}{1}
+\Topic{27}{Primitivní funkce a Newtonův integrál}{Primitivní funkce, Newtonův integrál.}{1}
+\Topic{28}{Riemannův integrál}{Riemannův integrál, geometrický smysl, užití, Newtonova–Leibnizova formule.}{1}
+\Topic{29}{Podmíněná pravděpodobnost}{Podmíněná pravděpodobnost a nezávislost náhodných jevů.}{1}
+\Topic{30}{Statistické charakteristiky polohy}{Statistické charakteristiky polohy.}{1}
+\Topic{31}{Statistické charakteristiky variability}{Statistické charakteristiky variability.}{1}
+\GroupTitle{M3}{Číselné obory, kombinatorika, algebraické rovnice a nerovnice}{Otázky 32--45}
+\Topic{32}{Polynomické rovnice}{Řešení polynomických rovnic s celočíselnými koeficienty.}{1}
+\Topic{33}{Reciproké rovnice}{Reciproké rovnice.}{1}
+\Topic{34}{Symetrické polynomy}{Symetrické polynomy.}{1}
+\Topic{35}{Vícenásobné kořeny}{Vícenásobné kořeny polynomů.}{0}
+\Topic{36}{Lineární programování}{Lineární programování.}{0}
+\Topic{37}{Modulární aritmetika}{Modulární aritmetika a čínská věta o zbytcích.}{0}
+\Topic{38}{Algebraické kongruence a prvočísla}{Řešení algebraických kongruencí. Faktorizace a testy prvočíselnosti.}{0}
+\Topic{39}{Diofantické rovnice}{Diofantické rovnice a jejich řešení.}{0}
+\Topic{40}{Číselné obory}{Číselné obory.}{0}
+\Topic{41}{Pascalův trojúhelník}{Pascalův trojúhelník.}{0}
+\Topic{42}{Organizační principy bez opakování}{Organizační principy bez opakování.}{0}
+\Topic{43}{Organizační principy s opakováním}{Organizační principy s opakováním.}{0}
+\Topic{44}{Diskrétní pravděpodobnost}{Diskrétní pravděpodobnost.}{0}
+\Topic{45}{Grafové algoritmy}{Grafové algoritmy.}{0}
+\clearpage
+\section*{Pracovní poznámky a kontrola}
+{\small Po ústním přezkoušení si zapiš zejména chybějící definice, tvrzení bez důkazu a příklady, které nedokážeš samostatně vysvětlit.}
+\vspace{5mm}
+\foreach \n in {1,...,20} {\noindent\rule{\linewidth}{0.3pt}\par\vspace{5.5mm}}
+\end{document}
